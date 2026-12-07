@@ -1503,7 +1503,7 @@ function ecranMobile() {
 const PROF = (() => {
   if (!MOBILE || !PIECES_PROFONDES) return { ch: { E: 0, a: 0, b: 0, e: 0 }, ar: { E: 0, a: 0 }, co: { E: 0 } };
   const e = ecranMobile(), Hv = e.h / (e.w / VW);
-  const E = Math.max(0, Math.ceil((Hv - 160) / 16)), Ec = Math.min(4, Math.max(0, Math.ceil((Hv - 96) / 16)));  /* couloir : profondeur limitée pour garder des proportions normales */
+  const E = Math.max(0, Math.ceil((Hv - 160) / 16)), Ec = Math.max(0, Math.ceil((Hv - 96) / 16));
   return { ch: { E, a: Math.round(E * .35), b: Math.round(E * .65), e: E }, ar: { E, a: Math.round(E * .45) }, co: { E: Ec } };
 })();
 const CH = PROF.ch, AR = PROF.ar, CO = PROF.co;
@@ -3119,8 +3119,6 @@ function ajuster() {
   /* Ordinateur : la pièce entière, pixels carrés.
      Téléphone : la pièce remplit tout l'écran ; on accepte d'étirer un peu en hauteur. */
   let sx = Math.min(w / VW, h / VH), sy = sx;
-  /* Téléphone : le couloir, moins profond, est agrandi pour remplir l'écran en hauteur. */
-  if (MOBILE && J.carte === "couloir") sx = sy = Math.max(sx, h / (CARTES.couloir.h * T));
    /* pixels carrés ; les pièces sont plus profondes pour remplir l'écran */
   const dpr = Math.min(3, devicePixelRatio || 1);
   ecran.width = Math.round(w * dpr); ecran.height = Math.round(h * dpr);
