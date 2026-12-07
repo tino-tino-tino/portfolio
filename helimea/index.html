@@ -7,6 +7,18 @@
 <meta name="description" content="Aperçu du site Helimea, marque lyonnaise de vêtements de montagne.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){if(document.documentElement.dataset.phase)return;try{var q=new URLSearchParams(location.search).get('heure'),d=new Date();if(q){var p=q.split(':');d.setHours(+p[0]||0,+p[1]||0,0,0)}
+var r=Math.PI/180,lat=45.924,lon=6.869,doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,decl=23.44*Math.sin(r*(360/365)*(doy-81)),h=d.getUTCHours()+d.getUTCMinutes()/60,ha=(h+lon/15-12)*15;
+if(ha>180)ha-=360;if(ha<-180)ha+=360;var el=Math.asin(Math.sin(lat*r)*Math.sin(decl*r)+Math.cos(lat*r)*Math.cos(decl*r)*Math.cos(ha*r))/r;
+document.documentElement.dataset.phase=el<-6?'nuit':el<8?(ha<0?'aube':'soir'):'jour'}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/helimea.css">
+<script src="assets/helimea-core.js" defer></script>
+
 <style>
 body{margin:0;background:var(--night,#0e1821);color:var(--snow,#eef2f6);font-family:Inter,system-ui,sans-serif}
 .hx-bar{background:#0a121a;color:#cbd6df;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.02em}
