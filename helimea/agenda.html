@@ -1,0 +1,2521 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenda des sorties · Helimea</title>
+<meta name="description" content="Aperçu du site Helimea, marque lyonnaise de vêtements de montagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--night,#0e1821);color:var(--snow,#eef2f6);font-family:Inter,system-ui,sans-serif}
+.hx-bar{background:#0a121a;color:#cbd6df;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.02em}
+.hx-bar a{color:#9cc7e4}
+.hx-head{position:sticky;top:0;z-index:50;background:rgba(10,18,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,242,246,.1);text-align:center;padding:12px 10px 10px}
+.hx-logo{font-family:"Fleur De Leah",cursive;font-size:40px;line-height:1;color:#eef2f6;text-decoration:none;display:inline-block}
+.hx-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:6px}
+.hx-nav a{color:#cbd6df;text-decoration:none;font:500 13px/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
+.hx-nav a:hover,.hx-nav a[aria-current]{color:#fff;border-bottom-color:#9cc7e4}
+.hx-foot{background:#0a121a;color:#9cadbc;text-align:center;padding:40px 16px;font:400 14px/1.6 Inter,system-ui,sans-serif}
+.hx-foot .hx-logo{font-size:34px;margin-bottom:6px}
+.hx-foot a{color:#cbd6df}
+</style>
+</head>
+<body>
+<div class="hx-bar">Aperçu du site Helimea · La boutique est en pause, le paiement et les comptes clients ne sont pas actifs. <a href="../">Retour au portfolio</a></div>
+<header class="hx-head"><a class="hx-logo" href="index.html">Helimea</a><nav class="hx-nav"><a href="index.html">Accueil</a><a href="communaute.html">Communauté</a><a href="carnet.html">Carnet</a><a href="agenda.html" aria-current="page">Agenda</a><a href="meteo.html">Météo</a></nav></header>
+<main>
+
+
+<style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+/* ══ THÈME JOUR/NUIT — repris de la page d'accueil Helimea ══ */
+/* Le corps de page suit la phase ; le HERO reste toujours une bande sombre immersive. */
+#hma-root,
+#hma-root[data-phase="nuit"]{
+  --night:#0e1821; --slate:#14212c; --panel:#1a2834; --panel2:#213140;
+  --line:rgba(238,242,246,.12); --line2:rgba(238,242,246,.35);
+  --snow:#eef2f6; --mute:#9cadbc; --soft:#cbd6df; --glacier:#9cc7e4;
+  --accent:#9cc7e4; --tint:rgba(255,255,255,.04);
+  --ember:#e8743b; --green:#5ee08a; --red:#e8743b;
+  /* HERO fixe sombre */
+  --hero-bg:#0e1821; --hero-tint:rgba(48,80,160,.22); --hero-ember:rgba(232,116,59,.12);
+  --hero-text:#eef2f6; --hero-mute:#9cadbc; --hero-glacier:#9cc7e4; --hero-line:rgba(238,242,246,.14);
+  /* alias compat JS (anciens noms) → mappés sur le nouveau thème */
+  --blue:var(--glacier); --muted:var(--mute); --ink:var(--snow);
+  --gold:var(--glacier); --p:var(--panel); --dark:var(--night); --orange:var(--ember);
+}
+#hma-root[data-phase="aube"]{
+  --night:#231d2e; --slate:#2b2338; --panel:#342a42; --panel2:#3f3350;
+  --line:rgba(250,236,230,.13); --line2:rgba(250,236,230,.38);
+  --snow:#faeee8; --mute:#c2aeb8; --soft:#e3cfd3; --glacier:#f4b49a;
+  --accent:#f4b49a; --tint:rgba(255,240,235,.05);
+  --ember:#e8743b; --green:#7ad98f; --red:#e8743b;
+  --hero-bg:#231d2e; --hero-tint:rgba(244,180,154,.16); --hero-ember:rgba(232,116,59,.14);
+  --hero-text:#faeee8; --hero-mute:#c2aeb8; --hero-glacier:#f4b49a; --hero-line:rgba(250,236,230,.16);
+}
+#hma-root[data-phase="jour"]{
+  --night:#d6e1e9; --slate:#c8d6e1; --panel:#b9cad7; --panel2:#a9bdcc;
+  --line:rgba(20,32,43,.16); --line2:rgba(20,32,43,.34);
+  --snow:#13202b; --mute:#44525f; --soft:#2c3a47; --glacier:#235b87;
+  --accent:#235b87; --tint:rgba(20,32,43,.06);
+  --ember:#c85a28; --green:#2f8f4f; --red:#c84030;
+  --hero-bg:#11212e; --hero-tint:rgba(70,120,170,.28); --hero-ember:rgba(200,110,55,.14);
+  --hero-text:#eef3f7; --hero-mute:#aebecb; --hero-glacier:#8fc0e4; --hero-line:rgba(238,242,246,.14);
+}
+#hma-root[data-phase="soir"]{
+  --night:#24191d; --slate:#2c1f24; --panel:#36262c; --panel2:#423037;
+  --line:rgba(252,236,224,.13); --line2:rgba(252,236,224,.38);
+  --snow:#fcefe6; --mute:#c7aea6; --soft:#e8d2c8; --glacier:#f2a46c;
+  --accent:#f2a46c; --tint:rgba(255,236,224,.05);
+  --ember:#f2a46c; --green:#7ad98f; --red:#e8743b;
+  --hero-bg:#24191d; --hero-tint:rgba(242,164,108,.18); --hero-ember:rgba(232,116,59,.16);
+  --hero-text:#fcefe6; --hero-mute:#c7aea6; --hero-glacier:#f2a46c; --hero-line:rgba(252,236,224,.16);
+}
+
+#hma-root, #hma-root *, #hma-root *::before, #hma-root *::after {
+  box-sizing:border-box;
+}
+/* reset margin/padding SANS écraser les marges définies ensuite (sélecteur de classe) */
+#hma-root h1,#hma-root h2,#hma-root h3,#hma-root h4,#hma-root p,
+#hma-root ul,#hma-root ol,#hma-root li,#hma-root figure,#hma-root blockquote{
+  margin:0; padding:0;
+}
+#hma-root {
+  background: var(--hero-bg); color: var(--snow);
+  font-family: Inter, system-ui, sans-serif; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  width: 100%; position: relative; overflow-x: hidden;
+  transition: background-color 1.6s ease, color 1.6s ease;
+}
+#hma-root a { color: inherit; }
+
+/* ══ FOND ANIMÉ — ciel + crêtes du Mont-Blanc (comme la page d'accueil) ══ */
+#hma-sky {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+}
+#hma-root > .hma-hero,
+#hma-root > .hma-main,
+#hma-root > #hma-toast,
+#hma-root > script { position: relative; z-index: 1; }
+
+/* transitions douces : l'interpolation (tick 2s) est lissée sur 2.6s → dérive continue */
+#hma-root, #hma-root .hma-sortie-card, #hma-root .hma-sidebar, #hma-root #hma-cal-wrap,
+#hma-root .hma-filter-btn, #hma-root .hma-sort-btn, #hma-root .hma-cal-cell,
+#hma-root .hma-cal-event, #hma-root .hma-sortie-date-col, #hma-root .hma-sortie-tag,
+#hma-root .hma-admin-strip, #hma-root .hma-add-btn, #hma-root .hma-section-title,
+#hma-root .hma-section-label, #hma-root .hma-sidebar-label, #hma-root .hma-cal-month,
+#hma-root .hma-sortie-title, #hma-root .hma-cal-day-num, #hma-root .hma-sortie-day {
+  transition: background-color 2.6s linear, color 2.6s linear, border-color 2.6s linear;
+}
+
+/* ══ HERO — transparent : le ciel animé est derrière ══ */
+.hma-hero {
+  background: transparent;
+  padding: 44px 48px 48px;
+  position: relative; overflow: visible;
+  text-shadow: 0 2px 18px rgba(8,14,22,.6);
+}
+#hma-root .hma-hero-inner { position: relative; max-width: 1240px !important; margin: 0 auto !important; width: 100%; }
+.hma-hero-label {
+  font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+  color: #fff; opacity: .95; margin-bottom: 14px; display: block; font-weight: 600;
+  text-shadow: 0 1px 10px rgba(8,14,22,.8);
+}
+.hma-hero-title {
+  font-family:'Fleur De Leah', cursive;
+  font-weight: 400; font-size: clamp(56px, 9vw, 104px);
+  color: #fff; line-height: 1; margin-bottom: 10px;
+  text-shadow: 0 3px 24px rgba(8,14,22,.5);
+}
+.hma-hero-sub {
+  font-size: 16px; color: #fff; opacity: .9;
+  line-height: 1.7; max-width: 52ch; font-weight: 500;
+  text-shadow: 0 1px 12px rgba(8,14,22,.85);
+}
+.hma-hero-auth {
+  position: absolute; top: 0; right: 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+}
+.hma-hero-auth-row { display: flex; align-items: center; gap: 14px; }
+.hma-hero-user { font-size: 13px; letter-spacing: .1em; color: #fff; opacity: .9; text-shadow: 0 1px 10px rgba(8,14,22,.8); }
+.hma-hero-btn {
+  padding: 11px 22px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px;
+  background: rgba(8,14,22,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff;
+  font-family: Inter, sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.hma-hero-btn:hover { background: #fff; color: var(--night); transform: translateY(-1px); border-color: #fff; }
+
+/* ══ MES SORTIES ══ */
+.hma-my-sorties {
+  margin-top: 6px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  text-align: right; min-width: 220px;
+}
+.hma-my-sorties-label {
+  font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
+  color: #fff; opacity: .85; display: block; margin-bottom: 10px; font-weight: 600;
+  text-shadow: 0 1px 10px rgba(8,14,22,.8);
+}
+.hma-my-sortie-item {
+  padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.18);
+  cursor: pointer; transition: color .2s;
+  font-size: 13px; color: #fff; opacity: .9; text-shadow: 0 1px 8px rgba(8,14,22,.7);
+}
+.hma-my-sortie-item:hover { opacity: 1; }
+.hma-my-sortie-date {
+  font-size: 10px; color: #fff; opacity: .6;
+  letter-spacing: .14em; display: block; margin-bottom: 2px;
+}
+
+/* ══ AUTH OVERLAY ══ */
+#hma-auth {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(8,14,22,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+#hma-auth.open { display: flex; }
+.hma-auth-box {
+  background: var(--panel); width: 100%; max-width: 440px;
+  padding: 48px 40px; border: 1px solid var(--line); border-radius: 24px; position: relative;
+}
+.hma-auth-logo {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 56px; text-align: center; color: var(--snow);
+  margin-bottom: 2px; line-height: 1;
+}
+.hma-auth-sub {
+  text-align: center; font-size: 11px; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--glacier); margin-bottom: 32px; font-weight: 500;
+}
+.hma-auth-tabs { display: flex; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.hma-auth-tab {
+  flex: 1; text-align: center; padding: 11px 8px;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mute); cursor: pointer; border: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all .2s; background: none; font-family: Inter, sans-serif; font-weight: 500;
+}
+.hma-auth-tab.active { color: var(--ember); border-bottom-color: var(--ember); }
+.hma-auth-form { display: flex; flex-direction: column; gap: 16px; }
+.hma-auth-field { display: flex; flex-direction: column; gap: 7px; }
+.hma-auth-field label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.hma-auth-field input {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 12px;
+  padding: 13px 15px; font-family: Inter, sans-serif;
+  font-size: 15px; color: var(--snow); outline: none;
+  transition: border-color .2s; width: 100%;
+}
+.hma-auth-field input::placeholder { color: var(--mute); }
+.hma-auth-field input:focus { border-color: var(--glacier); }
+.hma-auth-submit {
+  margin-top: 8px; padding: 15px 20px; background: var(--snow); color: var(--night);
+  border: none; border-radius: 999px; font-family: Inter, sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: .1em; cursor: pointer; transition: all .2s; width: 100%;
+}
+.hma-auth-submit:hover { background: var(--ember); color: #fff; transform: translateY(-1px); }
+.hma-auth-err { font-size: 13px; color: var(--ember); text-align: center; min-height: 18px; margin-top: 4px; }
+.hma-auth-close {
+  position: absolute; top: 18px; right: 18px; background: var(--tint);
+  border: 1px solid var(--line); border-radius: 50%; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Inter, sans-serif; font-size: 14px;
+  color: var(--mute); cursor: pointer; transition: all .2s;
+}
+.hma-auth-close:hover { background: var(--snow); color: var(--night); }
+
+/* ══ MAIN ══ */
+#hma-root .hma-main { max-width: 1300px !important; margin: 0 auto !important; width: 100%; padding: 32px 48px 110px; background: transparent; }
+
+/* ══ SECTION TITRE ══ */
+.hma-section-head { margin-bottom: 36px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.hma-section-label {
+  font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+  color: #fff; opacity: .9; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; font-weight: 600;
+  text-shadow: 0 1px 10px rgba(8,14,22,.7);
+}
+.hma-section-label::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.hma-section-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: clamp(44px, 6vw, 68px); color: #fff; line-height: 1;
+  text-shadow: 0 2px 18px rgba(8,14,22,.5);
+}
+.hma-section-line {
+  flex: 1; height: 1px; background: linear-gradient(to right, var(--line2), transparent);
+  margin-left: 24px; margin-bottom: 14px;
+}
+
+/* ══ CONTRÔLES ══ */
+.hma-agenda-controls {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+}
+.hma-filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.hma-filter-btn {
+  padding: 9px 16px; border: 1px solid var(--line2); border-radius: 999px;
+  background: var(--panel2); font-family: Inter, sans-serif;
+  font-size: 12px; letter-spacing: .08em; font-weight: 500;
+  color: var(--soft); cursor: pointer; transition: all .2s;
+}
+.hma-filter-btn.active, .hma-filter-btn:hover { background: var(--glacier); border-color: var(--glacier); color: var(--night); }
+.hma-add-btn {
+  padding: 13px 26px; background: var(--ember); color: #fff; border: none; border-radius: 999px;
+  font-family: Inter, sans-serif; font-size: 13px; font-weight: 600;
+  letter-spacing: .08em; cursor: pointer;
+  transition: all .2s; white-space: nowrap;
+}
+.hma-add-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+/* ══ BARRE TRI ══ */
+.hma-sort-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 20px; background: var(--panel); border-radius: 16px;
+  border: 1px solid var(--line); margin-bottom: 24px;
+}
+.hma-sort-bar-label {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--mute); flex-shrink: 0; font-weight: 500;
+}
+.hma-sort-btn {
+  padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: none; font-family: Inter, sans-serif;
+  font-size: 12px; letter-spacing: .08em; font-weight: 500;
+  color: var(--soft); cursor: pointer; transition: all .2s;
+}
+.hma-sort-btn.active { background: var(--snow); border-color: var(--snow); color: var(--night); }
+.hma-sort-btn:hover:not(.active) { border-color: var(--snow); color: var(--snow); }
+.hma-sort-btn.geo { border-color: var(--glacier); color: var(--glacier); }
+.hma-sort-btn.geo.active { background: var(--glacier); border-color: var(--glacier); color: var(--night); }
+.hma-sort-btn.geo.loading { opacity: .6; cursor: wait; }
+.hma-geo-status {
+  font-size: 11px; color: var(--mute); letter-spacing: .06em;
+  display: flex; align-items: center; gap: 7px; margin-left: auto;
+}
+.hma-geo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); flex-shrink: 0; }
+.hma-geo-dot.on  { background: var(--green); }
+.hma-geo-dot.err { background: var(--red); }
+.hma-dist-badge {
+  font-size: 11px; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line2); color: var(--glacier);
+  background: var(--tint); flex-shrink: 0; font-weight: 500;
+}
+.hma-coord-section {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px; display: flex; flex-direction: column; gap: 14px;
+}
+.hma-coord-section-label {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--glacier); font-weight: 500;
+}
+.hma-coord-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hma-coord-hint { font-size: 12px; color: var(--mute); line-height: 1.6; }
+.hma-coord-geo-btn {
+  padding: 12px 16px; background: var(--tint);
+  border: 1px dashed var(--line2); border-radius: 12px;
+  font-family: Inter, sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: .06em; color: var(--soft);
+  cursor: pointer; transition: all .2s; width: 100%;
+}
+.hma-coord-geo-btn:hover { background: var(--panel2); border-style: solid; color: var(--snow); }
+
+
+/* ══ LAYOUT 2 COLONNES ══ */
+.hma-layout {
+  display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start;
+}
+.hma-sidebar {
+  display: flex; flex-direction: column; gap: 22px;
+  position: sticky; top: 24px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+  padding: 22px 20px; box-shadow: 0 16px 40px rgba(0,0,0,.28);
+}
+.hma-sidebar-block { display: flex; flex-direction: column; gap: 12px; }
+.hma-sidebar-label {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--glacier); font-weight: 600;
+}
+.hma-sidebar .hma-filter-row { flex-direction: column; gap: 8px; }
+.hma-sidebar .hma-filter-btn { text-align: left; width: 100%; }
+.hma-sidebar .hma-sort-row { display: flex; flex-direction: column; gap: 8px; }
+.hma-sidebar .hma-sort-btn { text-align: left; width: 100%; }
+.hma-sidebar .hma-add-btn { width: 100%; text-align: center; padding: 14px 20px; }
+.hma-sidebar .hma-geo-status { margin-left: 0; margin-top: 2px; }
+.hma-content { min-width: 0; }
+/* le calendrier = une carte distincte posée sur le ciel (comme l'accueil) */
+#hma-cal-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 16px 40px rgba(0,0,0,.28); }
+
+/* ══ ADMIN STRIP ══ */
+.hma-admin-strip {
+  background: color-mix(in srgb, var(--ember) 8%, transparent); border: 1px solid color-mix(in srgb, var(--ember) 25%, transparent);
+  border-radius: 14px;
+  padding: 12px 18px; display: flex; align-items: center; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 20px;
+}
+.hma-admin-badge { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; background: var(--ember); color: #fff; padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+.hma-admin-info  { font-size: 13px; color: var(--mute); }
+
+/* ══ CALENDRIER ══ */
+.hma-cal-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+}
+.hma-cal-nav {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 50%;
+  width: 42px; height: 42px; font-family: Inter, sans-serif;
+  font-size: 16px; color: var(--soft); cursor: pointer; transition: all .2s;
+}
+.hma-cal-nav:hover { background: var(--snow); color: var(--night); }
+.hma-cal-month {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 40px; color: var(--snow); line-height: 1;
+}
+.hma-cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px; margin-bottom: 36px;
+}
+.hma-cal-dow {
+  text-align: center; font-size: 10px; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--mute); padding: 8px 0; font-weight: 500;
+}
+.hma-cal-cell {
+  min-height: 84px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; position: relative; vertical-align: top; transition: background .15s, border-color .15s;
+}
+.hma-cal-cell.other-month { background: var(--tint); opacity: .5; }
+.hma-cal-cell.today { border-color: var(--glacier); }
+.hma-cal-cell.today .hma-cal-day-num { color: var(--glacier); font-weight: 600; }
+.hma-cal-day-num { font-size: 12px; color: var(--mute); margin-bottom: 5px; display: block; font-variant-numeric: tabular-nums; }
+.hma-cal-event {
+  background: var(--glacier); color: var(--night);
+  font-size: 9px; letter-spacing: .02em; font-weight: 500;
+  padding: 3px 6px; margin-bottom: 3px; cursor: pointer; border-radius: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: filter .15s;
+}
+.hma-cal-event:hover { filter: brightness(.9); }
+.hma-cal-event.pending { background: var(--ember); color: #fff; }
+.hma-cal-event.complet { background: var(--mute); }
+
+/* ══ LISTE SORTIES ══ */
+.hma-sorties-list { display: flex; flex-direction: column; gap: 12px; }
+.hma-sortie-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  display: grid; grid-template-columns: 96px 1fr auto;
+  gap: 0; overflow: hidden; transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+.hma-sortie-card:hover { border-color: var(--glacier); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+.hma-sortie-card.pending { border-left: 3px solid var(--ember); opacity: .85; }
+.hma-sortie-date-col {
+  background: var(--glacier); padding: 20px 12px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hma-sortie-date-col.green  { background: var(--green); }
+.hma-sortie-date-col.orange { background: var(--ember); }
+.hma-sortie-date-col.red    { background: var(--red); }
+.hma-sortie-day   { font-family: Fraunces, serif; font-size: 34px; font-weight: 600; color: var(--night); line-height: 1; font-variant-numeric: tabular-nums; }
+.hma-sortie-month { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--night); opacity: .72; margin-top: 2px; }
+.hma-sortie-body  { padding: 18px 22px; min-width: 0; }
+.hma-sortie-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 30px; font-weight: 400; color: var(--snow); margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1;
+}
+.hma-sortie-meta  { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.hma-sortie-tag   {
+  font-size: 10px; letter-spacing: .08em; padding: 4px 11px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--mute); text-transform: uppercase; font-weight: 500;
+}
+.hma-sortie-tag.massif { border-color: color-mix(in srgb, var(--glacier) 30%, transparent); color: var(--glacier); background: var(--tint); }
+.hma-sortie-tag.diff   { border-color: color-mix(in srgb, var(--ember) 30%, transparent); color: var(--ember); background: var(--tint); }
+.hma-sortie-desc  { font-size: 14px; color: var(--soft); line-height: 1.6; }
+.hma-sortie-foot  { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.hma-sortie-org   { font-size: 12px; color: var(--mute); letter-spacing: .04em; }
+.hma-sortie-places {
+  font-size: 11px; letter-spacing: .04em; color: var(--green); font-weight: 600;
+  background: var(--tint); border: 1px solid color-mix(in srgb, var(--green) 25%, transparent); padding: 3px 11px; border-radius: 999px;
+}
+.hma-sortie-places.complet { color: var(--red); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.hma-sortie-actions { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 18px 0; justify-content: center; }
+.hma-sortie-btn {
+  padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--tint); font-family: Inter, sans-serif;
+  font-size: 11px; letter-spacing: .06em; font-weight: 500;
+  color: var(--soft); cursor: pointer; transition: all .2s; white-space: nowrap;
+}
+.hma-sortie-btn:hover { border-color: var(--glacier); color: var(--glacier); }
+.hma-sortie-btn.join { background: var(--ember); border-color: var(--ember); color: #fff; }
+.hma-sortie-btn.join:hover { filter: brightness(1.1); color: #fff; }
+.hma-sortie-btn.leave { border-color: var(--line2); color: var(--mute); }
+.hma-sortie-btn.leave:hover { border-color: var(--red); color: var(--red); }
+.hma-sortie-btn.approve { background: var(--green); border-color: var(--green); color: var(--night); }
+.hma-sortie-btn.reject  { border-color: var(--red); color: var(--red); }
+.hma-sortie-btn.reject:hover { background: var(--red); color: #fff; }
+.hma-sortie-btn.danger:hover { border-color: var(--red); color: var(--red); }
+.hma-sortie-btn.msg { border-color: color-mix(in srgb, var(--glacier) 40%, transparent); color: var(--glacier); }
+.hma-sortie-btn.msg:hover { background: var(--glacier); color: var(--night); border-color: var(--glacier); }
+.hma-sortie-pending-badge {
+  font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 11px; background: var(--tint); color: var(--ember); border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ember) 30%, transparent); white-space: nowrap; font-weight: 500;
+}
+
+/* ══ MODAL CRÉER SORTIE ══ */
+#hma-modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(8,14,22,.8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none;
+  align-items: center; justify-content: center; padding: 20px;
+}
+#hma-modal-overlay.open { display: flex; }
+.hma-modal {
+  background: var(--panel); width: 100%; max-width: 580px;
+  max-height: 90vh; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 24px; position: relative;
+}
+.hma-modal-header { padding: 26px 28px 18px; border-bottom: 1px solid var(--line); }
+.hma-modal-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 42px; font-weight: 400; color: var(--snow); margin-bottom: 2px; line-height: 1.05;
+}
+.hma-modal-sub { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--glacier); font-weight: 500; }
+.hma-modal-close {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--tint); border: 1px solid var(--line); border-radius: 50%;
+  width: 34px; height: 34px; font-family: Inter, sans-serif;
+  font-size: 14px; color: var(--mute); cursor: pointer; transition: all .2s;
+}
+.hma-modal-close:hover { background: var(--snow); color: var(--night); }
+.hma-modal-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+.hma-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hma-form-field { display: flex; flex-direction: column; gap: 8px; }
+.hma-form-field label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.hma-form-field input,
+.hma-form-field textarea,
+.hma-form-field select {
+  background: var(--tint) !important;
+  border: 1px solid var(--line) !important; border-radius: 12px !important;
+  padding: 13px 15px !important; width: 100%;
+  font-family: Inter, sans-serif !important;
+  font-size: 15px !important; color: var(--snow);
+  outline: none; resize: none;
+  box-shadow: none !important;
+  -webkit-appearance: none; appearance: none;
+  min-height: 46px; transition: border-color .2s;
+}
+.hma-form-field input::placeholder, .hma-form-field textarea::placeholder { color: var(--mute); }
+.hma-form-field input:focus,
+.hma-form-field textarea:focus,
+.hma-form-field select:focus { border-color: var(--glacier) !important; }
+.hma-form-field textarea { min-height: 96px; }
+.hma-form-field select option { background: var(--panel); color: var(--snow); }
+.hma-modal-footer {
+  padding: 18px 28px 26px; display: flex; gap: 12px;
+  justify-content: flex-end; border-top: 1px solid var(--line);
+}
+.hma-btn-cancel {
+  padding: 14px 26px; background: none; border: 1px solid var(--line2); border-radius: 999px;
+  font-family: Inter, sans-serif; font-size: 12px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--mute); cursor: pointer; transition: all .2s;
+}
+.hma-btn-cancel:hover { border-color: var(--snow); color: var(--snow); }
+.hma-btn-submit {
+  padding: 14px 30px; background: var(--ember); color: #fff; border: none; border-radius: 999px;
+  font-family: Inter, sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.hma-btn-submit:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.hma-btn-submit:disabled { background: var(--mute); cursor: not-allowed; transform: none; }
+.hma-notice {
+  background: var(--tint); border-left: 3px solid var(--glacier); border-radius: 0 10px 10px 0;
+  padding: 14px 18px; font-size: 13px; color: var(--soft); line-height: 1.7;
+}
+.hma-notice strong { font-weight: 600; color: var(--glacier); }
+
+/* ══ TOAST ══ */
+#hma-toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+  z-index: 9999; background: var(--panel); color: var(--snow);
+  font-size: 13px; letter-spacing: .04em; padding: 14px 28px; border-radius: 999px;
+  border: 1px solid var(--line); border-left: 3px solid var(--glacier); opacity: 0; transition: all .4s;
+  white-space: nowrap; font-family: Inter, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+#hma-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#hma-toast.err  { border-left-color: var(--red); }
+
+/* ══ VIDE ══ */
+.hma-empty {
+  text-align: center; padding: 56px 24px;
+  color: var(--mute); font-size: 14px;
+  line-height: 1.8;
+  border: 1px dashed var(--line2); border-radius: 18px;
+}
+.hma-empty-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 44px; color: var(--mute);
+  display: block; margin-bottom: 12px; opacity: .6;
+}
+
+/* ══ MODÉRATION ══ */
+.hma-mod { display: inline-flex; gap: 10px; margin-left: 10px; flex-wrap: wrap; }
+.hma-mod-detail { width: 100%; margin: 6px 0 0; justify-content: center; }
+.hma-mod-link { background: none; border: 0; padding: 0; font: inherit; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; opacity: .75; }
+.hma-mod-link:hover { color: var(--ember); opacity: 1; }
+.hma-mod-overlay { position: fixed; inset: 0; z-index: 2600; background: rgba(8,14,22,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.hma-mod-overlay.open { display: flex; }
+.hma-report-body { padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 10px; }
+.hma-report-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--glacier); }
+.hma-report-body textarea { resize: vertical; min-height: 80px; }
+.hma-report-note { font-size: 12px; color: var(--mute); line-height: 1.5; margin: 4px 0; }
+.hma-report-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.hma-report-card.done { opacity: .55; }
+.hma-report-line { font-size: 13px; color: var(--snow); }
+.hma-ban-note { position: relative; z-index: 5; margin: 12px auto; max-width: 900px; background: color-mix(in srgb, var(--ember) 18%, var(--panel)); border: 1px solid var(--ember); color: var(--snow); border-radius: 14px; padding: 12px 16px; font-size: 14px; }
+.hma-admin-reports { margin-left: auto; background: var(--tint); border: 1px solid var(--line2); color: var(--snow); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 12px; cursor: pointer; }
+.hma-admin-reports.hot { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+/* ══ MESSAGERIE ══ */
+#hma-chat-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(8,14,22,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: none;
+  align-items: center; justify-content: center; padding: 20px;
+}
+#hma-chat-overlay.open { display: flex; }
+.hma-chat-box {
+  background: var(--panel); width: 100%; max-width: 540px;
+  max-height: 85vh; display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 24px; position: relative; overflow: hidden;
+}
+.hma-chat-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hma-chat-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 32px; font-weight: 400; color: var(--snow); line-height: 1.1;
+}
+.hma-chat-sub {
+  font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--glacier); margin-top: 3px; font-weight: 500;
+}
+.hma-chat-close {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 50%;
+  width: 32px; height: 32px; font-size: 14px;
+  color: var(--mute); cursor: pointer; font-family: Inter, sans-serif; transition: all .2s;
+}
+.hma-chat-close:hover { background: var(--snow); color: var(--night); }
+.hma-chat-messages {
+  flex: 1; overflow-y: auto; padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  min-height: 200px; max-height: 420px;
+}
+.hma-chat-msg { display: flex; flex-direction: column; gap: 4px; }
+.hma-chat-msg-meta {
+  font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute);
+}
+.hma-chat-msg-meta span { color: var(--glacier); margin-right: 7px; font-weight: 600; }
+.hma-chat-msg.own .hma-chat-msg-meta span { color: var(--ember); }
+.hma-chat-msg-text {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 0 14px 14px 14px;
+  padding: 11px 15px; font-size: 14px; color: var(--snow); line-height: 1.6;
+}
+.hma-chat-msg.own .hma-chat-msg-text {
+  background: color-mix(in srgb, var(--ember) 10%, transparent); border-color: color-mix(in srgb, var(--ember) 22%, transparent);
+  border-radius: 14px 0 14px 14px;
+}
+.hma-chat-empty {
+  text-align: center; color: var(--mute);
+  font-size: 12px; letter-spacing: .1em;
+  padding: 36px; text-transform: uppercase;
+}
+.hma-chat-input-row {
+  padding: 16px 22px; border-top: 1px solid var(--line);
+  display: flex; gap: 10px; align-items: center;
+}
+.hma-chat-input {
+  flex: 1; background: var(--tint) !important;
+  border: 1px solid var(--line) !important; border-radius: 999px;
+  padding: 12px 18px !important; font-family: Inter, sans-serif;
+  font-size: 14px; color: var(--snow); outline: none;
+  box-shadow: none !important; transition: border-color .2s;
+}
+.hma-chat-input::placeholder { color: var(--mute); }
+.hma-chat-input:focus { border-color: var(--glacier) !important; }
+.hma-chat-send {
+  padding: 12px 22px; background: var(--ember); color: #fff; border: none; border-radius: 999px;
+  font-family: Inter, sans-serif; font-size: 12px; font-weight: 600;
+  letter-spacing: .08em; cursor: pointer; transition: all .2s;
+}
+.hma-chat-send:hover { filter: brightness(1.1); }
+
+/* ══ DRAWER DÉTAIL SORTIE ══ */
+#hma-detail-overlay {
+  position: fixed; inset: 0; z-index: 2800;
+  background: rgba(8,14,22,.72); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); display: none;
+  align-items: flex-end; justify-content: center;
+}
+#hma-detail-overlay.open { display: flex; }
+.hma-detail-box {
+  background: var(--panel); width: 100%; max-width: 640px;
+  max-height: 88vh; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 24px 24px 0 0;
+  display: flex; flex-direction: column;
+}
+.hma-detail-header {
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  position: sticky; top: 0; background: var(--panel); z-index: 2;
+}
+.hma-detail-title {
+  font-family:'Fleur De Leah', cursive;
+  font-size: 42px; font-weight: 400; color: var(--snow); line-height: 1.1; flex: 1;
+}
+.hma-detail-close {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 50%;
+  width: 34px; height: 34px; font-size: 14px;
+  color: var(--mute); cursor: pointer; font-family: Inter, sans-serif;
+  transition: all .2s; flex-shrink: 0;
+}
+.hma-detail-close:hover { background: var(--snow); color: var(--night); }
+.hma-detail-body { padding: 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.hma-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hma-detail-section { display: flex; flex-direction: column; gap: 12px; }
+.hma-detail-section-title {
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--glacier); border-bottom: 1px solid var(--line); padding-bottom: 8px; font-weight: 500;
+}
+.hma-detail-row { display: flex; gap: 12px; align-items: flex-start; }
+.hma-detail-row-content { flex: 1; }
+.hma-detail-row-label {
+  font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--mute); display: block; margin-bottom: 3px;
+}
+.hma-detail-row-val { font-size: 14px; color: var(--snow); line-height: 1.6; }
+.hma-detail-row-val a { color: var(--glacier); }
+.hma-detail-desc {
+  font-size: 14px; color: var(--soft); line-height: 1.8;
+  background: var(--tint);
+  border-left: 3px solid var(--line2); border-radius: 0 10px 10px 0; padding: 14px 18px;
+}
+.hma-detail-participants { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.hma-detail-participant {
+  font-size: 11px; letter-spacing: .04em; padding: 4px 12px; border-radius: 999px;
+  background: var(--tint); border: 1px solid var(--line);
+  color: var(--glacier);
+}
+.hma-detail-footer {
+  padding: 16px 28px 24px; border-top: 1px solid var(--line);
+  display: flex; gap: 10px; flex-wrap: wrap;
+  position: sticky; bottom: 0; background: var(--panel); z-index: 2;
+}
+.hma-detail-btn {
+  flex: 1; min-width: 130px; padding: 14px 18px; text-align: center; border-radius: 999px;
+  border: none; font-family: Inter, sans-serif;
+  font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+  cursor: pointer; transition: all .2s;
+}
+.hma-detail-btn.join  { background: var(--ember); color: #fff; }
+.hma-detail-btn.join:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.hma-detail-btn.leave { background: var(--tint); color: var(--mute); border: 1px solid var(--line2); }
+.hma-detail-btn.leave:hover { border-color: var(--red); color: var(--red); }
+.hma-detail-btn.msg   { background: var(--tint); color: var(--glacier); border: 1px solid color-mix(in srgb, var(--glacier) 40%, transparent); }
+.hma-detail-btn.msg:hover { background: var(--glacier); color: var(--night); }
+.hma-detail-btn.danger { background: none; color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 30%, transparent); flex: 0; }
+.hma-detail-btn.danger:hover { background: var(--red); color: #fff; }
+
+/* ══ SUGGESTIONS ADRESSE ══ */
+.hma-suggest-item.active { background: var(--panel2) !important; }
+
+/* ══ MOBILE ══ */
+@media (max-width: 900px) {
+  .hma-hero { padding: 48px 24px 40px; }
+  .hma-hero-auth { position: static; margin-top: 24px; align-items: flex-start; }
+  .hma-my-sorties { text-align: left; }
+  .hma-main { padding: 44px 20px 80px; }
+  .hma-layout { grid-template-columns: 1fr; gap: 20px; }
+  .hma-sidebar { position: static; flex-direction: row; flex-wrap: wrap; gap: 16px; }
+  .hma-sidebar-block { flex: 1; min-width: 200px; }
+  .hma-sidebar .hma-filter-row { flex-direction: row; flex-wrap: wrap; }
+  .hma-sidebar .hma-filter-btn { width: auto; }
+  .hma-sidebar .hma-sort-row { flex-direction: row; flex-wrap: wrap; }
+  .hma-sidebar .hma-sort-btn { width: auto; }
+  .hma-sidebar .hma-add-btn { width: 100%; order: -1; }
+}
+@media (max-width: 768px) {
+  .hma-sortie-card { grid-template-columns: 76px 1fr; }
+  .hma-sortie-actions { flex-direction: row; padding: 0 0 16px 22px; flex-wrap: wrap; }
+  .hma-form-row { grid-template-columns: 1fr; }
+  .hma-coord-row { grid-template-columns: 1fr; }
+  .hma-cal-cell { min-height: 56px; }
+  .hma-cal-event { display: none; }
+  .hma-cal-cell.has-event::after { content: '●'; font-size: 9px; color: var(--glacier); position: absolute; bottom: 4px; right: 5px; }
+  .hma-form-field input, .hma-form-field textarea, .hma-form-field select,
+  .hma-auth-field input, .hma-chat-input { font-size: 16px !important; }
+}
+@media (max-width: 480px) {
+  .hma-sortie-card { grid-template-columns: 1fr; }
+  .hma-sortie-date-col { flex-direction: row; gap: 10px; padding: 12px 16px; }
+}
+
+/* Fond = couleur de l'en-tete selon le moment ; textes du haut lisibles sur clair comme sur sombre */
+html[data-phase] #hma-root :is(.hma-hero-label,.hma-hero-title,.hma-hero-sub,.hma-hero-user,.hma-my-sorties-label,.hma-my-sortie-item,.hma-my-sortie-date,.hma-section-label,.hma-section-title){color:rgb(var(--hf)) !important;text-shadow:none !important}
+html[data-phase] #hma-root .hma-hero{text-shadow:none}
+html[data-phase] #hma-root .hma-hero-btn{background:rgb(var(--hf) / .08);color:rgb(var(--hf));border-color:rgb(var(--hf) / .35)}
+html[data-phase] #hma-root .hma-hero-btn:hover{background:rgb(var(--hf));color:rgb(var(--hb));border-color:rgb(var(--hf))}
+html[data-phase] #hma-root .hma-my-sortie-item *{text-shadow:none !important}
+
+/* Fond uni, de la meme couleur que l'en-tete selon le moment (sans ciel ni montagnes) */
+#hma-sky{display:none !important}
+html[data-phase] #hma-root{background:rgb(var(--hb)) !important}
+
+/* Lien discret de suppression du compte */
+#hma-root .hma-del-link{background:none;border:0;padding:4px 0;font:500 12px/1.3 Inter,sans-serif;letter-spacing:.04em;color:rgb(var(--hf,238 242 246) / .6);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+#hma-root .hma-del-link:hover{color:rgb(var(--hf,238 242 246))}
+#hma-root .hma-hero-btn{white-space:nowrap}
+#hma-root .hma-hero-auth-row{flex-wrap:wrap;row-gap:10px}
+
+/* Telephone : pas de calendrier, marges serrees, rien ne deborde */
+@media (max-width: 768px){
+  #hma-root #hma-cal-wrap{display:none !important}
+  #hma-root .hma-main{padding:24px 16px 80px !important}
+  #hma-root .hma-hero{padding:36px 16px 24px !important}
+  #hma-root .hma-hero-auth-row{gap:10px}
+  #hma-root .hma-hero-btn{padding:10px 18px;font-size:11px}
+  #hma-root .hma-del-link{flex-basis:100%;text-align:left}
+  #hma-root .hma-section-head{margin-bottom:22px}
+  #hma-root .hma-section-line{display:none}
+  #hma-root .hma-layout{gap:16px}
+  #hma-root .hma-sidebar{padding:18px 16px;gap:16px}
+  #hma-root .hma-sidebar-block{min-width:0;flex-basis:100%}
+  #hma-root .hma-filter-btn,#hma-root .hma-sort-btn{padding:9px 14px;font-size:12px}
+  #hma-root .hma-content,#hma-root .hma-sortie-card{min-width:0;max-width:100%}
+}
+
+/* ══ SOBRIETE : une seule police de titre (Fraunces), la manuscrite reste pour le logo ══ */
+:is(#hma-root,body) :is(.hma-hero-label,.hma-section-label){display:none !important}
+:is(#hma-root,body) :is(.hma-hero-title,.hma-section-title,.hma-cal-month,.hma-sortie-title,.hma-modal-title,.hma-empty-title,.hma-chat-title,.hma-detail-title){font-family:Fraunces,Georgia,serif !important;font-weight:500 !important;letter-spacing:-.01em !important}
+:is(#hma-root,body) .hma-hero-title{font-size:clamp(38px,5.6vw,68px) !important;line-height:1.05 !important}
+:is(#hma-root,body) .hma-section-title{font-size:clamp(28px,3.4vw,40px) !important;line-height:1.1 !important}
+:is(#hma-root,body) .hma-cal-month{font-size:24px !important}
+:is(#hma-root,body) .hma-sortie-title{font-size:20px !important;line-height:1.25 !important}
+:is(#hma-root,body) :is(.hma-modal-title,.hma-detail-title){font-size:28px !important;line-height:1.15 !important}
+:is(#hma-root,body) .hma-empty-title{font-size:24px !important}
+:is(#hma-root,body) .hma-chat-title{font-size:22px !important}
+
+</style>
+
+<div id="hma-root">
+  <canvas id="hma-sky"></canvas>
+  <div id="hma-toast"></div>
+
+  <!-- ══ THÈME JOUR/NUIT — interpolation CONTINUE synchronisée sur la position réelle du soleil ══ -->
+  <!-- (plus de paliers : les couleurs des cartes dérivent en douceur, comme le ciel) -->
+  <script>
+  (function(){
+    var root=document.getElementById('hma-root');
+    if(!root) return;
+
+    /* Les 4 palettes de surface (identiques à la page d'accueil) */
+    var PAL={
+      nuit:{night:'14,24,33',slate:'20,33,44',panel:'26,40,52',panel2:'33,49,64',snow:'238,242,246',mute:'156,173,188',soft:'203,214,223',glacier:'156,199,228',ember:'232,116,59',green:'94,224,138',red:'232,116,59',lineA:'238,242,246',tintA:'255,255,255',lineAlpha:.12,line2Alpha:.35,tintAlpha:.04},
+      aube:{night:'35,29,46',slate:'43,35,56',panel:'52,42,66',panel2:'63,51,80',snow:'250,238,232',mute:'194,174,184',soft:'227,207,211',glacier:'244,180,154',ember:'232,116,59',green:'122,217,143',red:'232,116,59',lineA:'250,236,230',tintA:'255,240,235',lineAlpha:.13,line2Alpha:.38,tintAlpha:.05},
+      jour:{night:'18,30,42',slate:'24,38,52',panel:'30,46,62',panel2:'40,58,76',snow:'238,242,246',mute:'160,178,194',soft:'205,216,225',glacier:'140,195,230',ember:'232,116,59',green:'94,224,138',red:'232,116,59',lineA:'238,242,246',tintA:'255,255,255',lineAlpha:.12,line2Alpha:.35,tintAlpha:.04},
+      soir:{night:'36,25,29',slate:'44,31,36',panel:'54,38,44',panel2:'66,48,55',snow:'252,239,230',mute:'199,174,166',soft:'232,210,200',glacier:'242,164,108',ember:'242,164,108',green:'122,217,143',red:'232,116,59',lineA:'252,236,224',tintA:'255,236,224',lineAlpha:.13,line2Alpha:.38,tintAlpha:.05}
+    };
+
+    function sun(){
+      var r=Math.PI/180, lat=45.924, lon=6.869, d=new Date();
+      var doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5;
+      var decl=23.44*Math.sin(r*(360/365)*(doy-81));
+      var h=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600, ha=(h+lon/15-12)*15;
+      if(ha>180)ha-=360; if(ha<-180)ha+=360;
+      var el=Math.asin(Math.sin(lat*r)*Math.sin(decl*r)+Math.cos(lat*r)*Math.cos(decl*r)*Math.cos(ha*r))/r;
+      return {el:el, rising: ha<0};
+    }
+
+    /* keyframes (élévation° → palette) ; aube le matin, soir le soir */
+    function keyframes(rising){
+      return rising
+        ? [[-12,'nuit'],[-2,'aube'],[10,'jour']]
+        : [[10,'jour'],[-2,'soir'],[-12,'nuit']];
+    }
+
+    function lerp(a,b,t){ return a+(b-a)*t; }
+    function mixCSV(c1,c2,t){
+      var a=c1.split(','),b=c2.split(',');
+      return Math.round(lerp(+a[0],+b[0],t))+','+Math.round(lerp(+a[1],+b[1],t))+','+Math.round(lerp(+a[2],+b[2],t));
+    }
+
+    function currentPalette(){
+      var s=sun(), kf=keyframes(s.rising), el=s.el;
+      /* clamp hors bornes */
+      var lo=kf[0], hi=kf[kf.length-1];
+      var pA,pB,t;
+      if((s.rising && el<=lo[0]) || (!s.rising && el>=lo[0])){ pA=pB=PAL[lo[1]]; t=0; }
+      else if((s.rising && el>=hi[0]) || (!s.rising && el<=hi[0])){ pA=pB=PAL[hi[1]]; t=0; }
+      else {
+        for(var i=0;i<kf.length-1;i++){
+          var e0=kf[i][0], e1=kf[i+1][0];
+          var inSeg = s.rising ? (el>=e0 && el<=e1) : (el<=e0 && el>=e1);
+          if(inSeg){ pA=PAL[kf[i][1]]; pB=PAL[kf[i+1][1]]; t=(el-e0)/(e1-e0); break; }
+        }
+        if(!pA){ pA=pB=PAL[hi[1]]; t=0; }
+      }
+      /* interpoler toutes les clés */
+      var out={};
+      ['night','slate','panel','panel2','snow','mute','soft','glacier','ember','green','red','lineA','tintA'].forEach(function(k){
+        out[k]=mixCSV(pA[k],pB[k],t);
+      });
+      ['lineAlpha','line2Alpha','tintAlpha'].forEach(function(k){ out[k]=lerp(pA[k],pB[k],t); });
+      return out;
+    }
+
+    function apply(){
+      var p=currentPalette(), st=root.style;
+      st.setProperty('--night','rgb('+p.night+')');
+      st.setProperty('--slate','rgb('+p.slate+')');
+      st.setProperty('--panel','rgb('+p.panel+')');
+      st.setProperty('--panel2','rgb('+p.panel2+')');
+      st.setProperty('--snow','rgb('+p.snow+')');
+      st.setProperty('--mute','rgb('+p.mute+')');
+      st.setProperty('--soft','rgb('+p.soft+')');
+      st.setProperty('--glacier','rgb('+p.glacier+')');
+      st.setProperty('--accent','rgb('+p.glacier+')');
+      st.setProperty('--ember','rgb('+p.ember+')');
+      st.setProperty('--green','rgb('+p.green+')');
+      st.setProperty('--red','rgb('+p.red+')');
+      st.setProperty('--line','rgba('+p.lineA+','+p.lineAlpha.toFixed(3)+')');
+      st.setProperty('--line2','rgba('+p.lineA+','+p.line2Alpha.toFixed(3)+')');
+      st.setProperty('--tint','rgba('+p.tintA+','+p.tintAlpha.toFixed(3)+')');
+    }
+    apply();
+    setInterval(apply, 2000);
+  })();
+  </script>
+
+  <!-- AUTH OVERLAY -->
+  <div id="hma-auth">
+    <div class="hma-auth-box">
+      <button class="hma-auth-close" onclick="HMA.closeAuth()">✕</button>
+      <div class="hma-auth-logo">Helimea</div>
+      <div class="hma-auth-sub">Connexion requise</div>
+      <div class="hma-auth-tabs">
+        <button class="hma-auth-tab active" onclick="HMA.authTab('login',this)">Connexion</button>
+        <button class="hma-auth-tab" onclick="HMA.authTab('register',this)">Créer un compte</button>
+      </div>
+      <div id="hma-auth-err" class="hma-auth-err"></div>
+      <div id="hma-form-login" class="hma-auth-form">
+        <div class="hma-auth-field"><label>Email</label><input type="email" id="hma-login-email" placeholder="votre@email.com"/></div>
+        <div class="hma-auth-field"><label>Mot de passe</label><input type="password" id="hma-login-pw" placeholder="••••••••"/></div>
+        <button class="hma-auth-submit" onclick="HMA.doLogin()">Se connecter →</button>
+      </div>
+      <div id="hma-form-register" class="hma-auth-form" style="display:none">
+        <div class="hma-auth-field"><label>Prénom</label><input type="text" id="hma-reg-name" placeholder="Votre prénom"/></div>
+        <div class="hma-auth-field"><label>Email</label><input type="email" id="hma-reg-email" placeholder="votre@email.com"/></div>
+        <div class="hma-auth-field"><label>Mot de passe</label><input type="password" id="hma-reg-pw" placeholder="Minimum 6 caractères"/></div>
+        <button class="hma-auth-submit" onclick="HMA.doRegister()">Créer mon compte →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOUVEAU — MESSAGERIE -->
+  <div id="hma-chat-overlay">
+    <div class="hma-chat-box">
+      <div class="hma-chat-header">
+        <div>
+          <div class="hma-chat-title" id="hma-chat-title">Messages</div>
+          <div class="hma-chat-sub">Groupe privé — participants uniquement · <button class="hma-mod-link" data-act="unblock-all">Membres bloqués</button></div>
+        </div>
+        <button class="hma-chat-close" onclick="HMA.closeChat()">✕</button>
+      </div>
+      <div class="hma-chat-messages" id="hma-chat-messages">
+        <div class="hma-chat-empty">Chargement…</div>
+      </div>
+      <div class="hma-chat-input-row">
+        <input class="hma-chat-input" id="hma-chat-input" type="text"
+          placeholder="Votre message…"
+          onkeydown="if(event.key==='Enter') HMA.sendMessage()"/>
+        <button class="hma-chat-send" onclick="HMA.sendMessage()">Envoyer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNALEMENT -->
+  <div id="hma-report-overlay" class="hma-mod-overlay" onclick="if(event.target===this) HMA.closeReport()">
+    <div class="hma-chat-box hma-report-box">
+      <div class="hma-chat-header">
+        <div>
+          <div class="hma-chat-title">Signaler</div>
+          <div class="hma-chat-sub" id="hma-report-target">—</div>
+        </div>
+        <button class="hma-chat-close" onclick="HMA.closeReport()">✕</button>
+      </div>
+      <div class="hma-report-body">
+        <label class="hma-report-label">Motif</label>
+        <select id="hma-report-reason" class="hma-chat-input"></select>
+        <label class="hma-report-label">Précisions (facultatif)</label>
+        <textarea id="hma-report-text" class="hma-chat-input" rows="3" maxlength="1000" placeholder="Ce qui pose problème…"></textarea>
+        <p class="hma-report-note">Le signalement est envoyé à l’équipe Helimea, qui l’examine et peut supprimer le contenu ou suspendre le membre. La personne signalée ne sait pas qui l’a signalée.</p>
+        <button class="hma-chat-send" onclick="HMA.sendReport()">Envoyer le signalement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN : SIGNALEMENTS -->
+  <div id="hma-reports-overlay" class="hma-mod-overlay" onclick="if(event.target===this) HMA.closeReports()">
+    <div class="hma-chat-box">
+      <div class="hma-chat-header">
+        <div>
+          <div class="hma-chat-title">Signalements</div>
+          <div class="hma-chat-sub">Modération — visible par l’admin uniquement</div>
+        </div>
+        <button class="hma-chat-close" onclick="HMA.closeReports()">✕</button>
+      </div>
+      <div class="hma-chat-messages" id="hma-reports-list"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER DÉTAIL SORTIE -->
+  <div id="hma-detail-overlay" onclick="HMA.closeDetail(event)">
+    <div class="hma-detail-box" onclick="event.stopPropagation()">
+      <div class="hma-detail-header">
+        <div class="hma-detail-title" id="hma-detail-title"></div>
+        <button class="hma-detail-close" onclick="HMA.closeDetail()">✕</button>
+      </div>
+      <div class="hma-detail-body" id="hma-detail-body"></div>
+      <div class="hma-detail-footer" id="hma-detail-footer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CRÉER SORTIE -->
+  <div id="hma-modal-overlay">
+    <div class="hma-modal">
+      <div class="hma-modal-header">
+        <div class="hma-modal-title">Proposer une sortie</div>
+        <div class="hma-modal-sub">Visible après validation</div>
+        <button class="hma-modal-close" onclick="HMA.closeModal()">✕</button>
+      </div>
+      <div class="hma-modal-body">
+        <div class="hma-form-row">
+          <div class="hma-form-field">
+            <label>Titre de la sortie</label>
+            <input type="text" id="hma-s-titre" placeholder="Traversée du Mont Blanc"/>
+          </div>
+          <div class="hma-form-field">
+            <label>Massif</label>
+            <select id="hma-s-massif">
+              <option value="">— Choisir —</option>
+              <option>Alpes du Nord</option>
+              <option>Alpes du Sud</option>
+              <option>Pyrénées</option>
+              <option>Massif Central</option>
+              <option>Vosges</option>
+              <option>Jura</option>
+              <option>Corse</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="hma-form-row">
+          <div class="hma-form-field">
+            <label>Date</label>
+            <input type="date" id="hma-s-date"/>
+          </div>
+          <div class="hma-form-field">
+            <label>Heure de départ</label>
+            <input type="time" id="hma-s-heure" value="06:00"/>
+          </div>
+        </div>
+        <div class="hma-form-row">
+          <div class="hma-form-field">
+            <label>Lieu de RDV</label>
+            <input type="text" id="hma-s-lieu" placeholder="Parking des Houches"/>
+          </div>
+          <div class="hma-form-field">
+            <label>Difficulté</label>
+            <select id="hma-s-diff">
+              <option value="">— Choisir —</option>
+              <option>F — Facile</option>
+              <option>PD — Peu Difficile</option>
+              <option>AD — Assez Difficile</option>
+              <option>D — Difficile</option>
+              <option>TD — Très Difficile</option>
+              <option>ED — Extrêmement Difficile</option>
+            </select>
+          </div>
+        </div>
+        <!-- NOUVEAU : coordonnées point de départ -->
+        <div class="hma-coord-section">
+          <div class="hma-coord-section-label">Point de départ <span style="opacity:.5;font-size:9px;letter-spacing:1px;">(pour le tri par proximité)</span></div>
+          <div class="hma-form-field" style="position:relative;">
+            <label>Rechercher le point de départ</label>
+            <input type="text" id="hma-s-adresse" placeholder="Ex : parking des Houches, refuge du Mont Blanc…" autocomplete="off"
+              oninput="HMA.adresseInput(this.value)"
+              onkeydown="HMA.adresseKey(event)"/>
+            <div id="hma-suggest-list" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:500;background:var(--panel);border:1px solid var(--line);border-top:none;max-height:200px;overflow-y:auto;box-shadow:0 8px 20px rgba(0,0,0,.25);border-radius:0 0 12px 12px;"></div>
+          </div>
+          <button class="hma-coord-geo-btn" type="button" onclick="HMA.geoFillModal()">📍 Utiliser ma position GPS actuelle</button>
+          <div id="hma-geocode-status" style="font-size:10px;letter-spacing:1px;color:var(--muted);min-height:16px;"></div>
+          <input type="hidden" id="hma-s-lat"/>
+          <input type="hidden" id="hma-s-lon"/>
+          <div class="hma-coord-hint">Commence à taper le nom du lieu ou de la commune — sélectionne dans la liste. Sans localisation, la sortie n'apparaîtra pas dans le tri par proximité.</div>
+        </div>
+        <div class="hma-form-field">
+          <label>Nombre de places disponibles</label>
+          <input type="number" id="hma-s-places" min="1" max="20" value="4"/>
+        </div>
+        <div class="hma-form-field">
+          <label>Description & infos pratiques</label>
+          <textarea id="hma-s-desc" rows="4" placeholder="Niveau requis, matériel nécessaire, contact, conditions attendues…"></textarea>
+        </div>
+        <div class="hma-notice">
+          <strong>Validation requise</strong> — Ta sortie sera soumise à l'équipe Helimea avant publication. Tu seras notifié dès qu'elle sera approuvée.
+        </div>
+      </div>
+      <div class="hma-modal-footer">
+        <button class="hma-btn-cancel" onclick="HMA.closeModal()">Annuler</button>
+        <button class="hma-btn-submit" id="hma-btn-submit" onclick="HMA.saveSortie()">Soumettre la sortie →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hma-hero">
+    <div class="hma-hero-inner">
+      <span class="hma-hero-label">Helimea — Communauté</span>
+      <div class="hma-hero-title">Agenda des sorties</div>
+      <div class="hma-hero-sub">Rejoignez les sorties de la communauté ou proposez la vôtre.</div>
+      <div class="hma-hero-auth" id="hma-hero-auth">
+        <div class="hma-hero-auth-row">
+          <span class="hma-hero-user" id="hma-hero-username" style="display:none"></span>
+          <button class="hma-hero-btn" id="hma-hero-login-btn" onclick="HMA.openAuth()">Se connecter</button>
+          <button class="hma-hero-btn" id="hma-hero-logout-btn" style="display:none" onclick="HMA.doLogout()">Déconnexion</button>
+          <button type="button" class="hma-del-link" data-hm-delete-account style="display:none">Supprimer mon compte</button>
+        </div>
+        <!-- NOUVEAU — mes sorties sous déconnexion -->
+        <div class="hma-my-sorties" id="hma-my-sorties" style="display:none">
+          <span class="hma-my-sorties-label">Mes sorties</span>
+          <div id="hma-my-sorties-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hma-main">
+    <div class="hma-section-head">
+      <div>
+        <span class="hma-section-label">Communauté</span>
+        <div class="hma-section-title">Sorties à venir</div>
+      </div>
+      <div class="hma-section-line"></div>
+    </div>
+
+    <div class="hma-admin-strip" id="hma-admin-strip" style="display:none">
+      <span class="hma-admin-badge">Admin</span>
+      <span class="hma-admin-info" id="hma-admin-pending-info">—</span>
+      <button class="hma-admin-reports" id="hma-admin-reports-btn" style="display:none" onclick="HMA.openReports()">Signalements</button>
+    </div>
+
+    <!-- Layout 2 colonnes : contrôles à gauche, calendrier + liste à droite -->
+    <div class="hma-layout">
+
+      <!-- COLONNE GAUCHE : contrôles -->
+      <aside class="hma-sidebar">
+        <button class="hma-add-btn" onclick="HMA.clickAdd()">+ Proposer une sortie</button>
+
+        <div class="hma-sidebar-block">
+          <div class="hma-sidebar-label">Massif</div>
+          <div class="hma-filter-row" id="hma-filters">
+            <button class="hma-filter-btn active" onclick="HMA.setFilter('all',this)">Toutes</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Alpes du Nord',this)">Alpes N.</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Alpes du Sud',this)">Alpes S.</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Pyrénées',this)">Pyrénées</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Massif Central',this)">M. Central</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Vosges',this)">Vosges</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Jura',this)">Jura</button>
+            <button class="hma-filter-btn" onclick="HMA.setFilter('Corse',this)">Corse</button>
+          </div>
+        </div>
+
+        <div class="hma-sidebar-block">
+          <div class="hma-sidebar-label">Trier par</div>
+          <div class="hma-sort-row">
+            <button class="hma-sort-btn active" id="hma-sort-date"   onclick="HMA.setSort('date',this)">Date</button>
+            <button class="hma-sort-btn geo"    id="hma-sort-dist"   onclick="HMA.setSort('distance',this)">Proximité</button>
+            <button class="hma-sort-btn"        id="hma-sort-places" onclick="HMA.setSort('places',this)">Places dispo</button>
+          </div>
+          <div class="hma-geo-status" id="hma-geo-status">
+            <div class="hma-geo-dot" id="hma-geo-dot"></div>
+            <span id="hma-geo-label">Position non activée</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COLONNE DROITE : calendrier + liste -->
+      <div class="hma-content">
+        <div id="hma-cal-wrap">
+          <div class="hma-cal-header">
+            <button class="hma-cal-nav" onclick="HMA.calPrev()">←</button>
+            <div class="hma-cal-month" id="hma-cal-month"></div>
+            <button class="hma-cal-nav" onclick="HMA.calNext()">→</button>
+          </div>
+          <div class="hma-cal-grid" id="hma-cal-grid"></div>
+        </div>
+
+        <div class="hma-sorties-list" id="hma-sorties-list">
+          <div style="padding:40px;text-align:center;color:var(--muted);letter-spacing:3px;font-size:11px;text-transform:uppercase;">Chargement…</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ FIREBASE ══ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, deleteDoc, doc, updateDoc, arrayUnion, arrayRemove, query, orderBy, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const cfg = {
+  apiKey:            "AIzaSyDX6gtQBLwpke9g93mu9jBW_C3iaTy163k",
+  authDomain:        "helimeainteractif-e77b3.firebaseapp.com",
+  projectId:         "helimeainteractif-e77b3",
+  storageBucket:     "helimeainteractif-e77b3.firebasestorage.app",
+  messagingSenderId: "187550061938",
+  appId:             "1:187550061938:web:d70b98052f9ddbad6d39eb"
+};
+const app  = initializeApp(cfg);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+window._HMAFB = { auth, db, collection, addDoc, getDocs, getDoc, setDoc, deleteDoc, doc, updateDoc, arrayUnion, arrayRemove, query, orderBy, where,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile };
+window.dispatchEvent(new Event('hmafb-ready'));
+</script>
+
+<script>
+window.HMA = (function(){
+'use strict';
+
+var ADMIN = 'tino.miele611@gmail.com';
+var currentUser = null;
+var allSorties  = [];
+var currentFilter = 'all';
+var currentSort   = 'date'; /* NOUVEAU */
+var calDate = new Date(); calDate.setDate(1);
+var currentChatId = null;
+var blocked = [];      /* membres que j'ai bloques (leurs messages sont masques) */
+var reports = [];      /* signalements (admin) */
+
+/* NOUVEAU — géolocalisation */
+var userLat = null, userLon = null, geoLoading = false;
+
+var MOIS_FR   = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var MOIS_COURT = ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+var DOW_FR    = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+function g(id){ return document.getElementById(id); }
+function escH(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var toastT;
+function toast(msg,err){
+  var el=g('hma-toast'); el.textContent=msg; el.className=''; el.classList.add('show');
+  if(err) el.classList.add('err');
+  clearTimeout(toastT); toastT=setTimeout(function(){ el.classList.remove('show'); },3500);
+}
+function isAdmin(){ return currentUser && currentUser.email === ADMIN; }
+
+/* NOUVEAU — Haversine (km entre deux points GPS) */
+function haversine(lat1, lon1, lat2, lon2){
+  var R = 6371, dLat=(lat2-lat1)*Math.PI/180, dLon=(lon2-lon1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2)
+        + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)
+        * Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function fmtDist(km){
+  if(km < 1)  return Math.round(km*1000)+' m';
+  if(km < 10) return km.toFixed(1)+' km';
+  return Math.round(km)+' km';
+}
+
+/* NOUVEAU — statut géo dans la barre */
+function updateGeoStatus(state, text){
+  var dot = g('hma-geo-dot'), label = g('hma-geo-label');
+  dot.className = 'hma-geo-dot'+(state==='on'?' on':state==='err'?' err':'');
+  label.textContent = text;
+}
+
+/* NOUVEAU — demander la position */
+function requestGeo(callback){
+  if(!navigator.geolocation){ updateGeoStatus('err','Non supporté'); if(callback) callback(false); return; }
+  geoLoading = true;
+  updateGeoStatus('', 'Localisation…');
+  navigator.geolocation.getCurrentPosition(
+    function(pos){
+      userLat = pos.coords.latitude; userLon = pos.coords.longitude;
+      geoLoading = false;
+      updateGeoStatus('on', 'Position obtenue');
+      if(callback) callback(true);
+    },
+    function(err){
+      geoLoading = false;
+      var msg = err.code===1?'Permission refusée':err.code===2?'Indisponible':'Délai dépassé';
+      updateGeoStatus('err', msg);
+      toast('Géolocalisation : '+msg, true);
+      if(callback) callback(false);
+    },
+    { timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+/* NOUVEAU — changer le tri */
+function setSort(val, btn){
+  if(val === 'distance' && userLat === null && !geoLoading){
+    btn.classList.add('loading');
+    requestGeo(function(ok){
+      btn.classList.remove('loading');
+      if(ok){
+        currentSort = 'distance';
+        document.querySelectorAll('.hma-sort-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        g('hma-cal-wrap').style.display = 'none';
+        renderSorties();
+      }
+    });
+    return;
+  }
+  if(geoLoading) return;
+  currentSort = val;
+  document.querySelectorAll('.hma-sort-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  g('hma-cal-wrap').style.display = val === 'distance' ? 'none' : '';
+  renderSorties();
+}
+
+/* ── AUTH ── */
+function openAuth(){ g('hma-auth').classList.add('open'); }
+function closeAuth(){ g('hma-auth').classList.remove('open'); }
+function authTab(tab,btn){
+  document.querySelectorAll('.hma-auth-tab').forEach(function(t){ t.classList.remove('active'); });
+  btn.classList.add('active');
+  g('hma-form-login').style.display    = tab==='login'    ? 'flex' : 'none';
+  g('hma-form-register').style.display = tab==='register' ? 'flex' : 'none';
+  g('hma-auth-err').textContent = '';
+}
+function authErr(m){ g('hma-auth-err').textContent = m; }
+
+function doLogin(){
+  var fb=window._HMAFB; if(!fb) return;
+  var email=g('hma-login-email').value.trim(), pw=g('hma-login-pw').value;
+  if(!email||!pw){ authErr('Remplis tous les champs'); return; }
+  fb.signInWithEmailAndPassword(fb.auth,email,pw)
+    .then(function(){ closeAuth(); })
+    .catch(function(e){ authErr(e.code==='auth/invalid-credential'?'Email ou mot de passe incorrect':e.message); });
+}
+function doRegister(){
+  var fb=window._HMAFB; if(!fb) return;
+  var name=g('hma-reg-name').value.trim(), email=g('hma-reg-email').value.trim(), pw=g('hma-reg-pw').value;
+  if(!name||!email||!pw){ authErr('Remplis tous les champs'); return; }
+  if(pw.length<6){ authErr('Mot de passe trop court (6 min)'); return; }
+  fb.createUserWithEmailAndPassword(fb.auth,email,pw)
+    .then(function(uc){ return fb.updateProfile(uc.user,{displayName:name}); })
+    .then(function(){ closeAuth(); })
+    .catch(function(e){ authErr(e.code==='auth/email-already-in-use'?'Email déjà utilisé':e.message); });
+}
+function doLogout(){ var fb=window._HMAFB; if(fb) fb.signOut(fb.auth); }
+
+function updateHeroAuth(user){
+  if(user){
+    g('hma-hero-username').textContent = (user.displayName||user.email).split(' ')[0];
+    g('hma-hero-username').style.display  = 'inline';
+    g('hma-hero-login-btn').style.display  = 'none';
+    g('hma-hero-logout-btn').style.display = 'inline';
+    if(isAdmin()) g('hma-admin-strip').style.display = 'flex';
+  } else {
+    g('hma-hero-username').style.display   = 'none';
+    g('hma-hero-login-btn').style.display  = 'inline';
+    g('hma-hero-logout-btn').style.display = 'none';
+    g('hma-admin-strip').style.display = 'none';
+    g('hma-my-sorties').style.display  = 'none';
+  }
+}
+
+window.addEventListener('hmafb-ready', function(){
+  var fb = window._HMAFB;
+  fb.onAuthStateChanged(fb.auth, function(user){
+    currentUser = user;
+    blocked = [];
+    updateHeroAuth(user);
+    loadSorties();
+    if(user) loadBlocks();
+    if(user) checkBan();
+    if(user && isAdmin()) loadReports();
+  });
+});
+
+/* ── FIRESTORE ── */
+function loadSorties(){
+  var fb = window._HMAFB; if(!fb) return;
+  /* Securite : public = sorties validees ; connecte = + les siennes ; admin = toutes */
+  var col = fb.collection(fb.db,'sorties'), jobs;
+  if(isAdmin()) jobs = [fb.getDocs(col)];
+  else {
+    jobs = [fb.getDocs(fb.query(col, fb.where('statut','==','approved')))];
+    if(currentUser) jobs.push(fb.getDocs(fb.query(col, fb.where('uid','==',currentUser.uid))));
+  }
+  /* chaque requete compte a part : si l'une echoue, on affiche quand meme le reste, et on le dit */
+  var settle = jobs.map(function(j){ return j.then(function(v){ return {ok:true,v:v}; }, function(e){ return {ok:false,e:e}; }); });
+  Promise.all(settle).then(function(res){
+    allSorties = []; var seen = {}, errs = res.filter(function(r){ return !r.ok; });
+    res.forEach(function(r){ if(r.ok) r.v.forEach(function(d){ if(seen[d.id]) return; seen[d.id]=1; allSorties.push(Object.assign({id:d.id},d.data())); }); });
+    errs.forEach(function(r){ console.error('[Agenda] chargement', r.e && r.e.code, r.e); });
+    if(isAdmin()) backfillUids();
+    allSorties.sort(function(a,b){ return (a.date||'')<(b.date||'') ? -1 : 1; });
+    try { renderCalendar(); renderSorties(); updateAdminStrip(); updateMySorties(); }
+    catch(e){ console.error('[Agenda] affichage', e); }
+    if(errs.length === res.length) loadError(errs[0].e);
+  });
+}
+function loadError(e){
+  var box = g('hma-sorties-list'); if(!box) return;
+  var code = (e && e.code) || (e && e.message) || 'inconnue';
+  box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--mute);font-size:13px;line-height:1.6;">Impossible de charger les sorties pour le moment.<br><small style="opacity:.7">Erreur : '+escH(code)+'</small><br><button class="hma-detail-btn leave" style="margin-top:14px" onclick="location.reload()">Réessayer</button></div>';
+}
+/* filet de securite : si Firebase ne repond pas du tout, on le dit au lieu de charger a l'infini */
+setTimeout(function(){
+  if(window._HMAFB) return;
+  loadError({code:'Firebase ne répond pas (connexion lente ou bloqueur de publicité)'});
+}, 15000);
+
+function updateAdminStrip(){
+  if(!isAdmin()) return;
+  var n = allSorties.filter(function(s){ return s.statut==='pending'; }).length;
+  g('hma-admin-pending-info').textContent = n
+    ? n+' sortie'+(n>1?'s':'')+' en attente de validation'
+    : 'Aucune sortie en attente';
+  var open = reports.filter(function(r){ return r.statut!=='traite'; }).length, b = g('hma-admin-reports-btn');
+  if(b){ b.style.display='inline-flex'; b.textContent = open ? open+' signalement'+(open>1?'s':'')+' à traiter' : 'Signalements'; b.classList.toggle('hot', !!open); }
+}
+
+function setFilter(val,btn){
+  currentFilter = val;
+  document.querySelectorAll('.hma-filter-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderCalendar(); renderSorties();
+}
+
+function filteredSorties(){
+  return allSorties.filter(function(s){
+    if(!isAdmin() && s.statut==='pending' && (!currentUser || s.uid!==currentUser.uid)) return false;
+    if(s.statut==='rejected') return false;
+    if(currentFilter!=='all' && s.massif!==currentFilter) return false;
+    return true;
+  });
+}
+
+/* NOUVEAU — tri selon le mode actif */
+function sortedSorties(list){
+  var today = new Date().toISOString().split('T')[0];
+  var futures = list.filter(function(s){ return s.date>=today; });
+  var passes  = list.filter(function(s){ return s.date<today; });
+  function applySort(arr){
+    if(currentSort === 'distance' && userLat !== null){
+      return arr.slice().sort(function(a,b){
+        var hasA = a.lat!=null && a.lon!=null;
+        var hasB = b.lat!=null && b.lon!=null;
+        if(!hasA && !hasB) return 0;
+        if(!hasA) return 1;
+        if(!hasB) return -1;
+        return haversine(userLat,userLon,parseFloat(a.lat),parseFloat(a.lon))
+             - haversine(userLat,userLon,parseFloat(b.lat),parseFloat(b.lon));
+      });
+    }
+    if(currentSort === 'places'){
+      return arr.slice().sort(function(a,b){
+        var pA = (parseInt(a.places)||0)-(a.participants||[]).length;
+        var pB = (parseInt(b.places)||0)-(b.participants||[]).length;
+        return pB - pA;
+      });
+    }
+    return arr.slice().sort(function(a,b){ return (a.date||'')<(b.date||'') ? -1 : 1; });
+  }
+  return applySort(futures).concat(applySort(passes));
+}
+
+/* ── CALENDRIER ── */
+function calPrev(){ calDate.setMonth(calDate.getMonth()-1); renderCalendar(); }
+function calNext(){ calDate.setMonth(calDate.getMonth()+1); renderCalendar(); }
+
+function renderCalendar(){
+  g('hma-cal-month').textContent = MOIS_FR[calDate.getMonth()]+' '+calDate.getFullYear();
+  var html = DOW_FR.map(function(d){ return '<div class="hma-cal-dow">'+d+'</div>'; }).join('');
+  var firstDay = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
+  var lastDay  = new Date(calDate.getFullYear(), calDate.getMonth()+1, 0);
+  var startDow = (firstDay.getDay()+6)%7;
+  var today    = new Date(); today.setHours(0,0,0,0);
+
+  for(var i=0;i<startDow;i++){
+    var d=new Date(firstDay); d.setDate(d.getDate()-(startDow-i));
+    html+='<div class="hma-cal-cell other-month"><span class="hma-cal-day-num">'+d.getDate()+'</span></div>';
+  }
+  var sorties = filteredSorties();
+  for(var day=1;day<=lastDay.getDate();day++){
+    var cellDate = new Date(calDate.getFullYear(), calDate.getMonth(), day);
+    var cellStr  = cellDate.toISOString().split('T')[0];
+    var isToday  = cellDate.getTime()===today.getTime();
+    var ds = sorties.filter(function(s){ return s.date===cellStr; });
+    var evHtml = ds.slice(0,2).map(function(s){
+      var cls=s.statut==='pending'?' pending':'';
+      if((s.participants||[]).length>=(s.places||0)) cls+=' complet';
+      return '<div class="hma-cal-event'+cls+'" title="'+escH(s.titre)+'">'+escH(s.titre)+'</div>';
+    }).join('');
+    var more = ds.length>2 ? '<div style="font-size:8px;color:var(--muted);padding:1px 2px;">+'+(ds.length-2)+'</div>' : '';
+    html+='<div class="hma-cal-cell'+(isToday?' today':'')+(ds.length?' has-event':'')
+      +'"><span class="hma-cal-day-num">'+day+'</span>'+evHtml+more+'</div>';
+  }
+  var rem = (7-(startDow+lastDay.getDate())%7)%7;
+  for(var j=1;j<=rem;j++) html+='<div class="hma-cal-cell other-month"><span class="hma-cal-day-num">'+j+'</span></div>';
+  g('hma-cal-grid').innerHTML = html;
+}
+
+/* ── LISTE ── */
+function renderSorties(){
+  var list = g('hma-sorties-list');
+  var today   = new Date().toISOString().split('T')[0];
+  var ordered = sortedSorties(filteredSorties()); /* NOUVEAU : utilise sortedSorties */
+
+  if(!ordered.length){
+    list.innerHTML = '<div class="hma-empty">'
+      +'<span class="hma-empty-title">Aucune sortie</span>'
+      +'Aucune sortie pour ce massif.<br>Sois le premier à en proposer une !</div>';
+    return;
+  }
+
+  list.innerHTML = ordered.map(function(s){
+    var dt  = s.date ? new Date(s.date+'T12:00:00') : null;
+    var day = dt ? dt.getDate() : '—';
+    var mon = dt ? MOIS_FR[dt.getMonth()].substr(0,3).toUpperCase() : '—';
+    var joined   = (s.participants||[]).length;
+    var places   = parseInt(s.places)||0;
+    var isFull   = joined>=places;
+    var isJoined = currentUser && (s.participants||[]).some(function(p){ return p.uid===currentUser.uid; });
+    var isOwn    = currentUser && s.uid===currentUser.uid;
+    var isPast   = s.date<today;
+    var colColor = {'Pyrénées':'orange','Massif Central':'green','Vosges':'green','Jura':'green','Corse':'orange'}[s.massif]||'';
+
+    /* NOUVEAU — badge distance si tri proximité actif */
+    var distBadge = '';
+    if(currentSort==='distance' && userLat!==null && s.lat!=null && s.lon!=null){
+      var km = haversine(userLat, userLon, parseFloat(s.lat), parseFloat(s.lon));
+      distBadge = '<span class="hma-dist-badge">'+fmtDist(km)+'</span>';
+    }
+
+    var btns = '';
+    if(isPast){
+      btns = '<div class="hma-sortie-pending-badge">Sortie passée</div>';
+      if(currentUser && (isOwn || isJoined))
+        btns += '<button class="hma-sortie-btn msg" onclick="HMA.openChat(\''+s.id+'\',\''+escH(s.titre)+'\')">💬 Messages</button>';
+      if(isAdmin())
+        btns += '<button class="hma-sortie-btn danger" onclick="HMA.deleteSortie(\''+s.id+'\')">Supprimer</button>';
+    } else if(s.statut==='pending'){
+      if(isAdmin()){
+        btns = '<button class="hma-sortie-btn approve" onclick="HMA.approveSortie(\''+s.id+'\')">✓ Valider</button>'
+             + '<button class="hma-sortie-btn reject"  onclick="HMA.rejectSortie(\''+s.id+'\')">✕ Refuser</button>'
+             + '<button class="hma-sortie-btn danger"  onclick="HMA.deleteSortie(\''+s.id+'\')">Supprimer</button>';
+      } else {
+        btns = '<div class="hma-sortie-pending-badge">En attente de validation</div>';
+        if(isOwn) btns += '<button class="hma-sortie-btn danger" onclick="HMA.deleteSortie(\''+s.id+'\')">Annuler</button>';
+      }
+    } else {
+      if(!currentUser){
+        btns = '<button class="hma-sortie-btn join" onclick="HMA.openAuth()">Rejoindre</button>';
+      } else if(isOwn){
+        btns = '<button class="hma-sortie-btn danger" onclick="HMA.deleteSortie(\''+s.id+'\')">Annuler</button>';
+        btns += '<button class="hma-sortie-btn msg" onclick="HMA.openChat(\''+s.id+'\',\''+escH(s.titre)+'\')">💬 Messages</button>';
+      } else if(isJoined){
+        btns = '<button class="hma-sortie-btn leave" onclick="HMA.leaveSortie(\''+s.id+'\')">Se désinscrire</button>';
+        btns += '<button class="hma-sortie-btn msg" onclick="HMA.openChat(\''+s.id+'\',\''+escH(s.titre)+'\')">💬 Messages</button>';
+      } else if(!isFull){
+        btns = '<button class="hma-sortie-btn join" onclick="HMA.joinSortie(\''+s.id+'\')">Rejoindre</button>';
+      } else {
+        btns = '<div class="hma-sortie-pending-badge" style="color:var(--red);border-color:rgba(200,64,48,.25);">Complet</div>';
+      }
+      if(isAdmin()) btns += '<button class="hma-sortie-btn danger" onclick="HMA.deleteSortie(\''+s.id+'\')">Supprimer</button>';
+    }
+
+    return '<div class="hma-sortie-card'+(s.statut==='pending'?' pending':'')+'" style="cursor:pointer;" data-sortie-id="'+s.id+'">'
+      +'<div class="hma-sortie-date-col '+colColor+'">'
+        +'<div class="hma-sortie-day">'+day+'</div>'
+        +'<div class="hma-sortie-month">'+mon+'</div>'
+      +'</div>'
+      +'<div class="hma-sortie-body">'
+        +'<div class="hma-sortie-title">'+escH(s.titre||'Sans titre')+'</div>'
+        +'<div class="hma-sortie-meta">'
+          +(s.massif?'<span class="hma-sortie-tag massif">'+escH(s.massif)+'</span>':'')
+          +(s.diff  ?'<span class="hma-sortie-tag diff">'+escH(s.diff)+'</span>':'')
+          +(s.heure ?'<span class="hma-sortie-tag">'+escH(s.heure)+'</span>':'')
+          +(s.lieu  ?'<span class="hma-sortie-tag">'+escH(s.lieu)+'</span>':'')
+          +distBadge
+        +'</div>'
+        +(s.description?'<div class="hma-sortie-desc">'+escH(s.description)+'</div>':'')
+        +'<div class="hma-sortie-foot">'
+          +'<span class="hma-sortie-org">Par '+escH(s.userName||'Membre')+'</span>'
+          +'<span class="hma-sortie-places'+(isFull?' complet':'')+'">'+joined+' / '+places+' participants</span>'
+        +'</div>'
+      +'</div>'
+      +'<div class="hma-sortie-actions" onclick="event.stopPropagation()">'+btns+'</div>'
+    +'</div>';
+  }).join('');
+}
+
+/* ── DRAWER DÉTAIL ── */
+function openDetail(id){
+  var s = allSorties.find(function(x){ return x.id===id; });
+  if(!s) return;
+  var today    = new Date().toISOString().split('T')[0];
+  var joined   = (s.participants||[]).length;
+  var places   = parseInt(s.places)||0;
+  var isFull   = joined >= places;
+  var isJoined = currentUser && (s.participants||[]).some(function(p){ return p.uid===currentUser.uid; });
+  var isOwn    = currentUser && s.uid === currentUser.uid;
+  var isPast   = s.date < today;
+  var dt       = s.date ? new Date(s.date+'T12:00:00') : null;
+  var dateStr  = dt ? dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '—';
+
+  g('hma-detail-title').textContent = s.titre || 'Sans titre';
+
+  var body = '';
+  body += '<div class="hma-detail-tags">';
+  if(s.massif)  body += '<span class="hma-sortie-tag massif">'+escH(s.massif)+'</span>';
+  if(s.diff)    body += '<span class="hma-sortie-tag diff">'+escH(s.diff)+'</span>';
+  if(isFull)    body += '<span class="hma-sortie-pending-badge" style="color:var(--red);border-color:rgba(200,64,48,.25);">Complet</span>';
+  if(isPast)    body += '<span class="hma-sortie-pending-badge">Sortie passée</span>';
+  if(s.statut==='pending') body += '<span class="hma-sortie-pending-badge">En attente de validation</span>';
+  body += '</div>';
+
+  body += '<div class="hma-detail-section">';
+  body += '<div class="hma-detail-section-title">Informations pratiques</div>';
+  body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Date</span><span class="hma-detail-row-val">'+escH(dateStr)+'</span></div></div>';
+  if(s.heure)  body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Heure de départ</span><span class="hma-detail-row-val">'+escH(s.heure)+'</span></div></div>';
+  if(s.lieu||s.adresse) body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Lieu de RDV</span><span class="hma-detail-row-val">'+escH(s.lieu||'')+(s.lieu&&s.adresse?'<br>':'')+escH(s.adresse||'')+(s.lat!=null&&s.lon!=null?'<br><a href="https://www.google.com/maps?q='+s.lat+','+s.lon+'" target="_blank" style="font-size:10px;letter-spacing:1px;color:var(--blue);">Voir sur Google Maps →</a>':'')+'</span></div></div>';
+  if(s.massif) body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Massif</span><span class="hma-detail-row-val">'+escH(s.massif)+'</span></div></div>';
+  if(s.diff)   body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Difficulté</span><span class="hma-detail-row-val">'+escH(s.diff)+'</span></div></div>';
+  body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Places</span><span class="hma-detail-row-val">'+joined+' / '+places+' participants</span></div></div>';
+  body += '<div class="hma-detail-row"><div class="hma-detail-row-content"><span class="hma-detail-row-label">Organisateur</span><span class="hma-detail-row-val">'+escH(s.userName||'Membre')+'</span></div></div>';
+  body += '</div>';
+
+  if(s.description){
+    body += '<div class="hma-detail-section">';
+    body += '<div class="hma-detail-section-title">Description & équipement</div>';
+    body += '<div class="hma-detail-desc">'+escH(s.description).replace(/\n/g,'<br>')+'</div>';
+    body += '</div>';
+  }
+
+  if(s.participants && s.participants.length){
+    body += '<div class="hma-detail-section">';
+    body += '<div class="hma-detail-section-title">Participants inscrits</div>';
+    body += '<div class="hma-detail-participants">';
+    s.participants.forEach(function(p){
+      body += '<div class="hma-detail-participant">'+(p.uid===s.uid?'★ ':'')+escH(p.userName||'Membre')+'</div>';
+    });
+    body += '</div></div>';
+  }
+
+  g('hma-detail-body').innerHTML = body;
+
+  /* Footer — on utilise data-attributes et addEventListener pour éviter les pb de guillemets */
+  var footer = g('hma-detail-footer');
+  footer.innerHTML = '';
+
+  function makeBtn(label, cls, fn){
+    var b = document.createElement('button');
+    b.className = 'hma-detail-btn '+cls;
+    b.innerHTML = label;
+    b.addEventListener('click', fn);
+    footer.appendChild(b);
+  }
+
+  if(!isPast && s.statut === 'approved'){
+    if(!currentUser){
+      makeBtn('Se connecter pour rejoindre','join',function(){ closeDetail(); openAuth(); });
+    } else if(isOwn){
+      makeBtn('Annuler la sortie','danger',function(){ deleteSortie(id); closeDetail(); });
+      makeBtn('💬 Messages','msg',function(){ closeDetail(); openChat(id, s.titre); });
+    } else if(isJoined){
+      makeBtn('Se désinscrire','leave',function(){ leaveSortie(id); closeDetail(); });
+      makeBtn('💬 Messages','msg',function(){ closeDetail(); openChat(id, s.titre); });
+    } else if(!isFull){
+      makeBtn('Rejoindre cette sortie','join',function(){ joinSortie(id); closeDetail(); });
+    } else {
+      makeBtn('Sortie complète','leave',function(){});
+    }
+    if(isAdmin()){
+      makeBtn('Supprimer','danger',function(){ deleteSortie(id); closeDetail(); });
+    }
+  } else if(s.statut === 'pending' && isAdmin()){
+    makeBtn('✓ Valider','join',function(){ approveSortie(id); closeDetail(); });
+    makeBtn('✕ Refuser','danger',function(){ rejectSortie(id); closeDetail(); });
+  } else if(isPast && currentUser && (isOwn || isJoined)){
+    makeBtn('💬 Messages','msg',function(){ closeDetail(); openChat(id, s.titre); });
+    if(isAdmin()) makeBtn('Supprimer','danger',function(){ deleteSortie(id); closeDetail(); });
+  }
+
+  if(currentUser && !isOwn && s.statut === 'approved'){
+    var mod = document.createElement('div'); mod.className = 'hma-mod hma-mod-detail';
+    mod.innerHTML = '<button class="hma-mod-link" data-act="report-sortie" data-sid="'+escH(id)+'" data-uid="'+escH(s.uid)+'" data-name="'+escH(s.userName||'Membre')+'">Signaler cette sortie</button>'
+      + '<button class="hma-mod-link" data-act="block" data-uid="'+escH(s.uid)+'" data-name="'+escH(s.userName||'Membre')+'">Bloquer l’organisateur</button>';
+    footer.appendChild(mod);
+  }
+
+  g('hma-detail-overlay').classList.add('open');
+  g('hma-detail-overlay').scrollTop = 0;
+}
+
+function closeDetail(e){
+  if(e && e.target !== g('hma-detail-overlay')) return;
+  g('hma-detail-overlay').classList.remove('open');
+}
+/* ── CRÉER SORTIE ── */
+function clickAdd(){
+  if(!currentUser){ openAuth(); return; }
+  g('hma-modal-overlay').classList.add('open');
+  g('hma-s-date').value = new Date().toISOString().split('T')[0];
+}
+function closeModal(){
+  g('hma-modal-overlay').classList.remove('open');
+  ['hma-s-titre','hma-s-lieu','hma-s-desc','hma-s-lat','hma-s-lon','hma-s-adresse'].forEach(function(id){ var el=g(id); if(el) el.value=''; });
+  g('hma-geocode-status').textContent = '';
+  hideSuggest();
+  g('hma-s-massif').selectedIndex=0; g('hma-s-diff').selectedIndex=0;
+  g('hma-s-places').value=4; g('hma-s-heure').value='06:00';
+}
+
+/* NOUVEAU — autocomplete adresse via Photon (Komoot/OSM, gratuit, sans clé) */
+var photonTimer = null;
+var photonSelected = false;
+
+function adresseInput(val){
+  photonSelected = false;
+  g('hma-s-lat').value = '';
+  g('hma-s-lon').value = '';
+  g('hma-geocode-status').textContent = '';
+  clearTimeout(photonTimer);
+  if(val.length < 3){ hideSuggest(); return; }
+  photonTimer = setTimeout(function(){ fetchPhoton(val); }, 350);
+}
+
+function adresseKey(e){
+  var list = g('hma-suggest-list');
+  var items = list.querySelectorAll('.hma-suggest-item');
+  var active = list.querySelector('.hma-suggest-item.active');
+  if(e.key === 'ArrowDown'){
+    e.preventDefault();
+    if(!active) items[0] && items[0].classList.add('active');
+    else { active.classList.remove('active'); var next = active.nextElementSibling; if(next) next.classList.add('active'); }
+  } else if(e.key === 'ArrowUp'){
+    e.preventDefault();
+    if(active){ active.classList.remove('active'); var prev = active.previousElementSibling; if(prev) prev.classList.add('active'); }
+  } else if(e.key === 'Enter'){
+    e.preventDefault();
+    if(active) active.click();
+  } else if(e.key === 'Escape'){
+    hideSuggest();
+  }
+}
+
+function fetchPhoton(q){
+  /* Photon restreint à la France + biais vers les Alpes */
+  var url = 'https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=6&lang=fr&bbox=-5.5,41.2,9.8,51.1';
+  fetch(url)
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(!data.features || !data.features.length){ hideSuggest(); return; }
+    showSuggest(data.features);
+  })
+  .catch(function(){ hideSuggest(); });
+}
+
+function showSuggest(features){
+  var list = g('hma-suggest-list');
+  list.innerHTML = features.map(function(f, i){
+    var p = f.properties;
+    /* Construire un label lisible : nom + commune + département */
+    var parts = [p.name, p.city || p.town || p.village, p.county || p.state].filter(Boolean);
+    var label = parts.slice(0,3).join(', ');
+    var type  = p.osm_value || p.type || '';
+    var lat   = f.geometry.coordinates[1];
+    var lon   = f.geometry.coordinates[0];
+    return '<div class="hma-suggest-item" '
+      +'data-lat="'+lat+'" data-lon="'+lon+'" data-label="'+label.replace(/"/g,"'")+'" '
+      +'onclick="HMA.selectSuggest(this)" '
+      +'style="padding:9px 13px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;">'
+      +'<div style="font-size:12px;color:var(--snow);">'+label+'</div>'
+      +(type?'<div style="font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:2px;">'+type+'</div>':'')
+      +'</div>';
+  }).join('');
+  /* Hover style via JS */
+  list.querySelectorAll('.hma-suggest-item').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ this.style.background='var(--panel2)'; });
+    el.addEventListener('mouseleave', function(){ if(!this.classList.contains('active')) this.style.background=''; });
+  });
+  list.style.display = 'block';
+}
+
+function hideSuggest(){
+  var list = g('hma-suggest-list');
+  if(list) list.style.display = 'none';
+}
+
+function selectSuggest(el){
+  var lat = el.getAttribute('data-lat');
+  var lon = el.getAttribute('data-lon');
+  var label = el.getAttribute('data-label');
+  g('hma-s-adresse').value = label;
+  g('hma-s-lat').value = parseFloat(lat).toFixed(5);
+  g('hma-s-lon').value = parseFloat(lon).toFixed(5);
+  var status = g('hma-geocode-status');
+  status.textContent = 'Localisé : '+label+' ('+parseFloat(lat).toFixed(4)+', '+parseFloat(lon).toFixed(4)+')';
+  status.style.color = 'var(--green)';
+  photonSelected = true;
+  hideSuggest();
+}
+
+/* Fermer la liste si clic ailleurs */
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#hma-suggest-list') && e.target.id !== 'hma-s-adresse') hideSuggest();
+});
+
+/* NOUVEAU — remplir lat/lon depuis le GPS */
+function geoFillModal(){
+  var status = g('hma-geocode-status');
+  status.textContent = 'Localisation GPS…';
+  status.style.color = 'var(--muted)';
+  requestGeo(function(ok){
+    if(ok){
+      g('hma-s-lat').value = userLat.toFixed(5);
+      g('hma-s-lon').value = userLon.toFixed(5);
+      g('hma-s-adresse').value = '';
+      status.textContent = 'Position GPS obtenue (' + userLat.toFixed(4) + ', ' + userLon.toFixed(4) + ')';
+      status.style.color = 'var(--green)';
+      toast('Position remplie ✓');
+    } else {
+      status.textContent = '';
+    }
+  });
+}
+
+function saveSortie(){
+  var fb=window._HMAFB; if(!fb||!currentUser) return;
+  var titre=g('hma-s-titre').value.trim(), massif=g('hma-s-massif').value, date=g('hma-s-date').value;
+  if(!titre||!massif||!date){ toast('Titre, massif et date sont requis',true); return; }
+  var btn=g('hma-btn-submit'); btn.disabled=true; btn.textContent='Envoi…';
+  var data={
+    uid: currentUser.uid,
+    userName: currentUser.displayName||currentUser.email.split('@')[0],
+    titre, massif, date,
+    heure: g('hma-s-heure').value||'',
+    lieu: g('hma-s-lieu').value.trim()||'',
+    diff: g('hma-s-diff').value||'',
+    places: parseInt(g('hma-s-places').value)||4,
+    description: g('hma-s-desc').value.trim()||'',
+    lat: parseFloat(g('hma-s-lat').value)||null, /* NOUVEAU */
+    lon: parseFloat(g('hma-s-lon').value)||null, /* NOUVEAU */
+    adresse: g('hma-s-adresse').value.trim()||null,
+    statut: isAdmin()?'approved':'pending',
+    participants: [],
+    participantUids: [],
+    createdAt: new Date().toISOString()
+  };
+  fb.addDoc(fb.collection(fb.db,'sorties'),data)
+    .then(function(){ toast(isAdmin()?'Sortie publiée ✓':'Sortie soumise — en attente de validation ✓'); closeModal(); loadSorties(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); })
+    .finally(function(){ btn.disabled=false; btn.textContent='Soumettre la sortie →'; });
+}
+
+/* ── REJOINDRE / QUITTER ── */
+function joinSortie(id){
+  if(!currentUser){ openAuth(); return; }
+  var fb=window._HMAFB; if(!fb) return;
+  var s=allSorties.find(function(x){ return x.id===id; }); if(!s) return;
+  if((s.participants||[]).length>=(s.places||0)){ toast('Cette sortie est complète',true); return; }
+  fb.updateDoc(fb.doc(fb.db,'sorties',id),{
+    participants: fb.arrayUnion({uid:currentUser.uid, userName:currentUser.displayName||currentUser.email.split('@')[0]}),
+    participantUids: fb.arrayUnion(currentUser.uid)
+  }).then(function(){ toast('Inscription confirmée ✓'); loadSorties(); })
+  .catch(function(e){ console.error('joinSortie', e); toast(e && e.code==='permission-denied' ? 'Inscription refusée par Firebase : vérifie que les nouvelles règles sont bien publiées' : 'Erreur : '+e.message,true); });
+}
+function leaveSortie(id){
+  if(!currentUser) return;
+  var fb=window._HMAFB; if(!fb) return;
+  var s=allSorties.find(function(x){ return x.id===id; });
+  var me=(s.participants||[]).find(function(p){ return p.uid===currentUser.uid; }); if(!me) return;
+  fb.updateDoc(fb.doc(fb.db,'sorties',id),{ participants: fb.arrayRemove(me), participantUids: fb.arrayRemove(currentUser.uid) })
+    .then(function(){ toast('Désinscription effectuée'); loadSorties(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+
+/* ── ADMIN ── */
+function approveSortie(id){
+  var fb=window._HMAFB; if(!fb) return;
+  fb.updateDoc(fb.doc(fb.db,'sorties',id),{statut:'approved'})
+    .then(function(){ toast('Sortie approuvée ✓'); loadSorties(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+function rejectSortie(id){
+  if(!confirm('Refuser et masquer cette sortie ?')) return;
+  var fb=window._HMAFB; if(!fb) return;
+  fb.updateDoc(fb.doc(fb.db,'sorties',id),{statut:'rejected'})
+    .then(function(){ toast('Sortie refusée'); loadSorties(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+function deleteSortie(id){
+  if(!confirm('Supprimer définitivement cette sortie ?')) return;
+  var fb=window._HMAFB; if(!fb) return;
+  fb.deleteDoc(fb.doc(fb.db,'sorties',id))
+    .then(function(){ toast('Sortie supprimée'); loadSorties(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+
+/* ══ MESSAGERIE ══ */
+function openChat(id, titre){
+  if(!currentUser){ openAuth(); return; }
+  currentChatId = id;
+  g('hma-chat-title').textContent = titre;
+  g('hma-chat-overlay').classList.add('open');
+  g('hma-chat-input').value = '';
+  loadMessages(id);
+}
+function closeChat(){
+  g('hma-chat-overlay').classList.remove('open');
+  currentChatId = null;
+}
+function loadMessages(sortieId){
+  var fb = window._HMAFB; if(!fb) return;
+  var msgs = g('hma-chat-messages');
+  msgs.innerHTML = '<div class="hma-chat-empty">Chargement…</div>';
+  fb.getDocs(
+    fb.query(fb.collection(fb.db,'sorties',sortieId,'messages'), fb.orderBy('createdAt','asc'))
+  ).then(function(snap){
+    if(snap.empty){
+      msgs.innerHTML = '<div class="hma-chat-empty">Aucun message — lancez la conversation !</div>';
+      return;
+    }
+    msgs.innerHTML = ''; var hidden = 0;
+    snap.forEach(function(d){
+      var m = d.data();
+      if(m.uid && blocked.indexOf(m.uid) !== -1){ hidden++; return; }
+      var isOwn = currentUser && m.uid === currentUser.uid;
+      var time = '';
+      if(m.createdAt){
+        var dt = new Date(m.createdAt);
+        time = dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})
+             + ' ' + dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+      }
+      var acts = isOwn
+        ? '<button class="hma-mod-link" data-act="delmsg" data-mid="'+escH(d.id)+'">Supprimer</button>'
+        : '<button class="hma-mod-link" data-act="report-msg" data-mid="'+escH(d.id)+'" data-uid="'+escH(m.uid)+'" data-name="'+escH(m.userName||'Membre')+'">Signaler</button>'
+         +'<button class="hma-mod-link" data-act="block" data-uid="'+escH(m.uid)+'" data-name="'+escH(m.userName||'Membre')+'">Bloquer</button>'
+         +(isAdmin()?'<button class="hma-mod-link" data-act="delmsg" data-mid="'+escH(d.id)+'">Supprimer</button>':'');
+      msgs.innerHTML += '<div class="hma-chat-msg'+(isOwn?' own':'')+'" data-mid="'+escH(d.id)+'">'
+        +'<div class="hma-chat-msg-meta"><span>'+escH(m.userName||'Membre')+'</span>'+time+'<span class="hma-mod">'+acts+'</span></div>'
+        +'<div class="hma-chat-msg-text">'+escH(m.text)+'</div>'
+        +'</div>';
+    });
+    if(hidden) msgs.innerHTML += '<div class="hma-chat-empty" style="padding:10px">'+hidden+' message'+(hidden>1?'s':'')+' masqué'+(hidden>1?'s':'')+' (membre bloqué)</div>';
+    msgs.scrollTop = msgs.scrollHeight;
+  }).catch(function(e){
+    msgs.innerHTML = '<div class="hma-chat-empty">'+(e && e.code==='permission-denied' ? 'Messagerie réservée aux participants de la sortie' : 'Erreur de chargement')+'</div>';
+    console.error(e);
+  });
+}
+function sendMessage(){
+  var fb = window._HMAFB; if(!fb||!currentUser||!currentChatId) return;
+  var input = g('hma-chat-input');
+  var text  = input.value.trim();
+  if(!text) return;
+  if(text.length > 2000){ toast('Message trop long (2000 caractères max)', true); return; }
+  input.value = '';
+  fb.addDoc(fb.collection(fb.db,'sorties',currentChatId,'messages'),{
+    uid:       currentUser.uid,
+    userName:  currentUser.displayName || currentUser.email.split('@')[0],
+    text:      text,
+    createdAt: new Date().toISOString()
+  }).then(function(){ loadMessages(currentChatId); })
+  .catch(function(e){ toast(e && e.code==='permission-denied' ? 'Envoi impossible (compte suspendu ou sortie non rejointe)' : 'Erreur : '+e.message, true); });
+}
+
+/* ══ MODÉRATION : bloquer, signaler, bannir ══ */
+/* membre suspendu : on lui dit pourquoi (obligation d'informer la personne visee) */
+function checkBan(){
+  var fb=window._HMAFB; if(!fb||!currentUser) return;
+  fb.getDoc(fb.doc(fb.db,'bannis',currentUser.uid)).then(function(d){
+    if(!d.exists()) return;
+    var m = d.data(), el = document.createElement('div');
+    el.className = 'hma-ban-note';
+    el.textContent = 'Ton compte est suspendu de la communauté depuis le '+(m.le?new Date(m.le).toLocaleDateString('fr-FR'):'—')+'. Motif : '+(m.motif||'non-respect des règles')+'. Tu peux contester cette décision en écrivant à l’équipe Helimea.';
+    var root = g('hma-root') || document.body; root.insertBefore(el, root.firstChild);
+  }).catch(function(){});
+}
+function loadBlocks(){
+  var fb=window._HMAFB; if(!fb||!currentUser) return;
+  fb.getDoc(fb.doc(fb.db,'blocages',currentUser.uid)).then(function(d){
+    blocked = (d.exists() && d.data().uids) || [];
+  }).catch(function(){});
+}
+function blockUser(uid, name){
+  var fb=window._HMAFB; if(!fb||!currentUser||!uid||uid===currentUser.uid) return;
+  if(!confirm('Bloquer '+name+' ? Tu ne verras plus ses messages. Tu pourras le débloquer depuis ce même menu.')) return;
+  fb.setDoc(fb.doc(fb.db,'blocages',currentUser.uid),{ uids: fb.arrayUnion(uid) },{merge:true})
+    .then(function(){ if(blocked.indexOf(uid)===-1) blocked.push(uid); toast(name+' est bloqué'); if(currentChatId) loadMessages(currentChatId); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+function unblockAll(){
+  var fb=window._HMAFB; if(!fb||!currentUser) return;
+  if(!blocked.length){ toast('Aucun membre bloqué'); return; }
+  if(!confirm('Débloquer les '+blocked.length+' membre(s) bloqué(s) ?')) return;
+  fb.setDoc(fb.doc(fb.db,'blocages',currentUser.uid),{ uids: [] })
+    .then(function(){ blocked=[]; toast('Membres débloqués'); if(currentChatId) loadMessages(currentChatId); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+var REASONS = ['Harcèlement ou insultes','Contenu haineux ou discriminatoire','Contenu sexuel ou choquant','Arnaque ou spam','Mise en danger (itinéraire, sécurité)','Atteinte à la vie privée','Autre contenu illégal','Autre'];
+function openReport(info){
+  if(!currentUser){ openAuth(); return; }
+  var ov = g('hma-report-overlay');
+  g('hma-report-target').textContent = info.kind==='message' ? 'Message de '+info.name : 'Sortie organisée par '+info.name;
+  g('hma-report-reason').innerHTML = REASONS.map(function(r){ return '<option>'+escH(r)+'</option>'; }).join('');
+  g('hma-report-text').value = '';
+  ov._info = info; ov.classList.add('open');
+}
+function closeReport(){ g('hma-report-overlay').classList.remove('open'); }
+function sendReport(){
+  var fb=window._HMAFB, ov=g('hma-report-overlay'), info=ov._info; if(!fb||!currentUser||!info) return;
+  var data = {
+    reporterUid: currentUser.uid,
+    reporterName: currentUser.displayName||currentUser.email.split('@')[0],
+    kind: info.kind, sortieId: info.sid||'', messageId: info.mid||'',
+    targetUid: info.uid||'', targetName: info.name||'',
+    contenu: String(info.text||'').slice(0,2000),
+    motif: g('hma-report-reason').value,
+    details: g('hma-report-text').value.trim().slice(0,1000),
+    statut: 'ouvert', createdAt: new Date().toISOString()
+  };
+  fb.addDoc(fb.collection(fb.db,'signalements'), data)
+    .then(function(){ closeReport(); toast('Signalement envoyé. Merci, il sera examiné rapidement.'); if(info.block && info.uid) blockUser(info.uid, info.name); })
+    .catch(function(e){ console.error('signalement', e); toast(e && e.code==='permission-denied' ? 'Signalement refusé par Firebase : vérifie que les nouvelles règles sont bien publiées' : 'Erreur : '+e.message,true); });
+}
+function deleteMessage(mid){
+  var fb=window._HMAFB; if(!fb||!currentChatId) return;
+  if(!confirm('Supprimer ce message ?')) return;
+  fb.deleteDoc(fb.doc(fb.db,'sorties',currentChatId,'messages',mid))
+    .then(function(){ toast('Message supprimé'); loadMessages(currentChatId); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+/* clics sur les petits liens Signaler / Bloquer / Supprimer */
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.hma-mod-link'); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  var act=b.getAttribute('data-act'), uid=b.getAttribute('data-uid'), name=b.getAttribute('data-name')||'ce membre';
+  if(act==='block') blockUser(uid, name);
+  else if(act==='delmsg') deleteMessage(b.getAttribute('data-mid'));
+  else if(act==='report-msg'){
+    var row = b.closest('.hma-chat-msg'), txt = row ? (row.querySelector('.hma-chat-msg-text')||{}).textContent : '';
+    openReport({kind:'message', sid:currentChatId, mid:b.getAttribute('data-mid'), uid:uid, name:name, text:txt});
+  } else if(act==='report-sortie'){
+    var s = allSorties.find(function(x){ return x.id===b.getAttribute('data-sid'); }) || {};
+    openReport({kind:'sortie', sid:s.id, uid:uid, name:name, text:(s.titre||'')+' — '+(s.description||'')});
+  } else if(act==='unblock-all') unblockAll();
+  else if(act==='rep-done') reportDone(b.getAttribute('data-rid'));
+  else if(act==='rep-ban') banUser(b.getAttribute('data-uid'), name, b.getAttribute('data-rid'));
+  else if(act==='rep-delmsg') adminDeleteMsg(b.getAttribute('data-sid'), b.getAttribute('data-mid'), b.getAttribute('data-rid'));
+  else if(act==='rep-delsortie'){ deleteSortie(b.getAttribute('data-sid')); reportDone(b.getAttribute('data-rid'), true); }
+}, true);
+
+/* ── admin : signalements et bannissements ── */
+function loadReports(){
+  var fb=window._HMAFB; if(!fb||!isAdmin()) return;
+  fb.getDocs(fb.query(fb.collection(fb.db,'signalements'), fb.orderBy('createdAt','desc'))).then(function(snap){
+    reports = []; snap.forEach(function(d){ reports.push(Object.assign({id:d.id}, d.data())); });
+    updateAdminStrip(); if(g('hma-reports-overlay').classList.contains('open')) renderReports();
+  }).catch(function(e){ console.warn('signalements', e); });
+}
+function openReports(){ renderReports(); g('hma-reports-overlay').classList.add('open'); }
+function closeReports(){ g('hma-reports-overlay').classList.remove('open'); }
+function renderReports(){
+  var box = g('hma-reports-list');
+  if(!reports.length){ box.innerHTML = '<div class="hma-chat-empty">Aucun signalement</div>'; return; }
+  box.innerHTML = reports.map(function(r){
+    var dt = r.createdAt ? new Date(r.createdAt).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+    var a = 'data-rid="'+escH(r.id)+'" data-uid="'+escH(r.targetUid)+'" data-name="'+escH(r.targetName)+'" data-sid="'+escH(r.sortieId)+'" data-mid="'+escH(r.messageId)+'"';
+    return '<div class="hma-report-card'+(r.statut==='traite'?' done':'')+'">'
+      +'<div class="hma-chat-msg-meta"><span>'+escH(r.motif||'Signalement')+'</span>'+escH(dt)+(r.statut==='traite'?' · traité':'')+'</div>'
+      +'<div class="hma-report-line"><b>Visé :</b> '+escH(r.targetName||'?')+' ('+(r.kind==='message'?'message':'sortie')+')</div>'
+      +'<div class="hma-report-line"><b>Par :</b> '+escH(r.reporterName||'?')+'</div>'
+      +(r.contenu?'<div class="hma-chat-msg-text">'+escH(r.contenu)+'</div>':'')
+      +(r.details?'<div class="hma-report-line"><b>Précisions :</b> '+escH(r.details)+'</div>':'')
+      +(r.decision?'<div class="hma-report-line"><b>Décision :</b> '+escH(r.decision)+'</div>':'')
+      +(r.statut==='traite'?'':'<div class="hma-mod">'
+        +(r.kind==='message'&&r.messageId?'<button class="hma-mod-link" data-act="rep-delmsg" '+a+'>Supprimer le message</button>':'')
+        +(r.kind==='sortie'&&r.sortieId?'<button class="hma-mod-link" data-act="rep-delsortie" '+a+'>Supprimer la sortie</button>':'')
+        +'<button class="hma-mod-link" data-act="rep-ban" '+a+'>Suspendre le membre</button>'
+        +'<button class="hma-mod-link" data-act="rep-done" '+a+'>Classer sans suite</button></div>')
+      +'</div>';
+  }).join('');
+}
+function reportDone(rid, silent, decision){
+  var fb=window._HMAFB; if(!fb||!rid) return Promise.resolve();
+  return fb.updateDoc(fb.doc(fb.db,'signalements',rid),{ statut:'traite', decision: decision||'Classé sans suite', traiteLe: new Date().toISOString() })
+    .then(function(){ if(!silent) toast('Signalement traité'); loadReports(); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+function adminDeleteMsg(sid, mid, rid){
+  var fb=window._HMAFB; if(!fb||!sid||!mid) return;
+  if(!confirm('Supprimer ce message ?')) return;
+  fb.deleteDoc(fb.doc(fb.db,'sorties',sid,'messages',mid))
+    .then(function(){ return reportDone(rid, true, 'Message supprimé'); })
+    .then(function(){ toast('Message supprimé'); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+function banUser(uid, name, rid){
+  var fb=window._HMAFB; if(!fb||!uid) return;
+  var why = prompt('Suspendre '+name+' : il ne pourra plus écrire, créer de sortie ni en rejoindre.\nMotif (gardé pour ton historique) :','Non-respect des règles de la communauté');
+  if(why===null) return;
+  fb.setDoc(fb.doc(fb.db,'bannis',uid),{ name:name, motif:why, le:new Date().toISOString() })
+    .then(function(){ return reportDone(rid, true, 'Membre suspendu : '+why); })
+    .then(function(){ toast(name+' est suspendu'); })
+    .catch(function(e){ toast('Erreur : '+e.message,true); });
+}
+/* complete participantUids sur les anciennes sorties (necessaire pour la messagerie privee) */
+function backfillUids(){
+  var fb=window._HMAFB; if(!fb) return;
+  allSorties.forEach(function(s){
+    var want=(s.participants||[]).map(function(p){ return p.uid; }).filter(Boolean);
+    var have=s.participantUids||[];
+    if(want.length!==have.length || want.some(function(u){ return have.indexOf(u)===-1; }))
+      fb.updateDoc(fb.doc(fb.db,'sorties',s.id),{ participantUids: want }).catch(function(){});
+  });
+}
+
+/* ══ MES SORTIES ══ */
+function updateMySorties(){
+  if(!currentUser){ g('hma-my-sorties').style.display='none'; return; }
+  var mes = allSorties.filter(function(s){
+    if(s.statut==='rejected') return false;
+    return s.uid===currentUser.uid ||
+      (s.participants||[]).some(function(p){ return p.uid===currentUser.uid; });
+  });
+  var list = g('hma-my-sorties-list');
+  if(!mes.length){
+    list.innerHTML = '<div style="font-size:10px;color:#fff;opacity:.6;letter-spacing:1px;font-style:italic;text-shadow:0 1px 8px rgba(8,14,22,.7);">Aucune sortie pour l\'instant</div>';
+  } else {
+    list.innerHTML = mes.map(function(s){
+      var dt = s.date ? new Date(s.date+'T12:00:00') : null;
+      var dateStr = dt ? dt.getDate()+' '+MOIS_COURT[dt.getMonth()] : '—';
+      var isOwn = s.uid === currentUser.uid;
+      return '<div class="hma-my-sortie-item" onclick="HMA.openChat(\''+s.id+'\',\''+escH(s.titre)+'\')">'
+        +'<span class="hma-my-sortie-date">'+dateStr+' · '+(isOwn?'organisateur':'participant')+'</span>'
+        +escH(s.titre||'Sans titre')
+        +'</div>';
+    }).join('');
+  }
+  g('hma-my-sorties').style.display = 'block';
+}
+
+/* ── INIT ── */
+renderCalendar();
+
+/* Listener délégué — clic sur une carte de sortie */
+document.addEventListener('click', function(e){
+  var card = e.target.closest('[data-sortie-id]');
+  if(!card) return;
+  /* Ignorer si le clic est sur un bouton d'action */
+  if(e.target.closest('.hma-sortie-actions')) return;
+  openDetail(card.getAttribute('data-sortie-id'));
+});
+
+return {
+  openAuth, closeAuth, authTab, doLogin, doRegister, doLogout,
+  openDetail, closeDetail,
+  setFilter, setSort,
+  calPrev, calNext,
+  clickAdd, closeModal, saveSortie, geoFillModal,
+  adresseInput, adresseKey, selectSuggest,
+  joinSortie, leaveSortie,
+  approveSortie, rejectSortie, deleteSortie,
+  openChat, closeChat, sendMessage,
+  closeReport, sendReport, openReports, closeReports, unblockAll
+};
+})();
+</script>
+
+<!-- ══ MOTEUR FOND CIEL + MONTAGNES (adapté de la page d'accueil Helimea) ══ -->
+<script>
+(function(){
+const _q=s=>document.querySelector(s);const _stub={textContent:'',style:{},classList:{add:function(){},remove:function(){},toggle:function(){}},setAttribute:function(){},getContext:function(){return null}};const $=s=>_q(s)||_stub;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const LOC={lat:45.924,lon:6.869};
+const PRESETS={
+ clear:{cond:'clear',label:'Grand beau',temp:14,wind:8,cover:.04,p:0},
+ partly:{cond:'partly',label:'Éclaircies',temp:11,wind:14,cover:.45,p:0},
+ cloudy:{cond:'cloudy',label:'Couvert',temp:8,wind:18,cover:.95,p:0},
+ fog:{cond:'fog',label:'Brouillard',temp:3,wind:4,cover:.75,p:0},
+ rain:{cond:'rain',label:'Pluie',temp:7,wind:24,cover:.97,p:.7},
+ snow:{cond:'snow',label:'Neige',temp:-4,wind:18,cover:.97,p:.75},
+ storm:{cond:'storm',label:'Orage',temp:19,wind:42,cover:1,p:1}
+};
+function mapCode(c){
+ if(c===0)return{cond:'clear',label:'Grand beau',p:0};
+ if(c<=2)return{cond:'partly',label:'Éclaircies',p:0};
+ if(c===3)return{cond:'cloudy',label:'Couvert',p:0};
+ if(c===45||c===48)return{cond:'fog',label:'Brouillard',p:0};
+ if(c>=51&&c<=57)return{cond:'rain',label:'Bruine',p:.3};
+ if((c>=61&&c<=67)||(c>=80&&c<=82)){const h=c===65||c===82;return{cond:'rain',label:h?'Forte pluie':'Pluie',p:h?1:.65}}
+ if((c>=71&&c<=77)||c===85||c===86){const h=c===75||c===86;return{cond:'snow',label:h?'Forte neige':'Neige',p:h?1:.6}}
+ if(c>=95)return{cond:'storm',label:'Orage',p:1};
+ return{cond:'partly',label:'Variable',p:0};
+}
+
+function sunPos(date,lat,lon){
+ const r=Math.PI/180;
+ const doy=(date-Date.UTC(date.getUTCFullYear(),0,0))/864e5;
+ const decl=23.44*Math.sin(r*(360/365)*(doy-81));
+ const utcH=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+ const ha=(utcH+lon/15-12)*15;
+ const el=Math.asin(Math.sin(lat*r)*Math.sin(decl*r)+Math.cos(lat*r)*Math.cos(decl*r)*Math.cos(ha*r))/r;
+ return{el,ha};
+}
+
+const SKY=[[-18,'#03060d','#0a1222'],[-10,'#0b1530','#26304f'],[-4,'#1f2d58','#8a5a7a'],[0,'#34508a','#f08a55'],[5,'#4a7fbf','#f6c493'],[14,'#3b7cc6','#bfdcf0'],[45,'#2b6bb6','#a8d0ef']].map(k=>[k[0],hex(k[1]),hex(k[2])]);
+function skyAt(el){
+ if(el<=SKY[0][0])return[SKY[0][1],SKY[0][2]];
+ for(let i=1;i<SKY.length;i++){if(el<=SKY[i][0]){const a=SKY[i-1],b=SKY[i],t=(el-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],t),mix(a[2],b[2],t)]}}
+ const l=SKY[SKY.length-1];return[l[1],l[2]];
+}
+
+function ridge(seed,rough){
+ const r=rng(seed),N=256,a=new Array(N+1);a[0]=r();a[N]=r();
+ let step=N,d=1;
+ while(step>1){const h=step/2;for(let i=h;i<N;i+=step)a[i]=(a[i-h]+a[i+h])/2+(r()-.5)*d;d*=rough;step=h}
+ const mn=Math.min(...a),mx=Math.max(...a);return a.map(v=>(v-mn)/(mx-mn));
+}
+// Vraie ligne de crête : massif du Mont-Blanc vu depuis le Brévent.
+// [azimut°, angle d'élévation°] calculés depuis les coordonnées et altitudes réelles des sommets ; cols interpolés.
+const RIDGE=[[63,2.2],[68,3.6],[73,5.57],[76,4.6],[79.3,5.44],[84,5.0],[87.5,7.2],[89.6,8.76],[90.8,7.45],[93,5.6],[97,4.2],[103,3.2],[108,4.8],[113.7,6.64],[116,6.0],[118.8,6.98],[121.7,6.91],[124.3,7.5],[128,7.0],[131.9,7.07],[133.2,8.87],[138,8.0],[142,8.6],[147.8,10.21],[151,8.9],[155.6,10.26],[159,9.9],[162.5,10.84],[165.5,10.4],[169.1,11.19],[173,10.6],[178,9.78],[181,8.9],[183.9,8.14],[185.5,7.7],[187.4,7.87],[193,5.8],[200,3.6],[208,2.4]];
+const DENSE=(()=>{const r=rng(42),out=[];
+ for(let i=0;i<RIDGE.length-1;i++){const [a0,e0]=RIDGE[i],[a1,e1]=RIDGE[i+1],L=a1-a0;
+  const mid=(a0+a1)/2,jag=mid>110&&mid<136?1.7:mid>158&&mid<182?.45:1;
+  const n=Math.max(2,Math.round(L*4)),seg=new Array(n+1).fill(0);
+  let step=1;while(step<n)step*=2;const tmp=new Array(step+1).fill(0);let d=Math.min(.55,L*.07)*jag,st=step;
+  while(st>1){const h=st/2;for(let k=h;k<step;k+=st)tmp[k]=(tmp[k-h]+tmp[k+h])/2+(r()-.5)*d;d*=.55;st=h}
+  for(let k=0;k<n;k++){const t=k/n;out.push([a0+L*t,e0+(e1-e0)*t+tmp[Math.round(t*step)]])}}
+ out.push(RIDGE[RIDGE.length-1]);return out})();
+/* Silhouettes Helimea (montagnes_pour_le_site 01 a 05), comme sur l'accueil */
+const SCENE_DY = [-102, 0, -75, 0, 0], SCENE_TOP = -65;
+  const SCENE = ['0,194.3,15.7,187.8,30.1,169.6,49.4,171.5,55.6,185.4,79.3,185.1,86.6,191.6,104.6,188.9,113.5,189.4,129.6,183.5,154.8,192.4,177.7,176.1,194.8,157.9,200.5,159.1,208.1,153.6,214.3,156.9,218.7,155,227.4,162.3,238.3,164.5,256.2,159.9,278.8,174,294.2,177,311.9,166.4,323.1,164.8,335.3,155,345.8,152.3,368.5,137,374.5,143.5,389.8,138.6,399.3,139.5,409.5,131.2,420.1,136.3,445.1,98,463.8,82.7,467,85.5,504.1,56.9,516.2,56.9,534,48.1,546.3,47.1,550.7,49.4,586.8,47.1,606.1,40.9,651.5,67.4,655.7,67.6,658.1,70,666.7,74.1,681.8,75.2,684.5,78.6,701.4,80.6,722,94.3,731.6,89.4,733.3,91.1,760.5,88.3,770,93.5,778.5,85.4,782.3,85.2,789.5,78.3,795.2,80.9,808.8,91.8,820.3,92,825.8,96.5,833.3,97.7,836.2,103.4,851.5,119.2,862.3,125.9,866.1,119.3,868.4,119.2,882.4,112.6,889.2,102,895.1,102.7,900.3,102.3,908,107,917.3,107.8,928.6,93.7,945.4,92.9,952.1,97.8,958.3,106.6,968.8,125.2,988.5,145.8,1040.4,160.7,1077.6,156.6,1099.6,167.5,1137.7,161.5,1142.8,168.8,1163.8,163.1,1168.3,169.7,1197.1,161,1211,151.5,1216.7,153.9,1225.2,154.3,1233.9,163.1,1240,163.7,1245.3,179.3,1258.7,180.2,1260.3,183.8,1278.3,183.4,1289.9,194.3',
+    '0,231,15,221.7,36.1,223.9,60.2,226.4,73.6,220.3,100.2,220.3,163.4,204.4,267.5,160.1,283.7,149.4,283.7,144.2,289.4,142.8,290.3,136.1,302.7,136.1,304.2,132.2,309.1,128.4,309.1,123.9,310.9,117.5,320.1,117.5,321.4,112.4,323.8,111.7,325.3,108.1,339.6,111.7,341.9,109.8,350.1,110.4,353.1,107.5,359.6,108.3,361.8,104,367.5,105.2,372.3,106,376.3,105.2,376.8,104,382.3,104,386.5,106.8,392.6,107,393,107.5,398,105.5,406.7,108.4,412,109.9,418.9,109.7,420.9,111.3,426.7,110.9,461.8,122,476.8,129.6,498.4,130.2,514,124.9,525.5,129.8,529.7,119.4,533,119.3,534.8,111.8,539.5,111.2,541.8,99.9,546.5,99.4,554.6,95.6,561.9,87,565.6,84.9,593.1,61,608.5,59.1,646.9,61.5,676.5,59.1,686,56.4,711.1,56.4,716.7,46.3,720,43.6,721,40.9,732,34.1,755.6,29.2,773.8,27.6,802.2,25.6,811.9,20.9,822.7,20.1,829.5,16.8,849.7,11.8,872.1,4.8,888.3,4.3,898,1,908.1,1,908.1,2.2,927.3,1,929.7,8.9,938.6,9.5,942.6,14.1,945,49.3,945.7,50.1,947.1,65.5,964.8,75.3,965.7,78.2,978.5,94.1,985.5,97.8,993.8,106.2,998.1,115,1003.9,115.3,1007.1,121.9,1012.8,123.9,1023.4,124.1,1029.2,130.6,1047.5,135.1,1061.2,135.1,1076.6,140.3,1081.3,142.8,1089.8,145.1,1107,146.7,1119,152.2,1138.5,155.1,1144.6,158.4,1154.6,159.4,1157.4,160.6,1162.2,161.1,1171.1,166.8,1190.4,168.8,1289.9,172.7,1289.9,231',
+    '0,259.2,20.8,240.7,40.4,231.4,61,210.8,67.8,209,77.7,203,94.6,205.1,127.5,192.9,143,192.9,185.4,177.1,202.1,177.8,245.1,166.8,296.2,192.1,332.8,214.2,376.1,222,398.9,222.5,419.4,213,429.2,213,450.8,208.2,457.7,209.4,492.4,202,495.6,205.8,517.6,207,522.1,202.7,558.7,201,564.7,205.5,570.9,206.3,601.3,236.1,612.7,234.7,624.4,240.9,643.8,250.5,667.7,256.7,676.5,257.5,686.6,258.7,695.2,262.7,707.1,268.4,721.9,273.6,740.3,271,752.8,274,768.5,280.4,786.6,290.6,804.4,299.7,819.1,301.7,847.8,311.5,890.9,307.3,926.6,305.8,956,296.4,996.6,281.4,1035.1,268.4,1059.2,262.2,1069.1,260.3,1072.8,258.7,1076,258.9,1079.9,258.6,1099.3,250.2,1103.6,250.2,1139.7,235.1,1144.3,235,1154.9,240.7,1159.9,241.5,1164.9,241.5,1169.6,245.2,1173.5,247.6,1187.5,249.1,1193.5,250.1,1198.5,249.9,1200.4,249.1,1204.7,248.8,1206.1,251.4,1220.2,255.3,1227.9,257.8,1233.4,259.2,1235,259.2,1240.2,259.3,1242.9,257.7,1244.2,254.1,1249.3,251.7,1261.5,248.4,1264.9,247.6,1267,246,1272,243.9,1277.2,241.2,1284.8,239.7,1289.9,239.9',
+    '0,343.8,0,292.5,125.6,281.1,239.4,275.4,366.4,275.4,496.3,275.4,541.1,275.4,541.1,248.2,552,243,567.4,244.6,571.9,246.8,571.9,224,573.8,202.9,582.5,179.5,584.5,170.7,582.5,168.3,584.5,162.8,584.5,158.8,587.8,158.8,587.8,162.8,590,165.5,590,170.4,589,172.8,589,175.2,590,179.7,596.1,194.9,596.1,174.7,603.5,174.9,605.8,174.5,605.8,138.2,603.3,138.2,603.3,133.2,608.1,133.2,608.1,130.5,611.3,130.5,611.3,133.6,615.4,133.6,615.4,138.1,611.4,138.1,611.4,174.4,614.6,175.5,624.9,175.5,624.9,188.5,622.9,188.5,622.9,210,636.4,208.4,642.1,205,644.3,197.4,649.7,197.4,649.7,156.2,660.5,156.2,662.7,156.2,662.7,112.2,660.1,112.2,660.1,110,662.7,110,662.7,107.6,665.2,107.6,665.2,110,667.2,110,667.2,112.2,664.9,112.2,664.9,155.9,678.8,155.9,678.8,179.8,684,179.8,686.1,179.8,686.1,140.4,683.8,140.4,683.8,138,686.1,138,686.1,135.7,688.4,135.7,688.4,138,690.8,138,690.8,140.3,688.5,140.3,688.5,179.8,702.8,179.8,702.8,190.1,707.1,188.4,707.5,185.1,712.1,185.1,712.1,172.2,712.1,169.8,710.4,168.4,708,166.3,707.4,162.8,707.7,160.9,710.1,161,710.9,161.9,712.1,162.5,711.7,160.4,712.4,159.4,713.7,159.3,714.6,159.6,714.6,160.8,714,161.9,714,163.1,714,164.6,714.6,166.8,714.6,169.2,714.6,170.2,714.6,172.1,714.6,185.1,719.2,185.1,731.4,197.5,731.4,173.1,729.2,170.9,729.2,162.8,732.8,159.2,742.6,159.2,742.6,145.6,743.9,144.3,743.9,116.5,741.1,116.5,741.1,113.7,743.9,113.7,743.9,110.5,746.8,110.5,746.8,113.7,749,113.7,749,116.8,746.7,116.8,746.7,144.5,748,145.8,748,159.4,762,159.4,763.5,166.2,762.4,171.5,762.2,186.9,759,186.9,759,273.5,767.7,264.9,784,267.5,800.9,283.4,811.8,306.9,892.1,311.6,940.5,311.6,1142.4,311.6,1208.8,311.6,1238.2,329.6,1283.7,343.8,1289.9,343.8',
+    '0,332.8,34.8,334.7,74.6,334.7,92.2,336.6,136.8,339.4,175.3,339.4,184.3,339.4,197.4,343.2,228.2,341.8,241.8,338,291.4,336.8,301.4,334.2,339.6,332.8,359.8,332.8,386.8,333.9,399.9,334.4,415.1,332.8,425.5,336.8,433.6,332.8,455.4,331.6,458.5,333.2,475.8,331.6,526.9,334.2,532.1,336.3,553,335.6,566.5,337.4,628.5,341.1,667.2,340.1,680,340.8,710.6,343.2,735.1,335.1,745.8,333.9,756,337.4,775.9,334.7,838.3,331.6,842.4,328.7,906.2,328.7,914.8,330.4,925.7,328.7,931.4,331.6,971.8,332.8,977.7,331.1,1008.1,331.1,1024.7,332.5,1059.8,333,1072.7,328.7,1113.5,327.5,1133.4,325.4,1166,323.5,1178.8,325.2,1217.5,328.2,1263.8,331.1,1289.9,331.3'].map((s, l) => { const n = s.split(',').map(Number), p = [], dy = SCENE_DY[l]; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1] + dy]); return p; });
+const LAYERS=SCENE.map((pts,i)=>({pts,snow:[22,50,0,0,0][i]}));
+function cloudSprite(seed,color){
+ const c=document.createElement('canvas');c.width=520;c.height=240;const g=c.getContext('2d'),r=rng(seed);
+ for(let i=0;i<17;i++){
+  const x=90+r()*340,y=125+(r()-.5)*50-Math.sin((x-90)/340*Math.PI)*42,rad=38+r()*62;
+  const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,rgb(color,.5));gr.addColorStop(1,rgb(color,0));
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+ }
+ return c;
+}
+const SEEDS=[5,9,14];
+const SPR={white:SEEDS.map(s=>cloudSprite(s,[255,255,255])),dark:SEEDS.map(s=>cloudSprite(s,[66,74,88])),warm:SEEDS.map(s=>cloudSprite(s,[255,148,92]))};
+
+const cv=document.getElementById('hma-sky');if(!cv||getComputedStyle(cv).display==='none')return; /* fond uni : pas d'animation */
+const ctx=cv.getContext('2d');
+let W=0,H=0,stars=[];
+const R0=rng(77);
+const clouds=Array.from({length:18},(_,i)=>({x:0,xf:R0(),yf:.06+R0()*.42,sc:.55+R0()*1.05,v:i%3,d:.4+R0()*.8,a:0}));
+const fogs=Array.from({length:7},()=>({xf:R0(),yf:.58+R0()*.34,w:.5+R0()*.6,sp:4+R0()*10}));
+const PMAX=650,P=[];
+
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+ cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const pxd=Math.max(W/145,W<700?9:6.5),span=W/pxd,c=clamp(158,63+span/2,208-span/2),kV=H*.30/11.2;
+ const k=Math.max(W/1290,H*.56/(400-SCENE_TOP)),ox=(W-1290*k)/2,oy=H-400*k,X=x=>ox+x*k,Y=y=>oy+y*k;
+ LAYERS.forEach(l=>{const p=new Path2D();let top=H;p.moveTo(X(l.pts[0][0])-2,H);
+  l.pts.forEach(([x,y])=>{const py=Y(y);if(py<top)top=py;p.lineTo(X(x),py)});
+  p.lineTo(X(l.pts[l.pts.length-1][0])+2,H);p.lineTo(W+2,H);p.lineTo(-2,H);p.closePath();l.path=p;l.top=top;
+  if(l.snow){const sp=new Path2D();l.pts.forEach(([x,y],j)=>j?sp.lineTo(X(x),Y(y)):sp.moveTo(X(x),Y(y)));
+   for(let j=l.pts.length-1;j>=0;j--){const [x,y]=l.pts[j],n=.55+.25*Math.sin(j*.7)+.15*Math.sin(j*1.9+1);sp.lineTo(X(x),Y(y+Math.max(0,l.snow-y)*n))}
+   sp.closePath();l.snowPath=sp;l.snowline=Y(l.snow)}});
+ const r=rng(3);stars=Array.from({length:Math.round(W*H/5000)},()=>({x:r()*W,y:r()*H*.62,r:r()<.92?1:1.8,b:.4+r()*.6,f:.5+r()*2,ph:r()*6}));
+ clouds.forEach(c=>{if(!c.x)c.x=c.xf*W});
+ if(!P.length)for(let i=0;i<PMAX;i++){const p={};respawn(p);p.y=Math.random()*H;P.push(p)}
+}
+function respawn(p){
+ p.type=tgt.ptype;p.z=Math.random();p.y=-20-Math.random()*H*.3;p.x=Math.random()*(W+300)-300;
+ p.v=p.type==='snow'?30+p.z*70:650+p.z*450;p.r=.8+p.z*2.4;p.ph=Math.random()*6;
+}
+
+const tgt={cover:.4,precip:0,ptype:'rain',fog:0,storm:0,wind:10};
+const cur={cover:.4,precip:0,fog:0,storm:0,wind:10,el:20,ha:0,L:1};
+const Q=new URLSearchParams(location.search);
+let real=null,flash=0;
+const wxMode=PRESETS[Q.get('meteo')]?Q.get('meteo'):'live';
+const forcedMin=(h=>{if(!h)return null;const [a,b]=h.split(':').map(Number);return isNaN(a)?null:a*60+(b||0)})(Q.get('heure'));
+
+function activeState(){
+ if(wxMode!=='live')return PRESETS[wxMode];
+ return real||{...PRESETS.partly,temp:9,wind:12};
+}
+function applyState(){
+ const s=activeState();
+ tgt.cover=s.cover;tgt.precip=s.p;tgt.ptype=s.cond==='snow'?'snow':'rain';
+ tgt.fog=s.cond==='fog'?1:s.cond==='snow'?.35:s.cond==='cloudy'?.2:0;
+ tgt.storm=s.cond==='storm'?1:0;tgt.wind=s.wind;
+ renderBadge();
+}
+function renderBadge(){
+ const s=wxMode==='live'?real:PRESETS[wxMode];const b=$('#badge');
+ if(!s){b.classList.add('hide');return}
+ $('#bt').textContent=Math.round(s.temp)+'°';
+ $('#bl').textContent=s.label+' · vent '+Math.round(s.wind)+' km/h';
+ b.classList.remove('hide');
+ document.dispatchEvent(new CustomEvent('heli-weather',{detail:s}));
+}
+async function loadWeather(){
+ const sp=LOC;
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${sp.lat}&longitude=${sp.lon}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m&timezone=Europe%2FParis`;
+  const r=await fetch(u);if(!r.ok)throw new Error();const c=(await r.json()).current;
+  const m=mapCode(c.weather_code),apiCover=(c.cloud_cover??50)/100;
+  const cover=['clear','partly','cloudy'].includes(m.cond)?clamp(apiCover,.03,1):Math.max(apiCover,PRESETS[m.cond].cover);
+  real={...m,temp:c.temperature_2m,wind:c.wind_speed_10m,cover};
+ }catch(e){real=null}
+ applyState();
+}
+
+function currentDate(){
+ const d=new Date();if(forcedMin!==null){d.setHours(0,0,0,0);d.setMinutes(forcedMin)}return d;
+}
+function drawFog(mult){
+ const a=(cur.fog*.6+cur.precip*(tgt.ptype==='snow'?.22:.1))*mult;if(a<.01)return;
+ const fc=mix(hex('#1a212b'),hex('#e2e6ea'),cur.L);
+ fogs.forEach(f=>{const x=((f.xf*W+performance.now()/1000*f.sp*(1+cur.wind/20))%(W*1.6))-W*.3,y=f.yf*H,w=W*f.w;
+  ctx.save();ctx.translate(x,y);ctx.scale(w/120,1);
+  const g=ctx.createRadialGradient(0,0,0,0,0,120);g.addColorStop(0,rgb(fc,a*.7));g.addColorStop(1,rgb(fc,0));
+  ctx.fillStyle=g;ctx.fillRect(-120,-120,240,240);ctx.restore()});
+}
+
+let _hbT=0,_hb=null;
+function headerRGB(){ /* couleur de fond de l'en-tete (variable --hb du theme), relue 1 fois par seconde */
+ const now=performance.now();if(now-_hbT<1000)return _hb;_hbT=now;
+ const v=getComputedStyle(document.documentElement).getPropertyValue('--hb').trim().split(/[\s,]+/).map(Number);
+ _hb=v.length===3&&v.every(n=>!isNaN(n))?v:null;return _hb;
+}
+function draw(t,dt){
+ const el=cur.el,L=clamp((el+6)/20,0,1);cur.L=L;
+ let [top,hz]=skyAt(el);
+ const oc=clamp(clamp((cur.cover-.45)/.55,0,1)*.85+cur.fog*.35,0,1);
+ top=mix(top,mix(hex('#0b0f15'),hex('#8e99a5'),L),oc);hz=mix(hz,mix(hex('#141a22'),hex('#c5ccd3'),L),oc);
+ const HB=headerRGB();if(HB){top=HB;hz=HB;} /* meme couleur que l'en-tete du site */
+ let g=ctx.createLinearGradient(0,0,0,H*.85);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(hz));
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ const sa=clamp(1-L*2.2,0,1)*clamp(1-cur.cover*1.3,0,1);
+ if(sa>.01){ctx.fillStyle='#fff';for(const s of stars){ctx.globalAlpha=sa*s.b*(.6+.4*Math.sin(t*s.f+s.ph));ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1}
+
+ const sx=W*.5+clamp(cur.ha/115,-1.3,1.3)*W*.46,sy=H*.64-(el/55)*H*.62;
+ const sv=clamp((el+4)/6,0,1)*(1-cur.cover*.85);
+ if(sv>.01){
+  const sc=mix(hex('#ff9a55'),hex('#fff3d6'),clamp(el/18,0,1));
+  const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,H*.7);gr.addColorStop(0,rgb(sc,.55*sv));gr.addColorStop(.25,rgb(sc,.15*sv));gr.addColorStop(1,rgb(sc,0));
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=rgb(mix(sc,[255,255,255],.5),sv);ctx.beginPath();ctx.arc(sx,sy,Math.min(W,H)*.028,0,7);ctx.fill();
+ }
+ const mv=clamp((-el-3)/7,0,1)*(1-cur.cover*.85);
+ if(mv>.01){
+  let mh=cur.ha+180;if(mh>180)mh-=360;
+  const mx=W*.5+clamp(mh/115,-1.3,1.3)*W*.46,my=H*.18+Math.min(1,Math.abs(mh)/115)*H*.25,mr=Math.min(W,H)*.024;
+  const gr=ctx.createRadialGradient(mx,my,0,mx,my,mr*8);gr.addColorStop(0,`rgba(220,230,255,${.22*mv})`);gr.addColorStop(1,'rgba(220,230,255,0)');
+  ctx.fillStyle=gr;ctx.fillRect(mx-mr*8,my-mr*8,mr*16,mr*16);
+  ctx.fillStyle=`rgba(244,240,228,${mv})`;ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
+  ctx.fillStyle=rgb(top,mv*.92);ctx.beginPath();ctx.arc(mx+mr*.45,my-mr*.22,mr*.9,0,7);ctx.fill();
+ }
+
+ const cb=clamp(L*(1-oc*.5)+.06,.06,1),warm=clamp(1-Math.abs(el-1.5)/7,0,1)*(1-oc),k=W/2000+.3,nC=Math.round(cur.cover*clouds.length);
+ clouds.forEach((c,i)=>{
+  const want=i<nC?1:0;c.a+=(want-c.a)*Math.min(1,dt*.6);
+  const w=520*c.sc*k,h=240*c.sc*k;c.x+=(6+cur.wind*1.1)*c.d*dt;if(c.x>W+20)c.x=-w;
+  if(c.a<.01)return;const y=c.yf*H-h/2;
+  ctx.globalAlpha=c.a*(.55+.45*cur.cover);ctx.drawImage(SPR.white[c.v],c.x,y,w,h);
+  ctx.globalAlpha=c.a*(1-cb)*.95;ctx.drawImage(SPR.dark[c.v],c.x,y,w,h);
+  if(warm>.02){ctx.globalAlpha=c.a*warm*.6;ctx.drawImage(SPR.warm[c.v],c.x,y,w,h)}
+ });ctx.globalAlpha=1;
+
+ const near=mix(hex('#04080e'),hex('#1d2e3a'),L);
+ const snowC=mix(hex('#2c3850'),mix(hex('#eef2f7'),hz,.28),clamp(L*1.3,0,1));
+ const haze=[.66,.5,.34,.18,.04];
+ LAYERS.forEach((l,i)=>{
+  const hzT=clamp(haze[i]+cur.fog*.3*(1-i/4),0,.92);
+  ctx.fillStyle=rgb(mix(mix(near,hz,hzT),hex('#3b4c68'),(1-L)*[.34,.24,.15,.07,0][i]));ctx.fill(l.path);
+  if(l.snowPath){const s2=mix(snowC,hz,hzT*.55),sg=ctx.createLinearGradient(0,l.top,0,l.snowline+H*.02);sg.addColorStop(0,rgb(s2,.95));sg.addColorStop(1,rgb(s2,.55));ctx.fillStyle=sg;ctx.fill(l.snowPath)}
+  else if(l.snow){ctx.save();ctx.clip(l.path);const s2=mix(snowC,hz,hzT*.55);
+   const bot=l.snowline?l.snowline+H*.03:l.top+H*l.a*.55;const sg=ctx.createLinearGradient(0,l.top,0,bot);sg.addColorStop(0,rgb(s2,.9*l.snow));sg.addColorStop(.6,rgb(s2,.75*l.snow));sg.addColorStop(1,rgb(s2,0));
+   ctx.fillStyle=sg;ctx.fillRect(0,l.top,W,bot-l.top);ctx.restore()}
+  if(i===2)drawFog(.8);
+ });
+ drawFog(.55);
+ if(cur.fog>.02){const fc=mix(hex('#1a212b'),hex('#e2e6ea'),L);g=ctx.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,rgb(fc,0));g.addColorStop(1,rgb(fc,cur.fog*.55));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+
+ const n=Math.round(cur.precip*PMAX);ctx.lineCap='round';
+ for(let i=0;i<PMAX;i++){const p=P[i];
+  if(p.type==='snow'){p.y+=p.v*dt;p.x+=(cur.wind*1.6+Math.sin(t*1.3+p.ph)*18)*dt}
+  else{p.y+=p.v*dt;p.x+=cur.wind*7*dt}
+  if(p.y>H+20||p.x>W+60){respawn(p);continue}
+  if(i>=n)continue;
+  if(p.type==='snow'){ctx.fillStyle=`rgba(255,255,255,${.45+.45*p.z})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+  else{ctx.strokeStyle=`rgba(210,222,235,${.16+.26*p.z})`;ctx.lineWidth=p.z*1.2+.4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-cur.wind*.21,p.y-p.v*.03);ctx.stroke()}
+ }
+
+ if(cur.storm>.5&&Math.random()<dt*.22)flash=Math.random()<.5?1:.7;
+ if(flash>.01){ctx.fillStyle=`rgba(225,232,255,${flash*.55})`;ctx.fillRect(0,0,W,H);flash*=Math.pow(.004,dt);if(flash<.3&&flash>.25&&Math.random()<.4)flash=.8}
+}
+
+let lastClock='';
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const k=1-Math.pow(.3,dt);
+ for(const key of ['cover','precip','fog','storm','wind'])cur[key]=lerp(cur[key],tgt[key],k);
+ const d=currentDate(),s=sunPos(d,LOC.lat,LOC.lon);
+ cur.el=s.el;cur.ha=s.ha;
+ draw(now/1000,dt);
+ const clock=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ if(clock!==lastClock){lastClock=clock;$('#bs').textContent=(wxMode==='live'?'En direct · ':'')+'Alpes · '+clock}
+ requestAnimationFrame(frame);
+}
+
+addEventListener('resize',resize);
+resize();applyState();loadWeather();setInterval(loadWeather,600000);
+requestAnimationFrame(frame);
+window.HELI={cur,tgt,ridge:DENSE,state:()=>wxMode==='live'?real:PRESETS[wxMode]};
+
+
+})();
+</script>
+
+
+<div id="hm-del-ov" style="position:fixed;inset:0;z-index:99990;background:rgba(8,12,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px">
+  <div role="dialog" aria-modal="true" aria-labelledby="hm-del-t" style="background:rgb(var(--hb,14 24 33));color:rgb(var(--hf,238 242 246));border:1px solid var(--line,rgba(238,242,246,.12));border-radius:22px;max-width:440px;width:100%;padding:30px 28px;font-family:Inter,system-ui,sans-serif;position:relative">
+    <button type="button" data-hm-del-close aria-label="Fermer" style="position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2,rgba(238,242,246,.35));background:none;color:inherit;cursor:pointer;font-size:14px">✕</button>
+    <h2 id="hm-del-t" style="font-size:22px;font-weight:600;margin:0 0 12px">Supprimer mon compte</h2>
+    <div data-hm-del-form>
+      <p style="font-size:14px;line-height:1.6;opacity:.85;margin:0 0 12px">Cette action est définitive. Seront supprimés :</p>
+      <ul style="font-size:14px;line-height:1.6;opacity:.85;margin:0 0 16px;padding-left:20px">
+        <li>vos ascensions et leurs photos, y compris celles partagées ;</li>
+        <li>les sorties que vous organisez et leurs messages ;</li>
+        <li>vos inscriptions aux sorties et vos messages ;</li>
+        <li>vos favoris météo et votre liste de blocage ;</li>
+        <li>votre compte de connexion.</li>
+      </ul>
+      <p style="font-size:12px;line-height:1.5;opacity:.65;margin:0 0 16px">Les signalements de modération sont conservés le temps prévu par la politique de confidentialité. Votre compte client de la boutique n'est pas concerné.</p>
+      <label style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px" for="hm-del-pw">Mot de passe pour confirmer</label>
+      <input id="hm-del-pw" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(238,242,246,.2));background:var(--tint,rgba(255,255,255,.04));color:inherit;font-size:15px;margin-bottom:12px">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin-bottom:18px;cursor:pointer"><input type="checkbox" data-hm-del-ok style="margin-top:3px"> Je comprends que mes données seront définitivement supprimées.</label>
+      <button type="button" data-hm-del-go disabled style="width:100%;padding:14px;border-radius:999px;border:0;background:#c84030;color:#fff;font-weight:600;font-size:14px;letter-spacing:.06em;cursor:pointer;opacity:.5">Supprimer définitivement</button>
+    </div>
+    <p data-hm-del-msg style="font-size:14px;line-height:1.5;margin:14px 0 0;min-height:1em"></p>
+  </div>
+</div>
+<script type="module">
+import { EmailAuthProvider, reauthenticateWithCredential, deleteUser, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { collection, query, where, getDocs, doc, deleteDoc, updateDoc, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+if (!window.__hmDelBound) {
+  window.__hmDelBound = true;
+  const ov = document.getElementById('hm-del-ov'), $ = s => ov.querySelector(s);
+  const msg = $('[data-hm-del-msg]'), go = $('[data-hm-del-go]'), ok = $('[data-hm-del-ok]'), pw = $('#hm-del-pw');
+  const fbOf = () => window._HMAFB || window._HFB || window._HMTFB || null;
+  const say = (t, err) => { msg.textContent = t; msg.style.color = err ? '#ff8a7a' : ''; };
+  const open = () => {
+    const fb = fbOf();
+    if (!fb || !fb.auth.currentUser) { alert('Connectez-vous d\'abord à votre compte communauté.'); return; }
+    pw.value = ''; ok.checked = false; sync(); say(''); $('[data-hm-del-form]').hidden = false; ov.style.display = 'flex'; setTimeout(() => pw.focus(), 50);
+  };
+  const close = () => { ov.style.display = 'none'; };
+  const sync = () => { const on = ok.checked && pw.value.length > 0; go.disabled = !on; go.style.opacity = on ? 1 : .5; };
+  ok.addEventListener('change', sync); pw.addEventListener('input', sync);
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-hm-del-close]')) close(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-hm-delete-account]'); if (b) { e.preventDefault(); open(); } });
+  /* les boutons n'apparaissent que si quelqu'un est connecte */
+  const showBtns = () => { const fb = fbOf(), on = !!(fb && fb.auth.currentUser); document.querySelectorAll('[data-hm-delete-account]').forEach(b => { b.style.display = on ? '' : 'none'; }); };
+  setInterval(showBtns, 1500); showBtns();
+
+  const quiet = p => p.catch(e => { console.warn('suppression', e.code || e.message); });
+  go.addEventListener('click', async () => {
+    const fb = fbOf(), user = fb && fb.auth.currentUser; if (!user) return;
+    const db = fb.db, uid = user.uid;
+    go.disabled = true; go.style.opacity = .5;
+    try {
+      say('Vérification du mot de passe…');
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw.value));
+    } catch (e) {
+      say(e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials' ? 'Mot de passe incorrect.' : 'Vérification impossible (' + (e.code || e.message) + ').', true);
+      sync(); return;
+    }
+    try {
+      say('Suppression de vos ascensions…');
+      const reps = await getDocs(query(collection(db, 'reperes'), where('uid', '==', uid)));
+      for (const d of reps.docs) { await quiet(deleteDoc(doc(db, 'ascensions_publiques', d.id))); await quiet(deleteDoc(d.ref)); }
+
+      say('Suppression de vos sorties et messages…');
+      const seen = new Map();
+      for (const q of [query(collection(db, 'sorties'), where('uid', '==', uid)), query(collection(db, 'sorties'), where('statut', '==', 'approved'))]) {
+        try { (await getDocs(q)).docs.forEach(d => seen.set(d.id, d)); } catch (e) { console.warn('sorties', e.code || e.message); }
+      }
+      for (const d of seen.values()) {
+        const s = d.data(), mine = s.uid === uid, joined = (s.participantUids || []).includes(uid) || (s.participants || []).some(p => p && p.uid === uid);
+        if (!mine && !joined) continue;
+        try {
+          const ms = await getDocs(collection(db, 'sorties', d.id, 'messages'));
+          for (const m of ms.docs) { if (mine || m.data().uid === uid) await quiet(deleteDoc(m.ref)); }
+        } catch (e) { console.warn('messages', e.code || e.message); }
+        if (mine) { await quiet(deleteDoc(d.ref)); continue; }
+        const mineP = (s.participants || []).filter(p => p && p.uid === uid);
+        const upd = { participantUids: arrayRemove(uid) }; if (mineP.length) upd.participants = arrayRemove(...mineP);
+        await quiet(updateDoc(d.ref, upd));
+      }
+
+      say('Suppression de vos préférences…');
+      await quiet(deleteDoc(doc(db, 'meteo_favoris', uid)));
+      await quiet(deleteDoc(doc(db, 'blocages', uid)));
+
+      say('Suppression du compte…');
+      await deleteUser(user);
+      try { sessionStorage.clear(); } catch (e) {}
+      $('[data-hm-del-form]').hidden = true;
+      say('Votre compte et vos données ont été supprimés. Merci d\'avoir fait partie de la communauté Helimea.');
+      setTimeout(() => location.reload(), 3500);
+    } catch (e) {
+      say('La suppression n\'a pas pu aller jusqu\'au bout (' + (e.code || e.message) + '). Réessayez, ou écrivez-nous : nous la terminerons pour vous.', true);
+      sync();
+    }
+  });
+}
+</script>
+
+
+
+
+</main>
+<footer class="hx-foot"><div class="hx-logo">Helimea</div><p>Marque lyonnaise pensée pour la montagne.<br>Site conçu et développé par Tino Miele · <a href="../">Voir le portfolio</a></p></footer>
+</body>
+</html>

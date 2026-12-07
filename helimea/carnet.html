@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet d'ascensions · Helimea</title>
+<meta name="description" content="Aperçu du site Helimea, marque lyonnaise de vêtements de montagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--night,#0e1821);color:var(--snow,#eef2f6);font-family:Inter,system-ui,sans-serif}
+.hx-bar{background:#0a121a;color:#cbd6df;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.02em}
+.hx-bar a{color:#9cc7e4}
+.hx-head{position:sticky;top:0;z-index:50;background:rgba(10,18,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,242,246,.1);text-align:center;padding:12px 10px 10px}
+.hx-logo{font-family:"Fleur De Leah",cursive;font-size:40px;line-height:1;color:#eef2f6;text-decoration:none;display:inline-block}
+.hx-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:6px}
+.hx-nav a{color:#cbd6df;text-decoration:none;font:500 13px/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
+.hx-nav a:hover,.hx-nav a[aria-current]{color:#fff;border-bottom-color:#9cc7e4}
+.hx-foot{background:#0a121a;color:#9cadbc;text-align:center;padding:40px 16px;font:400 14px/1.6 Inter,system-ui,sans-serif}
+.hx-foot .hx-logo{font-size:34px;margin-bottom:6px}
+.hx-foot a{color:#cbd6df}
+</style>
+</head>
+<body>
+<div class="hx-bar">Aperçu du site Helimea · La boutique est en pause, le paiement et les comptes clients ne sont pas actifs. <a href="../">Retour au portfolio</a></div>
+<header class="hx-head"><a class="hx-logo" href="index.html">Helimea</a><nav class="hx-nav"><a href="index.html">Accueil</a><a href="communaute.html">Communauté</a><a href="carnet.html" aria-current="page">Carnet</a><a href="agenda.html">Agenda</a><a href="meteo.html">Météo</a></nav></header>
+<main>
+
+
+<!-- ══ FONTS & LEAFLET CSS ══ -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Inconsolata:wght@300;400;600&family=Fleur+De+Leah&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'"/>
+
+<style>
+/* ══ RESET SCOPED — isole du thème Shopify (box-sizing : les champs et textes restent dans leurs blocs) ══ */
+:where(#helimea-root *, #helimea-root *::before, #helimea-root *::after) { box-sizing: border-box; }
+#helimea-root {
+  --h-paper: var(--night); --h-ink: var(--snow); --h-gold: var(--glacier);
+  --h-red: var(--ember); --h-muted: var(--mute); --h-blue: var(--glacier); --h-dark: #14212c;
+  position: relative; width: 100%; height: 100vh; min-height: 600px;
+  overflow: hidden; background: var(--h-paper); color: var(--h-ink);
+  font-family: Inter, system-ui, sans-serif; font-weight: 300; cursor: none;
+  font-size: 14px !important;
+}
+
+/* ══ CURSEUR ══ */
+#h-cur { position:absolute; top:0; left:0; width:0; height:0; pointer-events:none; z-index:9999; }
+#h-cur::before { content:''; position:absolute; width:14px; height:14px; border:1.5px solid var(--h-red); border-radius:50%; transform:translate(-50%,-50%); }
+#h-cur::after  { content:''; position:absolute; width:3px; height:3px; background:var(--h-red); border-radius:50%; transform:translate(-50%,-50%); }
+#h-cur .ch { position:absolute; width:26px; height:1px; background:var(--h-red); transform:translate(-50%,-50%); }
+#h-cur .cv { position:absolute; width:1px; height:26px; background:var(--h-red); transform:translate(-50%,-50%); }
+
+/* ══ AUTH ══ */
+#h-auth { position:absolute; inset:0; z-index:2000; background:var(--h-dark); display:flex; align-items:center; justify-content:center; transition:opacity .5s, transform .5s; }
+#h-auth.hide { opacity:0; pointer-events:none; transform:scale(1.03); }
+.h-auth-box { background:var(--h-paper); width:100%; max-width:420px; padding:48px 40px; border-top:3px solid var(--h-gold); }
+.h-auth-logo { font-family:'Fleur De Leah', cursive; font-weight:400; font-size:32px !important; letter-spacing:3px; text-align:center; margin-bottom:6px; color:var(--h-ink); }
+.h-auth-sub  { text-align:center; font-size:10px !important; letter-spacing:5px; text-transform:uppercase; color:var(--h-muted); margin-bottom:36px; }
+.h-auth-tabs { display:flex; margin-bottom:32px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); }
+.h-auth-tab  { flex:1; text-align:center; padding:10px 8px; font-size:11px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); cursor:none; border:none; border-bottom:2px solid transparent; margin-bottom:-1px; transition:all .2s; background:none; font-family:Inter, system-ui, sans-serif; }
+.h-auth-tab.active { color:var(--h-red); border-bottom-color:var(--h-red); }
+.h-auth-form { display:flex; flex-direction:column; gap:16px; }
+.h-auth-field { display:flex; flex-direction:column; gap:6px; }
+.h-auth-field label { font-size:10px !important; letter-spacing:4px; text-transform:uppercase; color:var(--h-muted); }
+.h-auth-field input { background:color-mix(in srgb, var(--glacier) 8%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); padding:12px 14px; font-family:Inter, system-ui, sans-serif; font-size:14px !important; color:var(--h-ink); outline:none; cursor:none; transition:border-color .2s; width:100%; }
+.h-auth-field input:focus { border-color:var(--h-gold); }
+.h-auth-btn { margin-top:8px; padding:14px 20px; background:var(--h-ink); color:var(--night); border:none; font-family:Inter, system-ui, sans-serif; font-size:11px !important; letter-spacing:4px; text-transform:uppercase; cursor:none; transition:background .2s; width:100%; }
+.h-auth-btn:hover { background:var(--h-red); }
+.h-auth-err { font-size:12px !important; color:var(--h-red); text-align:center; min-height:20px; letter-spacing:1px; margin-top:4px; }
+
+/* ══ HUD ══ */
+#h-hud { position:absolute; top:0; left:0; right:0; z-index:500; height:50px; display:flex; align-items:stretch; background:color-mix(in srgb, var(--night) 97%, transparent); border-bottom:1px solid color-mix(in srgb, var(--glacier) 45%, transparent); }
+.h-hud-brand { display:flex; align-items:center; padding:0 18px; border-right:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); flex-shrink:0; }
+.h-hud-brand span { font-family:'Fleur De Leah', cursive; font-weight:400; font-size:24px !important; letter-spacing:2px; color:var(--h-ink); }
+.h-hud-block { padding:0 22px; display:flex; flex-direction:column; justify-content:center; border-right:1px solid color-mix(in srgb, var(--glacier) 18%, transparent); min-width:130px; }
+.h-hud-label { font-size:9px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); margin-bottom:2px; }
+.h-hud-val   { font-size:14px !important; letter-spacing:1px; font-weight:600; color:var(--h-ink); }
+.h-hud-right { margin-left:auto; display:flex; align-items:stretch; }
+.h-hud-uname { display:flex; align-items:center; gap:8px; padding:0 14px; border-left:1px solid color-mix(in srgb, var(--glacier) 18%, transparent); font-size:12px !important; letter-spacing:2px; color:var(--h-muted); }
+.h-hud-btn { display:flex; align-items:center; padding:0 16px; border-left:1px solid color-mix(in srgb, var(--glacier) 18%, transparent); font-size:11px !important; letter-spacing:2px; text-transform:uppercase; color:var(--h-muted); cursor:none; background:none; border-top:none; border-right:none; border-bottom:none; transition:color .2s, background .2s; font-family:Inter, system-ui, sans-serif; white-space:nowrap; }
+.h-hud-btn:hover { color:var(--h-ink); background:color-mix(in srgb, var(--glacier) 10%, transparent); }
+.h-hud-btn.accent { color:var(--h-red); }
+.h-hud-btn.accent:hover { background:color-mix(in srgb, var(--ember) 8%, transparent); }
+
+/* ══ ALTBAR ══ */
+#h-altbar  { position:absolute; left:0; top:50px; bottom:0; width:3px; z-index:400; background:color-mix(in srgb, var(--glacier) 10%, transparent); }
+#h-altfill { position:absolute; bottom:0; left:0; width:100%; background:linear-gradient(to top,var(--glacier),#7aaad0,#c8e8ff); height:0; transition:height .5s; }
+
+/* ══ MAP ══ */
+#h-map { position:absolute; top:50px; left:0; right:0; bottom:0; z-index:10; }
+#h-ov-sky { position:absolute; top:50px; left:0; right:0; bottom:0; z-index:21; pointer-events:none; background:transparent; transition:background 1s; }
+#h-ov-fog { position:absolute; top:50px; left:0; right:0; bottom:0; z-index:30; pointer-events:none; background:linear-gradient(to bottom,transparent,rgba(210,228,248,.7)); opacity:0; transition:opacity 1.5s; }
+#h-snow   { position:absolute; top:50px; left:0; right:0; bottom:0; z-index:35; pointer-events:none; opacity:0; transition:opacity 2s; }
+.h-cloud  { position:absolute; pointer-events:none; z-index:25; opacity:0; transition:opacity 2s; }
+.h-cloud.show { opacity:1; }
+.h-cloud svg { filter:blur(5px); }
+
+/* ══ TOOLTIP ══ */
+#h-tt { position:fixed; z-index:9998; background:var(--h-ink); color:#eef2f6; font-size:11px !important; letter-spacing:2px; padding:6px 12px; pointer-events:none; opacity:0; transition:opacity .15s; border-left:2px solid var(--h-red); white-space:nowrap; font-family:Inter, system-ui, sans-serif; }
+#h-tt.show { opacity:1; }
+
+/* ══ ALT MSG ══ */
+#h-altmsg { position:absolute; left:50%; bottom:70px; transform:translateX(-50%) translateY(10px); z-index:450; pointer-events:none; font-family:Fraunces, Georgia, serif; font-size:18px !important; font-style:italic; color:var(--h-ink); background:color-mix(in srgb, var(--night) 93%, transparent); border-left:3px solid var(--h-red); padding:9px 22px; opacity:0; transition:opacity .7s, transform .7s; white-space:nowrap; }
+#h-altmsg.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ══ COORDS ══ */
+#h-coords { position:absolute; bottom:18px; left:18px; z-index:400; background:color-mix(in srgb, var(--night) 95%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 40%, transparent); padding:8px 12px; font-size:11px !important; letter-spacing:2px; color:var(--h-muted); line-height:1.9; }
+#h-coords b { color:var(--h-ink); font-weight:600; font-size:12px !important; }
+
+/* ══ INSTRUMENTS ══ */
+#h-instruments { position:absolute; bottom:18px; right:18px; z-index:400; display:flex; gap:8px; align-items:flex-end; }
+.h-instr { background:color-mix(in srgb, var(--night) 97%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 50%, transparent); padding:9px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.h-instr-lbl { font-size:9px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); }
+.h-instr-val { font-size:11px !important; letter-spacing:1px; color:var(--h-muted); }
+
+/* ══ MARQUEURS ══ */
+.h-mk-wrap, .h-umk-wrap { cursor:none !important; }
+.h-umk-label { position:absolute; top:-28px; left:50%; transform:translateX(-50%); background:var(--h-blue); color:var(--night); font-family:Inter, system-ui, sans-serif; font-size:10px !important; letter-spacing:1px; padding:3px 8px; white-space:nowrap; box-shadow:0 1px 6px rgba(0,0,0,.3); pointer-events:none; }
+.h-umk-label.red { background:var(--h-red); }
+.h-umk-label::after { content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:4px solid transparent; border-top-color:var(--h-blue); }
+.h-umk-label.red::after { border-top-color:var(--h-red); }
+
+/* ══ FAB ══ */
+#h-fab { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:400; background:var(--h-blue); color:var(--night); border:none; font-family:Inter, system-ui, sans-serif; font-size:12px !important; letter-spacing:3px; text-transform:uppercase; padding:14px 32px; cursor:none; box-shadow:0 4px 20px color-mix(in srgb, var(--glacier) 40%, transparent); transition:background .2s, transform .2s; white-space:nowrap; pointer-events:auto; }
+#h-fab:hover { background:var(--glacier); transform:translateX(-50%) translateY(-2px); }
+
+/* ══ PICK BANNER ══ */
+#h-pick-banner { position:absolute; top:60px; left:50%; transform:translateX(-50%); z-index:600; background:var(--h-blue); color:var(--night); font-size:11px !important; letter-spacing:3px; text-transform:uppercase; padding:11px 28px; display:none; font-family:Inter, system-ui, sans-serif; white-space:nowrap; }
+#h-pick-banner.show { display:block; }
+#helimea-root.picking-mode, #helimea-root.picking-mode *, #helimea-root.picking-mode #h-map, #helimea-root.picking-mode #h-map * { cursor:crosshair !important; }
+#helimea-root.picking-mode #h-cur { display:none !important; }
+
+/* ══ CARNET SIDEBAR ══ */
+#h-carnet { position:absolute; left:0; top:50px; bottom:0; width:370px; background:color-mix(in srgb, var(--night) 98%, transparent); border-right:1px solid color-mix(in srgb, var(--glacier) 40%, transparent); z-index:450; transform:translateX(-100%); transition:transform .5s cubic-bezier(.16,1,.3,1); display:flex; flex-direction:column; }
+#h-carnet.open { transform:translateX(0); }
+.h-carnet-header { padding:18px 20px 14px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.h-carnet-title  { font-family:'Fleur De Leah', cursive; font-size:24px !important; color:var(--h-ink); }
+.h-carnet-close  { background:none; border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); padding:7px 12px; font-family:Inter, system-ui, sans-serif; font-size:11px !important; letter-spacing:2px; color:var(--h-muted); cursor:none; transition:all .2s; }
+.h-carnet-close:hover { background:var(--h-ink); color:#eef2f6; }
+.h-carnet-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; background:color-mix(in srgb, var(--glacier) 20%, transparent); border-bottom:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); flex-shrink:0; }
+.h-cs-block { background:var(--h-paper); padding:12px; text-align:center; }
+.h-cs-num   { font-size:22px !important; font-weight:600; font-family:Fraunces, Georgia, serif; color:var(--h-blue); }
+.h-cs-label { font-size:9px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); margin-top:2px; }
+.h-carnet-list  { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.h-carnet-empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--h-muted); }
+.h-carnet-empty-icon { font-size:32px !important; opacity:.3; }
+.h-carnet-empty p { font-size:12px !important; letter-spacing:1px; text-align:center; line-height:1.8; }
+.h-asc-card { background:var(--panel); border:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); padding:14px; position:relative; cursor:none; transition:border-color .2s, transform .15s, box-shadow .15s; }
+.h-asc-card:hover { border-color:var(--h-blue); transform:translateX(3px); box-shadow:2px 0 0 var(--h-blue); }
+.h-asc-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+.h-asc-name { font-family:'Fleur De Leah', cursive; font-size:17px !important; display:flex; align-items:center; flex-wrap:wrap; gap:5px; color:var(--h-ink); line-height:1.3; }
+.h-asc-date { font-size:10px !important; letter-spacing:2px; color:var(--h-muted); flex-shrink:0; }
+.h-asc-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; }
+.h-asc-tag  { font-size:10px !important; letter-spacing:1px; padding:3px 8px; background:color-mix(in srgb, var(--glacier) 8%, transparent); color:var(--h-blue); border:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); }
+.h-asc-note { font-size:12px !important; line-height:1.7; color:var(--mute); font-style:italic; }
+.h-asc-imgs { display:flex; gap:4px; margin-top:8px; overflow:hidden; }
+.h-asc-img-thumb { width:52px; height:52px; object-fit:cover; border:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); filter:grayscale(20%); flex-shrink:0; }
+.h-asc-actions { display:flex; gap:6px; margin-top:10px; }
+.h-asc-action-btn { flex:1; padding:8px 6px; border:1px solid color-mix(in srgb, var(--glacier) 25%, transparent); background:none; font-family:Inter, system-ui, sans-serif; font-size:10px !important; letter-spacing:1px; text-transform:uppercase; color:var(--h-muted); cursor:none; transition:all .2s; text-align:center; pointer-events:auto; }
+.h-asc-action-btn:hover { border-color:var(--h-blue); color:var(--h-blue); background:color-mix(in srgb, var(--glacier) 4%, transparent); }
+.h-asc-action-btn.danger:hover { border-color:var(--h-red); color:var(--h-red); background:color-mix(in srgb, var(--ember) 4%, transparent); }
+.h-badge { font-size:9px !important; letter-spacing:2px; padding:2px 7px; border:1px solid; }
+.h-badge-shared { color:var(--h-blue); border-color:color-mix(in srgb, var(--glacier) 20%, transparent); }
+.h-badge-private { color:var(--h-muted); border-color:rgba(160,128,64,.2); }
+
+/* ══ MODAL ══ */
+#h-modal-overlay { position:absolute; inset:0; z-index:1000; background:color-mix(in srgb, var(--panel) 70%, transparent); display:none; align-items:center; justify-content:center; padding:20px; }
+#h-modal-overlay.open { display:flex; }
+.h-modal { background:var(--h-paper); width:100%; max-width:540px; max-height:90%; overflow-y:auto; border-top:3px solid var(--h-blue); position:relative; }
+.h-modal-header { padding:22px 26px 16px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); }
+.h-modal-title  { font-family:'Fleur De Leah', cursive; font-size:24px !important; margin-bottom:4px; color:var(--h-ink); }
+.h-modal-sub    { font-size:10px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); }
+.h-modal-close  { position:absolute; top:16px; right:16px; background:none; border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); padding:6px 12px; font-family:Inter, system-ui, sans-serif; font-size:12px !important; letter-spacing:2px; color:var(--h-muted); cursor:none; transition:all .2s; }
+.h-modal-close:hover { background:var(--h-ink); color:#eef2f6; }
+.h-modal-body { padding:22px 26px; display:flex; flex-direction:column; gap:20px; }
+.h-form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.h-form-field { display:flex; flex-direction:column; gap:8px; }
+.h-form-field label { font-size:10px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); display:block; margin-bottom:2px; }
+/* Inputs */
+.h-form-field input,
+.h-form-field textarea,
+.h-form-field select {
+  background:color-mix(in srgb, var(--glacier) 7%, transparent) !important;
+  border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent) !important;
+  padding:12px 14px !important;
+  font-family:Inter, system-ui, sans-serif !important;
+  font-size:14px !important;
+  line-height:1.4 !important;
+  color:var(--h-ink) !important;
+  outline:none !important;
+  cursor:none;
+  transition:border-color .2s;
+  resize:none;
+  width:100%;
+  min-height:44px;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.h-form-field input:focus, .h-form-field textarea:focus { border-color:var(--h-blue) !important; }
+.h-form-field textarea { min-height:90px; }
+.h-coord-section { background:color-mix(in srgb, var(--glacier) 4%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 15%, transparent); padding:16px; }
+.h-coord-title { font-size:10px !important; letter-spacing:3px; text-transform:uppercase; color:var(--h-blue); margin-bottom:14px; font-weight:600; }
+.h-coord-hint  { font-size:11px !important; color:var(--h-muted); line-height:1.7; margin-top:10px; }
+.h-coord-map-btn {
+  margin-top:12px; width:100%;
+  padding:14px 16px !important;
+  min-height:48px !important;
+  background:color-mix(in srgb, var(--glacier) 8%, transparent); border:1px dashed color-mix(in srgb, var(--glacier) 30%, transparent);
+  font-family:Inter, system-ui, sans-serif !important; font-size:12px !important;
+  letter-spacing:2px; text-transform:uppercase; color:var(--h-blue);
+  cursor:none; transition:all .2s; display:block; pointer-events:auto;
+}
+.h-coord-map-btn:hover { background:color-mix(in srgb, var(--glacier) 15%, transparent); }
+.h-coord-map-btn.active { background:var(--h-blue); color:var(--night); border-style:solid; }
+.h-duree-row { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; }
+.h-duree-sep { font-size:16px !important; color:var(--h-muted); text-align:center; }
+.h-diff-select { display:flex; gap:7px; flex-wrap:wrap; }
+.h-diff-btn {
+  padding:10px 16px !important;
+  min-height:42px !important;
+  border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent); background:none;
+  font-family:Inter, system-ui, sans-serif !important; font-size:12px !important;
+  letter-spacing:2px; color:var(--h-muted); cursor:none; transition:all .15s;
+  pointer-events:auto;
+}
+.h-diff-btn.active { background:var(--h-blue); border-color:var(--h-blue); color:var(--night); }
+
+/* ══ PHOTO UPLOAD — surface de clic complète ══ */
+.h-photo-upload {
+  border:1px dashed color-mix(in srgb, var(--glacier) 40%, transparent); padding:28px 20px; text-align:center;
+  cursor:none; transition:border-color .2s; position:relative; overflow:hidden;
+}
+.h-photo-upload:hover { border-color:var(--h-blue); }
+.h-photo-upload input {
+  position:absolute; inset:0; opacity:0;
+  width:100% !important; height:100% !important;
+  /* Permet le clic même avec cursor:none */
+  pointer-events:auto !important;
+  cursor:pointer !important;
+  z-index:10;
+  margin:0 !important; padding:0 !important;
+  font-size:0 !important; border:none !important;
+}
+.h-photo-upload-icon { font-size:28px !important; opacity:.3; margin-bottom:8px; display:block; pointer-events:none; }
+.h-photo-upload p { font-size:11px !important; letter-spacing:2px; text-transform:uppercase; color:var(--h-muted); pointer-events:none; }
+.h-photo-previews { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.h-photo-preview-item { position:relative; width:70px; height:70px; }
+.h-photo-preview-item img { width:100%; height:100%; object-fit:cover; filter:grayscale(20%); }
+.h-photo-preview-del { position:absolute; top:-5px; right:-5px; width:20px; height:20px; background:var(--h-red); color:#fff; border:none; border-radius:50%; font-size:13px !important; display:flex; align-items:center; justify-content:center; cursor:none; pointer-events:auto; }
+.h-share-toggle { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; background:color-mix(in srgb, var(--glacier) 4%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 15%, transparent); gap:16px; }
+.h-share-toggle-left { display:flex; flex-direction:column; gap:6px; }
+.h-share-toggle-label { font-size:12px !important; letter-spacing:2px; text-transform:uppercase; color:var(--h-ink); font-weight:600; }
+.h-share-toggle-desc  { font-size:12px !important; color:var(--h-muted); line-height:1.5; }
+.h-toggle-switch { position:relative; width:48px; height:28px; flex-shrink:0; }
+.h-toggle-switch input { opacity:0; width:0; height:0; }
+.h-toggle-slider { position:absolute; inset:0; cursor:none; background:color-mix(in srgb, var(--glacier) 30%, transparent); border-radius:28px; transition:background .3s; }
+.h-toggle-slider::before { content:''; position:absolute; width:22px; height:22px; border-radius:50%; left:3px; top:3px; background:#fff; transition:transform .3s; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+.h-toggle-switch input:checked + .h-toggle-slider { background:var(--h-blue); }
+.h-toggle-switch input:checked + .h-toggle-slider::before { transform:translateX(20px); }
+.h-modal-footer { padding:18px 26px 26px; display:flex; gap:12px; justify-content:flex-end; border-top:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); }
+.h-btn-cancel {
+  padding:14px 26px !important;
+  min-height:48px !important;
+  background:none; border:1px solid color-mix(in srgb, var(--glacier) 30%, transparent);
+  font-family:Inter, system-ui, sans-serif !important; font-size:12px !important;
+  letter-spacing:3px; text-transform:uppercase; color:var(--h-muted); cursor:none; transition:all .2s;
+  pointer-events:auto !important;
+}
+.h-btn-cancel:hover { border-color:var(--h-ink); color:var(--h-ink); }
+.h-btn-save {
+  padding:14px 32px !important;
+  min-height:48px !important;
+  background:var(--h-blue); color:var(--night); border:none;
+  font-family:Inter, system-ui, sans-serif !important; font-size:12px !important;
+  letter-spacing:3px; text-transform:uppercase; cursor:none; transition:background .2s;
+  pointer-events:auto !important;
+  display:block; width:auto;
+}
+.h-btn-save:hover { background:var(--glacier); }
+.h-btn-save:disabled { background:color-mix(in srgb, var(--glacier) 30%, transparent); pointer-events:none; }
+
+/* ══ POPUP ══ */
+#h-popup-overlay { position:absolute; inset:0; z-index:900; display:none; background:rgba(0,0,0,.5); align-items:flex-end; justify-content:center; }
+#h-popup-overlay.open { display:flex; }
+.h-popup-inner { width:100%; max-width:520px; background:var(--h-paper); border-top:3px solid var(--h-blue); max-height:85%; overflow-y:auto; position:relative; }
+.h-popup-header { padding:20px 20px 14px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 20%, transparent); }
+.h-pop-name  { font-family:'Fleur De Leah', cursive; font-size:28px !important; line-height:1.15; margin-bottom:5px; padding-right:60px; color:var(--h-ink); }
+.h-pop-user  { font-size:11px !important; letter-spacing:2px; color:var(--h-muted); }
+.h-pop-tags  { display:flex; flex-wrap:wrap; gap:6px; padding:14px 20px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 10%, transparent); }
+.h-pop-notes-wrap { padding:14px 20px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 10%, transparent); }
+.h-pop-notes { font-size:13px !important; font-style:italic; color:var(--mute); line-height:1.9; }
+.h-pop-imgs-wrap { padding:14px 20px; border-bottom:1px solid color-mix(in srgb, var(--glacier) 10%, transparent); }
+.h-pop-imgs-label { font-size:10px !important; letter-spacing:4px; text-transform:uppercase; color:var(--h-muted); margin-bottom:10px; }
+.h-pop-imgs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.h-pop-img-wrap { position:relative; aspect-ratio:1; overflow:hidden; cursor:pointer; }
+.h-pop-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .3s; filter:grayscale(10%); }
+.h-pop-img-wrap:hover img { transform:scale(1.05); }
+.h-pop-del-img { position:absolute; top:3px; right:3px; z-index:2; width:20px; height:20px; background:var(--h-red); color:#fff; border:none; border-radius:50%; font-size:13px !important; display:flex; align-items:center; justify-content:center; cursor:none; opacity:0; transition:opacity .2s; }
+.h-pop-img-wrap:hover .h-pop-del-img { opacity:1; }
+.h-pop-actions { display:flex; gap:8px; padding:14px 20px; }
+
+/* ══ TOAST ══ */
+#h-toast { position:absolute; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px); z-index:2000; background:var(--h-ink); color:#eef2f6; font-size:12px !important; letter-spacing:2px; padding:12px 28px; border-left:3px solid var(--h-gold); opacity:0; transition:all .4s; white-space:nowrap; font-family:Inter, system-ui, sans-serif; }
+#h-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+#h-toast.err  { border-left-color:var(--h-red); }
+
+/* ══ LIGHTBOX ══ */
+#h-lightbox { display:none; position:absolute; inset:0; z-index:3000; background:rgba(0,0,0,.92); align-items:center; justify-content:center; cursor:pointer; }
+#h-lightbox.open { display:flex; }
+#h-lightbox img { max-width:95%; max-height:95%; object-fit:contain; }
+
+/* ══ FULLSCREEN BTN ══ */
+#h-btn-fs { display:none; position:absolute; bottom:16px; right:16px; z-index:500; background:color-mix(in srgb, var(--night) 97%, transparent); border:1px solid color-mix(in srgb, var(--glacier) 40%, transparent); width:42px; height:42px; align-items:center; justify-content:center; font-size:18px !important; cursor:none; }
+
+/* ══ LEAFLET OVERRIDES ══ */
+#h-map .leaflet-control-zoom { display:none !important; }
+#h-map .leaflet-container { cursor:none !important; }
+#h-map .leaflet-grab      { cursor:none !important; }
+#h-map .leaflet-control-attribution { font-family:Inter, system-ui, sans-serif !important; font-size:10px !important; background:color-mix(in srgb, var(--night) 85%, transparent) !important; border-radius:0 !important; color:var(--h-muted) !important; }
+/* Assure que les icônes de marqueurs débordent correctement */
+#h-map .leaflet-marker-icon { overflow:visible !important; }
+#h-map .leaflet-pane { overflow:visible !important; }
+
+/* ══ MOBILE ══ */
+@media (max-width:768px) {
+  #h-instruments, #h-coords { display:none; }
+  #helimea-root input, #helimea-root textarea, #helimea-root select { font-size:16px !important; }
+  #h-hud { height:46px; }
+  #h-map, #h-ov-sky, #h-ov-fog, #h-snow, #h-altbar { top:46px; }
+  .h-hud-brand span { font-size:18px !important; }
+  .h-hud-block:nth-child(n+4) { display:none; }
+  .h-hud-block { padding:0 8px; min-width:70px; }
+  .h-hud-uname { display:none; }
+  #h-carnet { width:100%; top:46px; }
+  .h-form-row { grid-template-columns:1fr; }
+  .h-modal { max-width:100%; max-height:95%; }
+  #h-modal-overlay { padding:10px; }
+  #h-btn-fs { display:flex; }
+}
+/* ══ Menu Shopify passe devant ══ */
+body.menu-open #helimea-root,
+body.drawer-open #helimea-root,
+body.overlay-open #helimea-root {
+  z-index: 0 !important;
+}
+
+/* ══ HUD : bouton d'ajout a la place de la temperature et de la pression ══ */
+#h-fab { display:none !important; }
+.h-hud-add { display:flex; align-items:center; gap:10px; margin:8px 14px; padding:0 18px; border-radius:999px; border:0; background:var(--h-blue, var(--glacier)); color:var(--night); font-family:Inter, system-ui, sans-serif; font-size:12px !important; font-weight:600; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; cursor:none; transition:transform .2s, filter .2s; }
+.h-hud-add:hover { transform:translateY(-1px); filter:brightness(1.08); }
+.h-hud-add-plus { font-size:20px !important; line-height:1; font-weight:500; }
+.h-carnet-account { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 20px; border-top:1px solid color-mix(in srgb, var(--glacier) 18%, transparent); }
+.h-acc-logout, .h-acc-del { background:none; border:0; padding:6px 0; font-family:Inter, system-ui, sans-serif; font-size:12px !important; letter-spacing:.06em; cursor:none; white-space:nowrap; }
+.h-acc-logout { color:var(--h-red); text-transform:uppercase; letter-spacing:.14em; }
+.h-acc-del { color:var(--h-muted); text-decoration:underline; text-underline-offset:3px; }
+.h-acc-del:hover { color:var(--h-ink); }
+@media (max-width:768px) {
+  .h-hud-brand { padding:0 12px; }
+  .h-hud-add { margin:7px 0 7px 10px; padding:0 14px; gap:6px; font-size:11px !important; letter-spacing:.08em; }
+  .h-hud-add .h-hud-lbl { display:none; }
+  .h-hud-add::after { content:'Ajouter'; }
+  .h-hud-btn .h-hud-lbl { display:none; }
+  .h-hud-btn { padding:0 16px; font-size:18px !important; letter-spacing:0; }
+  .h-hud-logout { display:none !important; }
+  .h-carnet-account { padding-right:70px; }
+}
+
+/* ══ SOBRIETE : une seule police de titre (Fraunces), la manuscrite reste pour le logo ══ */
+:is(#helimea-root,body) :is(.h-carnet-title,.h-asc-name,.h-modal-title,.h-pop-name){font-family:Fraunces,Georgia,serif !important;font-weight:500 !important;letter-spacing:-.01em !important}
+:is(#helimea-root,body) .h-carnet-title{font-size:19px !important}
+:is(#helimea-root,body) .h-asc-name{font-size:15px !important;line-height:1.3 !important}
+:is(#helimea-root,body) .h-modal-title{font-size:20px !important}
+:is(#helimea-root,body) .h-pop-name{font-size:21px !important;line-height:1.2 !important}
+
+</style>
+
+<!-- ══ MARKUP ══ -->
+<div id="helimea-root">
+
+  <div id="h-cur"><div class="ch"></div><div class="cv"></div></div>
+  <div id="h-tt"></div>
+  <div id="h-toast"></div>
+  <div id="h-pick-banner">Cliquez sur la carte pour placer votre repère · Échap pour annuler</div>
+
+  <!-- AUTH -->
+  <div id="h-auth">
+    <div class="h-auth-box">
+      <div class="h-auth-logo">Helimea</div>
+      <div class="h-auth-sub">Carnet d'ascensions</div>
+      <div class="h-auth-tabs">
+        <button class="h-auth-tab active" onclick="H.switchTab('login')">Connexion</button>
+        <button class="h-auth-tab" onclick="H.switchTab('register')">Créer un compte</button>
+      </div>
+      <div id="h-auth-err" class="h-auth-err"></div>
+      <div id="h-form-login" class="h-auth-form">
+        <div class="h-auth-field"><label>Email</label><input type="email" id="h-login-email" placeholder="votre@email.com"/></div>
+        <div class="h-auth-field"><label>Mot de passe</label><input type="password" id="h-login-pw" placeholder="••••••••"/></div>
+        <button class="h-auth-btn" onclick="H.doLogin()">Se connecter →</button>
+      </div>
+      <div id="h-form-register" class="h-auth-form" style="display:none">
+        <div class="h-auth-field"><label>Prénom</label><input type="text" id="h-reg-name" placeholder="Votre prénom"/></div>
+        <div class="h-auth-field"><label>Email</label><input type="email" id="h-reg-email" placeholder="votre@email.com"/></div>
+        <div class="h-auth-field"><label>Mot de passe</label><input type="password" id="h-reg-pw" placeholder="Minimum 6 caractères"/></div>
+        <button class="h-auth-btn" onclick="H.doRegister()">Créer mon carnet →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUD — "Altitude curseur" retiré, seuls Température et Pression restent -->
+  <div id="h-hud">
+    <div class="h-hud-brand"><span>Helimea</span></div>
+    <button type="button" class="h-hud-add" onclick="H.openModal()" aria-label="Ajouter une ascension"><span class="h-hud-add-plus">+</span><span class="h-hud-lbl">Ajouter une ascension</span></button>
+    <div class="h-hud-right">
+      <button class="h-hud-btn" onclick="H.toggleCarnet()" aria-label="Mon carnet">☰<span class="h-hud-lbl">&nbsp;Mon Carnet</span></button>
+      <div class="h-hud-uname"><span id="h-uname">—</span><span id="h-admin-badge" style="display:none;align-items:center;padding:2px 8px;background:var(--h-red);color:#fff;font-size:.38rem;letter-spacing:.3em;margin-left:6px;">ADMIN</span></div>
+      <button class="h-hud-btn accent h-hud-logout" onclick="H.doLogout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <div id="h-altbar"><div id="h-altfill"></div></div>
+  <div id="h-map"></div>
+  <div id="h-ov-sky"></div>
+  <div id="h-ov-fog"></div>
+  <canvas id="h-snow"></canvas>
+
+  <div class="h-cloud" id="h-cld1" style="top:10%;left:-5%">
+    <svg width="340" height="115" viewBox="0 0 340 115"><ellipse cx="170" cy="82" rx="148" ry="40" fill="white" opacity=".82"/><ellipse cx="118" cy="64" rx="86" ry="38" fill="white" opacity=".82"/><ellipse cx="226" cy="67" rx="80" ry="34" fill="white" opacity=".82"/><ellipse cx="170" cy="54" rx="64" ry="32" fill="white" opacity=".72"/></svg>
+  </div>
+  <div class="h-cloud" id="h-cld2" style="top:4%;right:-3%">
+    <svg width="260" height="86" viewBox="0 0 260 86"><ellipse cx="130" cy="60" rx="118" ry="34" fill="white" opacity=".76"/><ellipse cx="90" cy="48" rx="68" ry="30" fill="white" opacity=".76"/><ellipse cx="178" cy="51" rx="64" ry="28" fill="white" opacity=".76"/></svg>
+  </div>
+
+  <div id="h-altmsg"></div>
+
+  <div id="h-coords"><div>Lat <b id="h-ziLat">45.88°N</b></div><div>Lon <b id="h-ziLon">6.87°E</b></div></div>
+
+  <!-- INSTRUMENTS -->
+  <div id="h-instruments">
+    <div class="h-instr">
+      <div class="h-instr-lbl">Temp.</div>
+      <svg width="22" height="80" viewBox="0 0 22 80">
+        <defs><clipPath id="h-tc"><rect id="h-tr" x="9" y="59" width="4" height="0"/></clipPath></defs>
+        <rect x="9" y="7" width="4" height="52" rx="2" fill="rgba(196,160,96,.15)" stroke="#a08040" stroke-width="1"/>
+        <rect x="9" y="7" width="4" height="52" rx="2" fill="#c84030" clip-path="url(#h-tc)"/>
+        <circle cx="11" cy="67" r="7" fill="none" stroke="#a08040" stroke-width="1"/>
+        <circle cx="11" cy="67" r="5" fill="#c84030"/>
+        <g stroke="#a08040" stroke-width=".5"><line x1="13" y1="11" x2="16" y2="11"/><line x1="13" y1="18" x2="16" y2="18"/><line x1="13" y1="25" x2="16" y2="25"/><line x1="13" y1="32" x2="16" y2="32"/><line x1="13" y1="39" x2="16" y2="39"/><line x1="13" y1="46" x2="16" y2="46"/><line x1="13" y1="53" x2="16" y2="53"/></g>
+      </svg>
+      <div class="h-instr-val" id="h-tval">—°</div>
+    </div>
+    <div class="h-instr">
+      <div class="h-instr-lbl">Pression</div>
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#a08040" stroke-width="1"/>
+        <circle cx="32" cy="32" r="23" fill="none" stroke="#a08040" stroke-width=".4"/>
+        <g stroke="#a08040" stroke-width=".7"><line x1="32" y1="5" x2="32" y2="10"/><line x1="59" y1="32" x2="54" y2="32"/><line x1="32" y1="59" x2="32" y2="54"/><line x1="5" y1="32" x2="10" y2="32"/><line x1="52.2" y1="11.8" x2="48.7" y2="15.3"/><line x1="52.2" y1="52.2" x2="48.7" y2="48.7"/><line x1="11.8" y1="52.2" x2="15.3" y2="48.7"/><line x1="11.8" y1="11.8" x2="15.3" y2="15.3"/></g>
+        <g font-family="Inconsolata" font-size="5.2" fill="#a08040" text-anchor="middle"><text x="32" y="21">BEAU</text><text x="51" y="36">SEC</text><text x="32" y="51">PLUIE</text><text x="13" y="36">TEMP</text></g>
+        <line id="h-baro" x1="32" y1="32" x2="32" y2="9" stroke="#c84030" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="2.5" fill="#c84030"/>
+      </svg>
+      <div class="h-instr-val" id="h-bval">— hPa</div>
+    </div>
+    <div class="h-instr">
+      <div class="h-instr-lbl">Nord</div>
+      <svg width="58" height="58" viewBox="0 0 58 58">
+        <circle cx="29" cy="29" r="26" fill="none" stroke="#a08040" stroke-width="1"/>
+        <circle cx="29" cy="29" r="21" fill="none" stroke="#a08040" stroke-width=".4"/>
+        <polygon points="29,8 32,24 29,22 26,24" fill="#c84030"/>
+        <polygon points="29,50 32,34 29,36 26,34" fill="#a08040"/>
+        <line x1="8" y1="29" x2="50" y2="29" stroke="#a08040" stroke-width=".6"/>
+        <g font-family="Inconsolata" font-size="6.5" fill="#2a2015" text-anchor="middle"><text x="29" y="7">N</text><text x="29" y="56">S</text><text x="5" y="31">O</text><text x="54" y="31">E</text></g>
+        <circle cx="29" cy="29" r="2.5" fill="#c84030"/>
+      </svg>
+      <div class="h-instr-val">E 1.5°</div>
+    </div>
+  </div>
+
+  <!-- FAB -->
+  <button id="h-fab" onclick="H.openModal()">+ Ajouter un repère</button>
+
+  <!-- CARNET SIDEBAR -->
+  <div id="h-carnet">
+    <div class="h-carnet-header">
+      <div class="h-carnet-title">Mon Carnet</div>
+      <button class="h-carnet-close" onclick="H.toggleCarnet()">✕ Fermer</button>
+    </div>
+    <div class="h-carnet-stats">
+      <div class="h-cs-block"><div class="h-cs-num" id="h-stat-count">0</div><div class="h-cs-label">Ascensions</div></div>
+      <div class="h-cs-block"><div class="h-cs-num" id="h-stat-dplus">0</div><div class="h-cs-label">Dénivelé +</div></div>
+      <div class="h-cs-block"><div class="h-cs-num" id="h-stat-km">0</div><div class="h-cs-label">km total</div></div>
+    </div>
+    <div class="h-carnet-list" id="h-carnet-list">
+      <div class="h-carnet-empty"><div class="h-carnet-empty-icon">▲</div><p>Aucune ascension enregistrée.<br>Ajoutez votre premier repère<br>sur la carte.</p></div>
+    </div>
+    <div class="h-carnet-account">
+      <button type="button" class="h-acc-logout" onclick="H.doLogout()">Déconnexion</button>
+      <button type="button" class="h-acc-del" data-hm-delete-account style="display:none">Supprimer mon compte</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="h-modal-overlay">
+    <div class="h-modal">
+      <div class="h-modal-header">
+        <div class="h-modal-title" id="h-modal-title">Nouveau repère</div>
+        <div class="h-modal-sub">Enregistrer une ascension</div>
+        <button class="h-modal-close" onclick="H.closeModal()">✕</button>
+      </div>
+      <div class="h-modal-body">
+        <div class="h-form-row">
+          <div class="h-form-field"><label>Nom du sommet / lieu</label><input type="text" id="h-f-name" placeholder="Mont Blanc"/></div>
+          <div class="h-form-field"><label>Date</label><input type="date" id="h-f-date"/></div>
+        </div>
+        <div class="h-coord-section">
+          <div class="h-coord-title">Localisation</div>
+          <div class="h-form-row">
+            <div class="h-form-field"><label>Latitude</label><input type="number" id="h-f-lat" placeholder="45.8326" step="0.0001"/></div>
+            <div class="h-form-field"><label>Longitude</label><input type="number" id="h-f-lon" placeholder="6.8652" step="0.0001"/></div>
+          </div>
+          <button class="h-coord-map-btn" id="h-pick-btn" onclick="H.startPicking()">⊕ Cliquer sur la carte pour placer le repère</button>
+          <div class="h-coord-hint">Astuce : sur Google Maps, clic droit → les coordonnées apparaissent en haut du menu contextuel.</div>
+        </div>
+        <div class="h-form-row">
+          <div class="h-form-field"><label>Altitude (m)</label><input type="number" id="h-f-alt" placeholder="4808"/></div>
+          <div class="h-form-field"><label>Dénivelé + (m)</label><input type="number" id="h-f-dplus" placeholder="1200"/></div>
+        </div>
+        <div class="h-form-row">
+          <div class="h-form-field"><label>Distance (km)</label><input type="number" id="h-f-dist" placeholder="14.5" step="0.1"/></div>
+          <div class="h-form-field"><label>Durée</label>
+            <div class="h-duree-row">
+              <input type="number" id="h-f-h" placeholder="6" min="0" max="99"/>
+              <div class="h-duree-sep">h</div>
+              <input type="number" id="h-f-min" placeholder="30" min="0" max="59"/>
+            </div>
+          </div>
+        </div>
+        <div class="h-form-field"><label>Difficulté</label>
+          <div class="h-diff-select" id="h-diff-select">
+            <button class="h-diff-btn" onclick="H.setDiff(this,'F')">F — Facile</button>
+            <button class="h-diff-btn" onclick="H.setDiff(this,'PD')">PD</button>
+            <button class="h-diff-btn" onclick="H.setDiff(this,'AD')">AD</button>
+            <button class="h-diff-btn" onclick="H.setDiff(this,'D')">D</button>
+            <button class="h-diff-btn" onclick="H.setDiff(this,'TD')">TD</button>
+            <button class="h-diff-btn" onclick="H.setDiff(this,'ED')">ED</button>
+          </div>
+        </div>
+        <div class="h-form-field"><label>Notes &amp; souvenirs</label><textarea id="h-f-notes" rows="3" placeholder="Conditions, équipement, anecdotes…"></textarea></div>
+        <div class="h-share-toggle">
+          <div class="h-share-toggle-left">
+            <span class="h-share-toggle-label">Partager sur la carte commune</span>
+            <span class="h-share-toggle-desc">Visible par tous les membres Helimea</span>
+          </div>
+          <label class="h-toggle-switch"><input type="checkbox" id="h-f-shared" checked/><span class="h-toggle-slider"></span></label>
+        </div>
+        <div class="h-form-field"><label>Photos</label>
+          <div class="h-photo-upload">
+            <input type="file" id="h-f-photos" accept="image/*" multiple onchange="H.previewPhotos(this)"/>
+            <div class="h-photo-upload-icon">📷</div>
+            <p>Cliquer pour ajouter des photos</p>
+          </div>
+          <div class="h-photo-previews" id="h-photo-previews"></div>
+        </div>
+      </div>
+      <div class="h-modal-footer">
+        <button class="h-btn-cancel" onclick="H.closeModal()">Annuler</button>
+        <button class="h-btn-save" id="h-btn-save" onclick="H.saveRepere()">Enregistrer l'ascension</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP COMMUNAUTAIRE -->
+  <div id="h-popup-overlay" onclick="H.closePopup()">
+    <div onclick="event.stopPropagation()" class="h-popup-inner">
+      <div class="h-popup-header">
+        <button onclick="H.closePopup()" class="h-modal-close" style="position:absolute;top:14px;right:14px;">✕</button>
+        <div id="h-pop-name" class="h-pop-name"></div>
+        <div id="h-pop-user" class="h-pop-user"></div>
+      </div>
+      <div id="h-pop-tags" class="h-pop-tags"></div>
+      <div id="h-pop-notes-wrap" class="h-pop-notes-wrap"><div id="h-pop-notes" class="h-pop-notes"></div></div>
+      <div id="h-pop-imgs-wrap" class="h-pop-imgs-wrap"><div class="h-pop-imgs-label">Photos</div><div id="h-pop-imgs" class="h-pop-imgs-grid"></div></div>
+      <div id="h-pop-actions" class="h-pop-actions"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="h-lightbox" onclick="this.classList.remove('open')"><img id="h-lightbox-img"/></div>
+
+  <button id="h-btn-fs" onclick="H.toggleFs()" title="Plein écran">⛶</button>
+
+</div><!-- /helimea-root -->
+
+<!-- ══ LEAFLET JS ══ -->
+<!-- Carte : Leaflet charge sans bloquer la page ; si le premier serveur ne repond pas, un second prend le relais -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
+
+<!-- ══ FIREBASE ══ -->
+<script type="module">
+import { initializeApp }    from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, query, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const cfg = {
+  apiKey:            "AIzaSyDX6gtQBLwpke9g93mu9jBW_C3iaTy163k",
+  authDomain:        "helimeainteractif-e77b3.firebaseapp.com",
+  projectId:         "helimeainteractif-e77b3",
+  storageBucket:     "helimeainteractif-e77b3.firebasestorage.app",
+  messagingSenderId: "187550061938",
+  appId:             "1:187550061938:web:d70b98052f9ddbad6d39eb"
+};
+
+const app  = initializeApp(cfg);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+window._HFB = { auth, db, collection, addDoc, getDocs, deleteDoc, doc, setDoc, query, where,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile };
+window.dispatchEvent(new Event('hfb-ready'));
+</script>
+
+<!-- ══ LOGIQUE PRINCIPALE ══ -->
+<script>
+var H = (function(){
+'use strict';
+
+var ADMIN = 'tino.miele611@gmail.com';
+
+var SUMMITS = [
+  {lat:45.4028,lon:5.5004,alt:1390},{lat:44.9711,lon:6.0651,alt:1530},{lat:45.1050,lon:5.7200,alt:1901},
+  {lat:45.5370,lon:6.5730,alt:1080},{lat:45.8326,lon:6.8652,alt:4808},{lat:45.8787,lon:6.8698,alt:3842},
+  {lat:45.9237,lon:6.8697,alt:1035},{lat:42.7787,lon:0.7417,alt:3298},{lat:42.6836,lon:0.1497,alt:2877},
+  {lat:42.4594,lon:1.9267,alt:1920},{lat:43.1500,lon:0.5000,alt:320},{lat:45.7719,lon:2.9644,alt:1465},
+  {lat:45.2842,lon:2.8731,alt:1855},{lat:44.7787,lon:3.5417,alt:1702},{lat:46.8167,lon:6.1167,alt:1720},
+  {lat:47.9000,lon:7.1000,alt:1424},{lat:42.1069,lon:9.3989,alt:2706},{lat:48.8566,lon:2.3522,alt:35},
+  {lat:43.2965,lon:5.3698,alt:10},{lat:47.2184,lon:-1.5536,alt:15},{lat:44.8378,lon:-0.5792,alt:10},
+  {lat:43.6047,lon:1.4442,alt:150},{lat:45.7640,lon:4.8357,alt:200},{lat:50.6292,lon:3.0573,alt:20},
+  {lat:48.5734,lon:7.7521,alt:145},{lat:43.7102,lon:7.2620,alt:10},{lat:46.1500,lon:2.5000,alt:400},
+  {lat:47.0000,lon:5.0000,alt:350},{lat:49.0000,lon:2.0000,alt:100},{lat:48.0000,lon:4.0000,alt:200}
+];
+
+var map, currentUser=null, markers=[], pendingPhotos=[], selDiff='', editId=null;
+var allReperes=[], picking=false, pickMk=null, pickSavedState=null, PMIN, PMAX=1013, snowActive=false;
+
+// ── Physique ──
+function estAlt(lat,lon){var n=0,d=0;SUMMITS.forEach(function(s){var d2=(lat-s.lat)*(lat-s.lat)+(lon-s.lon)*(lon-s.lon),w=Math.exp(-d2*.5);n+=s.alt*w;d+=w;});return Math.round(Math.max(400,Math.min(4808,d>1e-10?n/d:1e3)));}
+function calcTemp(a){return Math.round((12-(a-1035)*.0065)*10)/10;}
+function calcPres(a){return Math.round(1013.25*Math.pow(1-a/44330,5.2553));}
+
+// ── Carte ──
+var leafletWait=null;
+function withLeaflet(cb){
+  if(window.L){cb();return;}
+  if(!leafletWait){leafletWait=[];var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    s.onload=function(){var w=leafletWait;leafletWait=null;w.forEach(function(f){f();});};
+    s.onerror=function(){toast('Carte indisponible, rechargez la page',true);};document.head.appendChild(s);}
+  leafletWait.push(cb);
+}
+function initMap(){
+  if(!window.L){withLeaflet(function(){if(!map){initMap();if(currentUser)loadReperes();}});return;}
+  var mob=window.innerWidth<768;
+  map=L.map('h-map',{center:[46.5,2.5],zoom:mob?5:6,zoomControl:false,scrollWheelZoom:true,dragging:true,doubleClickZoom:true});
+  /* fond topo : OpenTopoMap, et fond Esri si OpenTopoMap ne repond pas */
+  var topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© <a href="https://opentopomap.org">OpenTopoMap</a>'}).addTo(map);
+  var tOk=false,tErr=0,swapped=false;
+  function swapTiles(){if(swapped||tOk)return;swapped=true;map.removeLayer(topo);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Fond © Esri'}).addTo(map);}
+  topo.on('tileload',function(){tOk=true;});topo.on('tileerror',function(){if(++tErr>=4)swapTiles();});
+  setTimeout(swapTiles,6000);
+  function fixC(){document.querySelectorAll('#h-map,#h-map *,.leaflet-container').forEach(function(e){e.style.cursor='none';});}
+  setTimeout(fixC,600);
+  map.on('click',function(e){
+    if(!picking)return;
+    g('h-f-lat').value=e.latlng.lat.toFixed(5);
+    g('h-f-lon').value=e.latlng.lng.toFixed(5);
+    if(pickMk)map.removeLayer(pickMk);
+    pickMk=L.circleMarker([e.latlng.lat,e.latlng.lng],{radius:7,color:'#3050a0',fillColor:'#3050a0',fillOpacity:.7,weight:2}).addTo(map);
+    stopPicking(true);
+  });
+  map.on('mousemove',function(e){if(picking)return;var a=estAlt(e.latlng.lat,e.latlng.lng);updateAll(a);updateCoords(e.latlng.lat,e.latlng.lng);checkMsg(a);});
+  map.on('dragend',fixC);map.on('zoomend',function(){setTimeout(fixC,500);});
+  map.on('moveend',function(){var c=map.getCenter();updateCoords(c.lat,c.lng);});
+  PMIN=calcPres(4808);updateAll(200);updateCoords(46.5,2.5);
+}
+
+function g(id){return document.getElementById(id);}
+function escH(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function updateAll(alt){
+  var t=calcTemp(alt),p=calcPres(alt);
+  // h-hTemp et h-hPres (h-hAlt a été supprimé du HTML)
+  var elT=g('h-hTemp'); if(elT) elT.textContent=(t>=0?'+':'')+t.toFixed(1)+' °C';
+  var elP=g('h-hPres'); if(elP) elP.textContent=p+' hPa';
+  var ap=Math.max(0,Math.min(1,(alt-400)/4408));
+  g('h-altfill').style.height=(ap*100)+'%';
+  var tn=Math.max(0,Math.min(1,(t+25)/37)),th=Math.round(tn*51),ty=59-th;
+  g('h-tr').setAttribute('y',ty);g('h-tr').setAttribute('height',th);
+  g('h-tval').textContent=(t>=0?'+':'')+t.toFixed(1)+'°';
+  var pn=Math.max(0,Math.min(1,(p-PMIN)/(PMAX-PMIN)));
+  g('h-baro').setAttribute('transform','rotate('+(-90+(1-pn)*180)+' 32 32)');
+  g('h-bval').textContent=p+' hPa';
+  g('h-ov-sky').style.background=alt>1800?'rgba(70,110,200,'+(Math.min(1,(alt-1800)/3008)*.22).toFixed(3)+')':'transparent';
+  g('h-snow').style.opacity=Math.max(0,Math.min(1,(alt-2800)/2008));
+  snowActive=alt>2600;
+  g('h-ov-fog').style.opacity=Math.max(0,Math.min(.6,(alt-3400)/1408));
+  var cl=alt>2000;
+  g('h-cld1').classList.toggle('show',cl);g('h-cld2').classList.toggle('show',cl);
+}
+function updateCoords(lat,lon){
+  g('h-ziLat').textContent=Math.abs(lat).toFixed(4)+'°'+(lat>=0?'N':'S');
+  g('h-ziLon').textContent=Math.abs(lon).toFixed(4)+'°'+(lon>=0?'E':'O');
+}
+
+// ── Altitude messages ──
+var AMSGS=[{t:1800,m:'↑ Zone alpine — forêts de mélèzes'},{t:2500,m:'↑ Haute montagne — 2500 m'},{t:3000,m:'↑ 3000 m — névés permanents'},{t:3500,m:'↑ Neige éternelle — 3500 m'},{t:4000,m:'↑ 4000 m — air raréfié'},{t:4500,m:'↑ Approche du sommet'},{t:4780,m:'↑ Mont Blanc — 4808 m'}];
+var shownM={},msgT=null;
+function checkMsg(a){AMSGS.forEach(function(x){if(a>=x.t&&!shownM[x.t]){shownM[x.t]=true;showAMsg(x.m);}if(a<x.t-150)shownM[x.t]=false;});}
+function showAMsg(txt){var el=g('h-altmsg');el.textContent=txt;el.classList.add('show');clearTimeout(msgT);msgT=setTimeout(function(){el.classList.remove('show');},3200);}
+
+// ── Neige ──
+var sc=g('h-snow'),sx=sc.getContext('2d'),flakes=[];
+function rsSnow(){sc.width=g('helimea-root').offsetWidth;sc.height=g('helimea-root').offsetHeight;}
+rsSnow();window.addEventListener('resize',function(){rsSnow();if(map)map.invalidateSize();});
+for(var i=0;i<160;i++)flakes.push({x:Math.random()*1200,y:Math.random()*800,r:Math.random()*2.2+.4,vx:(Math.random()-.5)*.5,vy:Math.random()*1.1+.3,op:Math.random()*.6+.2});
+(function aSnow(){sx.clearRect(0,0,sc.width,sc.height);if(snowActive)flakes.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.y>sc.height)p.y=-4;if(p.x>sc.width)p.x=0;if(p.x<0)p.x=sc.width;sx.beginPath();sx.arc(p.x,p.y,p.r,0,Math.PI*2);sx.fillStyle='rgba(255,255,255,'+p.op+')';sx.fill();});requestAnimationFrame(aSnow);})();
+
+// ── Curseur ──
+var cur=g('h-cur'),mx=0,my=0,root=g('helimea-root');
+root.addEventListener('mousemove',function(e){var rect=root.getBoundingClientRect();mx=e.clientX-rect.left;my=e.clientY-rect.top;g('h-tt').style.left=(e.clientX+18)+'px';g('h-tt').style.top=(e.clientY-6)+'px';});
+(function aCur(){cur.style.left=mx+'px';cur.style.top=my+'px';requestAnimationFrame(aCur);})();
+
+// ── Tooltip ──
+var ttEl=g('h-tt');
+function showTT(t){ttEl.textContent=t;ttEl.classList.add('show');}
+function hideTT(){ttEl.classList.remove('show');}
+
+// ── Toast ──
+var toastT;
+function toast(msg,err){var el=g('h-toast');el.textContent=msg;el.className='';el.classList.add('show');if(err)el.classList.add('err');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show');},3000);}
+
+// ── Auth UI ──
+function switchTab(tab){
+  document.querySelectorAll('.h-auth-tab').forEach(function(t){t.classList.remove('active');});
+  event.target.classList.add('active');
+  g('h-form-login').style.display=tab==='login'?'flex':'none';
+  g('h-form-register').style.display=tab==='register'?'flex':'none';
+  g('h-auth-err').textContent='';
+}
+function authErr(m){g('h-auth-err').textContent=m;}
+
+function doLogin(){
+  var fb=window._HFB;if(!fb)return;
+  var email=g('h-login-email').value.trim(),pw=g('h-login-pw').value;
+  if(!email||!pw){authErr('Remplis tous les champs');return;}
+  fb.signInWithEmailAndPassword(fb.auth,email,pw).catch(function(e){authErr(e.code==='auth/invalid-credential'?'Email ou mot de passe incorrect':e.message);});
+}
+function doRegister(){
+  var fb=window._HFB;if(!fb)return;
+  var name=g('h-reg-name').value.trim(),email=g('h-reg-email').value.trim(),pw=g('h-reg-pw').value;
+  if(!name||!email||!pw){authErr('Remplis tous les champs');return;}
+  if(pw.length<6){authErr('Mot de passe trop court (6 min)');return;}
+  fb.createUserWithEmailAndPassword(fb.auth,email,pw).then(function(uc){return fb.updateProfile(uc.user,{displayName:name});}).catch(function(e){authErr(e.code==='auth/email-already-in-use'?'Email déjà utilisé':e.message);});
+}
+function doLogout(){var fb=window._HFB;if(fb)fb.signOut(fb.auth);}
+
+// ── Auth state ──
+window.addEventListener('hfb-ready',function(){
+  var fb=window._HFB;
+  fb.onAuthStateChanged(fb.auth,function(user){
+    currentUser=user;
+    if(user){
+      g('h-auth').classList.add('hide');
+      g('h-uname').textContent=(user.displayName||user.email).split(' ')[0];
+      if(user.email===ADMIN){var b=g('h-admin-badge');if(b)b.style.display='flex';}
+      if(!map)initMap();
+      loadReperes();
+    } else {
+      g('h-auth').classList.remove('hide');
+      clearMarkers();
+    }
+  });
+});
+
+// ── Firestore ──
+function loadReperes(){
+  var fb=window._HFB;if(!fb||!currentUser)return;
+  /* Securite : on ne demande QUE ses propres reperes + ceux partages (les regles Firestore refusent le reste) */
+  var col=fb.collection(fb.db,'reperes');
+  Promise.all([
+    fb.getDocs(fb.query(col,fb.where('uid','==',currentUser.uid))),
+    fb.getDocs(fb.query(col,fb.where('shared','==',true)))
+  ]).then(function(snaps){
+    allReperes=[];var seen={};
+    snaps.forEach(function(snap){snap.forEach(function(d){if(seen[d.id])return;seen[d.id]=1;allReperes.push(Object.assign({id:d.id},d.data()));});});
+    allReperes.sort(function(a,b){return (b.createdAt||'')>(a.createdAt||'')?1:-1;});
+
+    // ── BUG FIX #5 : même l'admin ne voit PAS les repères privés des autres ──
+    // On filtre : visible si c'est le sien OU si c'est partagé
+    var visible = allReperes.filter(function(r){
+      return r.uid === currentUser.uid || r.shared !== false;
+    });
+
+    renderMarkers(visible);
+
+    // Le carnet : l'admin voit toutes les ascensions publiques + les siennes privées
+    // Les autres membres voient uniquement les leurs
+    var isAdmin = currentUser.email === ADMIN;
+    var mine = isAdmin
+      ? allReperes.filter(function(r){ return r.uid === currentUser.uid || r.shared !== false; })
+      : allReperes.filter(function(r){ return r.uid === currentUser.uid; });
+    renderCarnet(mine);
+    syncPublicAll(isAdmin);
+  }).catch(function(e){console.error(e);toast('Erreur chargement',true);});
+}
+
+function clearMarkers(){markers.forEach(function(m){if(map)map.removeLayer(m);});markers=[];}
+
+// ── BUG FIX #6 : iconSize explicite pour que Leaflet affiche tous les marqueurs ──
+function mkIcon(name,color,isOwn){
+  var isRed = color==='#c84030';
+  // Marqueurs des autres : plus petits (14×11), sans label
+  if(!isOwn){
+    var html2 = '<div style="position:relative;display:inline-block;text-align:center;width:14px">'
+      + '<svg width="14" height="11" viewBox="0 0 22 18" xmlns="http://www.w3.org/2000/svg">'
+      + '<polygon points="11,1 21,17 1,17" fill="'+color+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'
+      + '<polygon points="11,5 17,17 5,17" fill="'+color+'" opacity="0.6"/>'
+      + '</svg></div>';
+    return L.divIcon({className:'h-mk-wrap',html:html2,iconSize:[14,11],iconAnchor:[7,11],popupAnchor:[0,-13]});
+  }
+  var html = '<div style="position:relative;display:inline-block;text-align:center;width:22px">'
+    + '<div class="h-umk-label'+(isRed?' red':'')+'">'+escH(name)+'</div>'
+    + '<svg width="22" height="18" viewBox="0 0 22 18" xmlns="http://www.w3.org/2000/svg">'
+    + '<polygon points="11,1 21,17 1,17" fill="'+color+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'
+    + '<polygon points="11,5 17,17 5,17" fill="'+color+'" opacity="0.6"/>'
+    + '<polygon points="7,9 11,5 15,9 13,9 13,17 9,17 9,9" fill="white" opacity="0.25"/>'
+    + '</svg></div>';
+  return L.divIcon({
+    className:'h-mk-wrap',
+    html:html,
+    iconSize:[22,18],
+    iconAnchor:[11,18],
+    popupAnchor:[0,-20]
+  });
+}
+
+function renderMarkers(reperes){
+  clearMarkers();
+  reperes.forEach(function(r){
+    if(!r.lat||!r.lon||!map)return;
+    var isOwn=currentUser&&r.uid===currentUser.uid;
+    var color=isOwn?'#3050a0':'#c84030';
+    var mk=L.marker([r.lat,r.lon],{icon:mkIcon(r.name,color,isOwn),interactive:true,zIndexOffset:isOwn?100:0}).addTo(map);
+    mk.on('click',(function(rep){return function(){openPopup(rep);};})(r));
+    mk.on('mouseover',(function(rep){return function(){showTT(rep.name+(rep.alt?' · '+parseInt(rep.alt).toLocaleString('fr')+' m':'')+(rep.userName?' — '+rep.userName:''));};})(r));
+    mk.on('mouseout',hideTT);
+    markers.push(mk);
+  });
+}
+
+function renderCarnet(reperes){
+  var list=g('h-carnet-list');
+  var td=0,tk=0;
+  reperes.forEach(function(r){td+=(parseFloat(r.dplus)||0);tk+=(parseFloat(r.dist)||0);});
+  g('h-stat-count').textContent=reperes.length;
+  g('h-stat-dplus').textContent=td>999?Math.round(td/100)/10+'k':td;
+  g('h-stat-km').textContent=Math.round(tk*10)/10;
+  if(!reperes.length){list.innerHTML='<div class="h-carnet-empty"><div class="h-carnet-empty-icon">▲</div><p>Aucune ascension enregistrée.<br>Ajoutez votre premier repère<br>sur la carte.</p></div>';return;}
+  list.innerHTML='';
+  reperes.forEach(function(r){
+    var card=document.createElement('div');card.className='h-asc-card';
+    var tags='';
+    if(r.alt)  tags+='<span class="h-asc-tag">'+parseInt(r.alt).toLocaleString('fr')+' m</span>';
+    if(r.dplus)tags+='<span class="h-asc-tag">+'+parseInt(r.dplus).toLocaleString('fr')+'m D+</span>';
+    if(r.dist) tags+='<span class="h-asc-tag">'+r.dist+' km</span>';
+    if(r.duree)tags+='<span class="h-asc-tag">'+r.duree+'</span>';
+    if(r.diff) tags+='<span class="h-asc-tag">'+r.diff+'</span>';
+    var imgs='';if(r.photos&&r.photos.length)r.photos.slice(0,3).forEach(function(u){imgs+='<img class="h-asc-img-thumb" src="'+u+'" loading="lazy" onclick="event.stopPropagation();H.lightbox(this.src)" style="cursor:pointer"/>';});
+    var ds=r.date?new Date(r.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'';
+    var badge=r.shared!==false?'<span class="h-badge h-badge-shared">PARTAGÉ</span>':'<span class="h-badge h-badge-private">PRIVÉ</span>';
+    card.setAttribute('data-r',JSON.stringify(r));
+    card.setAttribute('title','Voir les détails');
+    card.addEventListener('click', (function(rep){ return function(e){
+      // Ne pas déclencher si on clique sur un bouton d'action
+      if(e.target.closest('.h-asc-actions,.h-asc-img-thumb'))return;
+      openPopup(rep);
+    };})(r));
+    card.innerHTML='<div class="h-asc-header"><div class="h-asc-name">'+escH(r.name)+badge+'</div><div class="h-asc-date">'+ds+'</div></div>'
+      +(tags?'<div class="h-asc-tags">'+tags+'</div>':'')
+      +(r.notes?'<div class="h-asc-note">'+escH(r.notes)+'</div>':'')
+      +(imgs?'<div class="h-asc-imgs">'+imgs+'</div>':'')
+      +'<div class="h-asc-actions">'
+      +(r.lat&&r.lon?'<button class="h-asc-action-btn" onclick="H.locate('+r.lat+','+r.lon+',event)">→ Carte</button>':'')
+      +(r.uid===currentUser.uid?'<button class="h-asc-action-btn" onclick="H.editRepere(\''+r.id+'\',event)">✎ Modifier</button>':'')
+      +(r.uid===currentUser.uid?'<button class="h-asc-action-btn danger" onclick="H.deleteRepere(\''+r.id+'\',event)">✕ Supprimer</button>':'')
+      +'</div>';
+    list.appendChild(card);
+  });
+}
+
+// ── Popup communautaire ──
+function openPopup(r){
+  var isOwn=currentUser&&r.uid===currentUser.uid;
+  var isAdmin=currentUser&&currentUser.email===ADMIN;
+  var ds=r.date?new Date(r.date).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'';
+  g('h-pop-name').textContent=r.name||'—';
+  g('h-pop-user').textContent=(r.userName||'Membre')+(ds?' · '+ds:'');
+  var tags='';
+  if(r.alt)  tags+='<span class="h-asc-tag">▲ '+parseInt(r.alt).toLocaleString('fr')+' m</span>';
+  if(r.dplus)tags+='<span class="h-asc-tag">↑ +'+parseInt(r.dplus).toLocaleString('fr')+' m D+</span>';
+  if(r.dist) tags+='<span class="h-asc-tag">⟷ '+r.dist+' km</span>';
+  if(r.duree)tags+='<span class="h-asc-tag">⏱ '+r.duree+'</span>';
+  if(r.diff) tags+='<span class="h-asc-tag">'+r.diff+'</span>';
+  var te=g('h-pop-tags');te.innerHTML=tags;te.style.display=tags?'flex':'none';
+  var nw=g('h-pop-notes-wrap'),ne=g('h-pop-notes');
+  if(r.notes){ne.textContent=r.notes;nw.style.display='block';}else nw.style.display='none';
+  var iw=g('h-pop-imgs-wrap'),ie=g('h-pop-imgs');
+  if(r.photos&&r.photos.length){
+    iw.style.display='block';
+    ie.innerHTML=r.photos.map(function(url,i){
+      var del=(isOwn||isAdmin)?'<button class="h-pop-del-img" onclick="H.delPhoto(\''+r.id+'\','+i+',event)">×</button>':'';
+      return '<div class="h-pop-img-wrap">'+del+'<img src="'+url+'" loading="lazy" onclick="H.lightbox(this.src)"/></div>';
+    }).join('');
+  }else{iw.style.display='none';ie.innerHTML='';}
+  var ae=g('h-pop-actions');var btns='';
+  if(isOwn)          btns+='<button class="h-asc-action-btn" onclick="H.editRepere(\''+r.id+'\',null);H.closePopup()">✎ Modifier</button>';
+  if(isOwn||isAdmin) btns+='<button class="h-asc-action-btn danger" onclick="H.deleteRepere(\''+r.id+'\',null)">✕ Supprimer</button>';
+  ae.innerHTML=btns;ae.style.display=btns?'flex':'none';
+  g('h-popup-overlay').classList.add('open');
+}
+
+function closePopup(){g('h-popup-overlay').classList.remove('open');}
+
+function delPhoto(rid,idx,e){
+  if(e)e.stopPropagation();
+  if(!confirm('Supprimer cette photo ?'))return;
+  var fb=window._HFB;if(!fb)return;
+  var r=allReperes.find(function(x){return x.id===rid;});
+  if(!r||!r.photos)return;
+  var np=r.photos.filter(function(_,i){return i!==idx;});
+  fb.setDoc(fb.doc(fb.db,'reperes',rid),{photos:np},{merge:true})
+    .then(function(){toast('Photo supprimée ✓');loadReperes();closePopup();})
+    .catch(function(err){
+      if(err.code==='permission-denied'){toast('Règles Firestore insuffisantes — voir la notice admin',true);}
+      else{toast('Erreur photo : '+(err.code||err.message),true);}
+    });
+}
+
+function lightbox(url){g('h-lightbox-img').src=url;g('h-lightbox').classList.add('open');}
+
+// ── Actions carnet ──
+function toggleCarnet(){g('h-carnet').classList.toggle('open');}
+function locate(lat,lon,e){if(e)e.stopPropagation();if(map)map.flyTo([lat,lon],13,{duration:1.2});g('h-carnet').classList.remove('open');}
+
+function editRepere(id,e){
+  if(e)e.stopPropagation();
+  var r=allReperes.find(function(x){return x.id===id;});
+  if(r)openModal(r);
+}
+
+// ── Vitrine publique (accueil) : seulement nom, altitude et date. Jamais l'auteur, le GPS, les photos ni les notes. ──
+function publicData(r){return {name:String(r.name||''),alt:(r.alt===undefined||r.alt==='')?null:r.alt,date:r.date||null,createdAt:r.createdAt||r.date||''};}
+function syncPublic(id,r){
+  var fb=window._HFB;if(!fb||!id)return Promise.resolve();
+  var ref=fb.doc(fb.db,'ascensions_publiques',id);
+  return (r&&r.shared===true?fb.setDoc(ref,publicData(r)):fb.deleteDoc(ref)).catch(function(e){console.warn('vitrine',e.code||e.message);});
+}
+function syncPublicAll(isAdmin){
+  /* une fois par session : chacun remet a jour ses ascensions dans la vitrine ; l'admin le fait pour toutes les partagees */
+  var key='hm-vitrine-v1:'+currentUser.uid;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(e){}
+  allReperes.filter(function(r){return r.uid===currentUser.uid||(isAdmin&&r.shared===true);}).forEach(function(r){syncPublic(r.id,r);});
+}
+
+function deleteRepere(id,e){
+  if(e)e.stopPropagation();
+  if(!confirm('Supprimer cette ascension ?'))return;
+  var fb=window._HFB;if(!fb)return;
+  /* d'abord la vitrine publique (les regles verifient le proprietaire sur l'ascension), puis l'ascension */
+  fb.deleteDoc(fb.doc(fb.db,'ascensions_publiques',id)).catch(function(){})
+    .then(function(){return fb.deleteDoc(fb.doc(fb.db,'reperes',id));})
+    .then(function(){toast('Ascension supprimée ✓');closePopup();loadReperes();})
+    .catch(function(err){
+      console.error('deleteRepere:',err.code,err.message);
+      if(err.code==='permission-denied'){toast('Règles Firestore insuffisantes — voir la notice admin',true);}
+      else{toast('Erreur : '+(err.code||err.message),true);}
+    });
+}
+
+// ── Modal ──
+function openModal(repere){
+  editId=repere?repere.id:null;
+  g('h-modal-title').textContent=repere?'Modifier le repère':'Nouveau repère';
+  g('h-btn-save').textContent=repere?'Enregistrer les modifications':"Enregistrer l'ascension";
+  pendingPhotos=[];g('h-photo-previews').innerHTML='';
+  if(repere){
+    g('h-f-name').value=repere.name||'';g('h-f-lat').value=repere.lat||'';g('h-f-lon').value=repere.lon||'';
+    g('h-f-alt').value=repere.alt||'';g('h-f-dplus').value=repere.dplus||'';
+    g('h-f-dist').value=repere.dist||'';g('h-f-notes').value=repere.notes||'';
+    g('h-f-date').value=repere.date||new Date().toISOString().split('T')[0];
+    if(repere.duree){var p=repere.duree.match(/(\d+)h(\d+)?/);if(p){g('h-f-h').value=p[1]||'';g('h-f-min').value=p[2]||'';}}
+    if(repere.diff){document.querySelectorAll('.h-diff-btn').forEach(function(b){if(b.textContent.startsWith(repere.diff))b.classList.add('active');});selDiff=repere.diff;}
+    g('h-f-shared').checked=repere.shared!==false;
+    if(repere.photos&&repere.photos.length){
+      pendingPhotos=repere.photos.map(function(u){return {existing:true,dataUrl:u};});
+      var prev=g('h-photo-previews');
+      repere.photos.forEach(function(u,i){var item=document.createElement('div');item.className='h-photo-preview-item';item.innerHTML='<img src="'+u+'"/><button class="h-photo-preview-del" onclick="H.removePhoto('+i+')">×</button>';prev.appendChild(item);});
+    }
+  } else {
+    ['h-f-name','h-f-lat','h-f-lon','h-f-alt','h-f-dplus','h-f-dist','h-f-h','h-f-min','h-f-notes'].forEach(function(id){g(id).value='';});
+    g('h-f-date').value=new Date().toISOString().split('T')[0];
+    g('h-f-shared').checked=true;selDiff='';
+    document.querySelectorAll('.h-diff-btn').forEach(function(b){b.classList.remove('active');});
+  }
+  g('h-modal-overlay').classList.add('open');
+}
+
+function closeModal(){
+  g('h-modal-overlay').classList.remove('open');
+  editId=null;pendingPhotos=[];selDiff='';pickSavedState=null;
+  ['h-f-name','h-f-lat','h-f-lon','h-f-alt','h-f-dplus','h-f-dist','h-f-h','h-f-min','h-f-notes'].forEach(function(id){g(id).value='';});
+  g('h-f-date').value=new Date().toISOString().split('T')[0];
+  g('h-f-shared').checked=true;
+  g('h-photo-previews').innerHTML='';g('h-f-photos').value='';
+  document.querySelectorAll('.h-diff-btn').forEach(function(b){b.classList.remove('active');});
+  if(pickMk&&map){map.removeLayer(pickMk);pickMk=null;}
+}
+
+// ── BUG FIX #1 : picking sauvegarde et restaure le formulaire ──
+function startPicking(){
+  // Sauvegarder tout l'état du formulaire avant de masquer la modal
+  pickSavedState = {
+    name:   g('h-f-name').value,
+    date:   g('h-f-date').value,
+    lat:    g('h-f-lat').value,
+    lon:    g('h-f-lon').value,
+    alt:    g('h-f-alt').value,
+    dplus:  g('h-f-dplus').value,
+    dist:   g('h-f-dist').value,
+    h:      g('h-f-h').value,
+    min:    g('h-f-min').value,
+    notes:  g('h-f-notes').value,
+    shared: g('h-f-shared').checked,
+    diff:   selDiff,
+    editId: editId
+  };
+  // Masquer la modal SANS l'effacer
+  g('h-modal-overlay').classList.remove('open');
+  picking=true;
+  g('helimea-root').classList.add('picking-mode');
+  g('h-pick-banner').classList.add('show');
+  g('h-pick-btn').classList.add('active');
+}
+
+function stopPicking(coordsPlaced){
+  picking=false;
+  g('helimea-root').classList.remove('picking-mode');
+  g('h-pick-banner').classList.remove('show');
+  g('h-pick-btn').classList.remove('active');
+
+  var s = pickSavedState;
+  if(s){
+    setTimeout(function(){
+      // Rouvrir la modal et restaurer tous les champs
+      g('h-modal-title').textContent = s.editId ? 'Modifier le repère' : 'Nouveau repère';
+      g('h-btn-save').textContent    = s.editId ? 'Enregistrer les modifications' : "Enregistrer l'ascension";
+      editId = s.editId;
+      selDiff = s.diff || '';
+      g('h-f-name').value   = s.name   || '';
+      g('h-f-date').value   = s.date   || new Date().toISOString().split('T')[0];
+      g('h-f-alt').value    = s.alt    || '';
+      g('h-f-dplus').value  = s.dplus  || '';
+      g('h-f-dist').value   = s.dist   || '';
+      g('h-f-h').value      = s.h      || '';
+      g('h-f-min').value    = s.min    || '';
+      g('h-f-notes').value  = s.notes  || '';
+      g('h-f-shared').checked = s.shared;
+      // Les coordonnées : si on a cliqué, elles ont déjà été écrites dans le DOM
+      // On les garde telles quelles (déjà dans g('h-f-lat') / g('h-f-lon'))
+      // Mais si on a annulé, on remet les anciennes
+      if(!coordsPlaced){
+        g('h-f-lat').value = s.lat || '';
+        g('h-f-lon').value = s.lon || '';
+      }
+      document.querySelectorAll('.h-diff-btn').forEach(function(b){
+        b.classList.toggle('active', selDiff && b.textContent.startsWith(selDiff));
+      });
+      pickSavedState = null;
+      g('h-modal-overlay').classList.add('open');
+      if(coordsPlaced) toast('Coordonnées placées ✓');
+    }, 80);
+  }
+}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&picking)stopPicking(false);});
+
+// ── Diff ──
+function setDiff(btn,val){document.querySelectorAll('.h-diff-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');selDiff=val;}
+
+// ── Photos ──
+function previewPhotos(input){
+  var max=5,rem=max-pendingPhotos.length;
+  if(rem<=0){toast('Maximum 5 photos',true);return;}
+  Array.from(input.files).slice(0,rem).forEach(function(file){
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      var idx=pendingPhotos.length;pendingPhotos.push({dataUrl:ev.target.result});
+      var item=document.createElement('div');item.className='h-photo-preview-item';
+      item.innerHTML='<img src="'+ev.target.result+'"/><button class="h-photo-preview-del" onclick="H.removePhoto('+idx+')">×</button>';
+      g('h-photo-previews').appendChild(item);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function removePhoto(i){
+  pendingPhotos.splice(i,1);g('h-f-photos').value='';g('h-photo-previews').innerHTML='';
+  pendingPhotos.forEach(function(p,j){var item=document.createElement('div');item.className='h-photo-preview-item';item.innerHTML='<img src="'+p.dataUrl+'"/><button class="h-photo-preview-del" onclick="H.removePhoto('+j+')">×</button>';g('h-photo-previews').appendChild(item);});
+}
+
+// ── Save ──
+function saveRepere(){
+  if(!currentUser||!window._HFB){toast('Non connecté',true);return;}
+  var name=g('h-f-name').value.trim();if(!name){toast('Donne un nom à ce repère',true);return;}
+  var lat=parseFloat(g('h-f-lat').value)||null,lon=parseFloat(g('h-f-lon').value)||null;
+  var h=g('h-f-h').value,mn=g('h-f-min').value,duree=(h||mn)?((h||'0')+'h'+(mn?mn+'min':'')):'';
+  var btn=g('h-btn-save');btn.disabled=true;btn.textContent='Enregistrement…';
+  var fb=window._HFB;
+  var uploads=pendingPhotos.map(function(p){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){var cv=document.createElement('canvas'),mx=800,w=img.width,hh=img.height;if(w>mx){hh=Math.round(hh*mx/w);w=mx;}if(hh>mx){w=Math.round(w*mx/hh);hh=mx;}cv.width=w;cv.height=hh;cv.getContext('2d').drawImage(img,0,0,w,hh);resolve(cv.toDataURL('image/jpeg',.7));};
+      img.src=p.dataUrl;
+    });
+  });
+  Promise.all(uploads).then(function(photos){
+    var data={uid:currentUser.uid,userName:currentUser.displayName||currentUser.email.split('@')[0],shared:g('h-f-shared').checked,name:name,lat:lat,lon:lon,alt:g('h-f-alt').value||null,dplus:g('h-f-dplus').value||null,dist:g('h-f-dist').value||null,duree:duree||null,diff:selDiff||null,date:g('h-f-date').value||null,notes:g('h-f-notes').value.trim()||null,photos:photos};
+    if(!editId)data.createdAt=new Date().toISOString();
+    else{var old=allReperes.find(function(x){return x.id===editId;});data.createdAt=(old&&old.createdAt)||data.date||new Date().toISOString();}
+    var save=editId?fb.setDoc(fb.doc(fb.db,'reperes',editId),data,{merge:true}).then(function(){return editId;}):fb.addDoc(fb.collection(fb.db,'reperes'),data).then(function(ref){return ref.id;});
+    return save.then(function(id){return syncPublic(id,data);});
+  }).then(function(){toast(editId?'Ascension modifiée ✓':'Ascension enregistrée ✓');closeModal();loadReperes();})
+  .catch(function(e){console.error(e);toast('Erreur : '+e.message,true);})
+  .finally(function(){btn.disabled=false;btn.textContent=editId?'Enregistrer les modifications':"Enregistrer l'ascension";});
+}
+
+// ── Fullscreen ──
+function toggleFs(){
+  var el=g('helimea-root'),btn=g('h-btn-fs');
+  if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+    if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+    btn.textContent='✕';
+  }else{
+    if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+    btn.textContent='⛶';
+  }
+}
+
+return {switchTab,doLogin,doRegister,doLogout,toggleCarnet,locate,editRepere,deleteRepere,delPhoto,openModal,closeModal,startPicking,setDiff,previewPhotos,removePhoto,saveRepere,openPopup,closePopup,lightbox,toggleFs};
+})();
+// Détecte l'ouverture du menu burger Shopify
+var observer = new MutationObserver(function() {
+  var menuOpen = document.querySelector('[aria-expanded="true"]') ||
+                 document.querySelector('.menu-drawer.active') ||
+                 document.querySelector('.header__menu--open');
+  var root = document.getElementById('helimea-root');
+  if (root) root.style.zIndex = menuOpen ? '0' : '';
+});
+observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'aria-expanded'] });
+</script>
+
+<div id="hm-del-ov" style="position:fixed;inset:0;z-index:99990;background:rgba(8,12,18,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px">
+  <div role="dialog" aria-modal="true" aria-labelledby="hm-del-t" style="background:rgb(var(--hb,14 24 33));color:rgb(var(--hf,238 242 246));border:1px solid var(--line,rgba(238,242,246,.12));border-radius:22px;max-width:440px;width:100%;padding:30px 28px;font-family:Inter,system-ui,sans-serif;position:relative">
+    <button type="button" data-hm-del-close aria-label="Fermer" style="position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2,rgba(238,242,246,.35));background:none;color:inherit;cursor:pointer;font-size:14px">✕</button>
+    <h2 id="hm-del-t" style="font-size:22px;font-weight:600;margin:0 0 12px">Supprimer mon compte</h2>
+    <div data-hm-del-form>
+      <p style="font-size:14px;line-height:1.6;opacity:.85;margin:0 0 12px">Cette action est définitive. Seront supprimés :</p>
+      <ul style="font-size:14px;line-height:1.6;opacity:.85;margin:0 0 16px;padding-left:20px">
+        <li>vos ascensions et leurs photos, y compris celles partagées ;</li>
+        <li>les sorties que vous organisez et leurs messages ;</li>
+        <li>vos inscriptions aux sorties et vos messages ;</li>
+        <li>vos favoris météo et votre liste de blocage ;</li>
+        <li>votre compte de connexion.</li>
+      </ul>
+      <p style="font-size:12px;line-height:1.5;opacity:.65;margin:0 0 16px">Les signalements de modération sont conservés le temps prévu par la politique de confidentialité. Votre compte client de la boutique n'est pas concerné.</p>
+      <label style="display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px" for="hm-del-pw">Mot de passe pour confirmer</label>
+      <input id="hm-del-pw" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line,rgba(238,242,246,.2));background:var(--tint,rgba(255,255,255,.04));color:inherit;font-size:15px;margin-bottom:12px">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin-bottom:18px;cursor:pointer"><input type="checkbox" data-hm-del-ok style="margin-top:3px"> Je comprends que mes données seront définitivement supprimées.</label>
+      <button type="button" data-hm-del-go disabled style="width:100%;padding:14px;border-radius:999px;border:0;background:#c84030;color:#fff;font-weight:600;font-size:14px;letter-spacing:.06em;cursor:pointer;opacity:.5">Supprimer définitivement</button>
+    </div>
+    <p data-hm-del-msg style="font-size:14px;line-height:1.5;margin:14px 0 0;min-height:1em"></p>
+  </div>
+</div>
+<script type="module">
+import { EmailAuthProvider, reauthenticateWithCredential, deleteUser, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { collection, query, where, getDocs, doc, deleteDoc, updateDoc, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+if (!window.__hmDelBound) {
+  window.__hmDelBound = true;
+  const ov = document.getElementById('hm-del-ov'), $ = s => ov.querySelector(s);
+  const msg = $('[data-hm-del-msg]'), go = $('[data-hm-del-go]'), ok = $('[data-hm-del-ok]'), pw = $('#hm-del-pw');
+  const fbOf = () => window._HMAFB || window._HFB || window._HMTFB || null;
+  const say = (t, err) => { msg.textContent = t; msg.style.color = err ? '#ff8a7a' : ''; };
+  const open = () => {
+    const fb = fbOf();
+    if (!fb || !fb.auth.currentUser) { alert('Connectez-vous d\'abord à votre compte communauté.'); return; }
+    pw.value = ''; ok.checked = false; sync(); say(''); $('[data-hm-del-form]').hidden = false; ov.style.display = 'flex'; setTimeout(() => pw.focus(), 50);
+  };
+  const close = () => { ov.style.display = 'none'; };
+  const sync = () => { const on = ok.checked && pw.value.length > 0; go.disabled = !on; go.style.opacity = on ? 1 : .5; };
+  ok.addEventListener('change', sync); pw.addEventListener('input', sync);
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-hm-del-close]')) close(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-hm-delete-account]'); if (b) { e.preventDefault(); open(); } });
+  /* les boutons n'apparaissent que si quelqu'un est connecte */
+  const showBtns = () => { const fb = fbOf(), on = !!(fb && fb.auth.currentUser); document.querySelectorAll('[data-hm-delete-account]').forEach(b => { b.style.display = on ? '' : 'none'; }); };
+  setInterval(showBtns, 1500); showBtns();
+
+  const quiet = p => p.catch(e => { console.warn('suppression', e.code || e.message); });
+  go.addEventListener('click', async () => {
+    const fb = fbOf(), user = fb && fb.auth.currentUser; if (!user) return;
+    const db = fb.db, uid = user.uid;
+    go.disabled = true; go.style.opacity = .5;
+    try {
+      say('Vérification du mot de passe…');
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw.value));
+    } catch (e) {
+      say(e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/invalid-login-credentials' ? 'Mot de passe incorrect.' : 'Vérification impossible (' + (e.code || e.message) + ').', true);
+      sync(); return;
+    }
+    try {
+      say('Suppression de vos ascensions…');
+      const reps = await getDocs(query(collection(db, 'reperes'), where('uid', '==', uid)));
+      for (const d of reps.docs) { await quiet(deleteDoc(doc(db, 'ascensions_publiques', d.id))); await quiet(deleteDoc(d.ref)); }
+
+      say('Suppression de vos sorties et messages…');
+      const seen = new Map();
+      for (const q of [query(collection(db, 'sorties'), where('uid', '==', uid)), query(collection(db, 'sorties'), where('statut', '==', 'approved'))]) {
+        try { (await getDocs(q)).docs.forEach(d => seen.set(d.id, d)); } catch (e) { console.warn('sorties', e.code || e.message); }
+      }
+      for (const d of seen.values()) {
+        const s = d.data(), mine = s.uid === uid, joined = (s.participantUids || []).includes(uid) || (s.participants || []).some(p => p && p.uid === uid);
+        if (!mine && !joined) continue;
+        try {
+          const ms = await getDocs(collection(db, 'sorties', d.id, 'messages'));
+          for (const m of ms.docs) { if (mine || m.data().uid === uid) await quiet(deleteDoc(m.ref)); }
+        } catch (e) { console.warn('messages', e.code || e.message); }
+        if (mine) { await quiet(deleteDoc(d.ref)); continue; }
+        const mineP = (s.participants || []).filter(p => p && p.uid === uid);
+        const upd = { participantUids: arrayRemove(uid) }; if (mineP.length) upd.participants = arrayRemove(...mineP);
+        await quiet(updateDoc(d.ref, upd));
+      }
+
+      say('Suppression de vos préférences…');
+      await quiet(deleteDoc(doc(db, 'meteo_favoris', uid)));
+      await quiet(deleteDoc(doc(db, 'blocages', uid)));
+
+      say('Suppression du compte…');
+      await deleteUser(user);
+      try { sessionStorage.clear(); } catch (e) {}
+      $('[data-hm-del-form]').hidden = true;
+      say('Votre compte et vos données ont été supprimés. Merci d\'avoir fait partie de la communauté Helimea.');
+      setTimeout(() => location.reload(), 3500);
+    } catch (e) {
+      say('La suppression n\'a pas pu aller jusqu\'au bout (' + (e.code || e.message) + '). Réessayez, ou écrivez-nous : nous la terminerons pour vous.', true);
+      sync();
+    }
+  });
+}
+</script>
+
+
+
+
+<style>
+  .helimea-section #helimea-root {
+    height: 600px;
+  }
+</style>
+
+</main>
+<footer class="hx-foot"><div class="hx-logo">Helimea</div><p>Marque lyonnaise pensée pour la montagne.<br>Site conçu et développé par Tino Miele · <a href="../">Voir le portfolio</a></p></footer>
+</body>
+</html>

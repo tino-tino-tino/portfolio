@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communauté · Helimea</title>
+<meta name="description" content="Aperçu du site Helimea, marque lyonnaise de vêtements de montagne.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--night,#0e1821);color:var(--snow,#eef2f6);font-family:Inter,system-ui,sans-serif}
+.hx-bar{background:#0a121a;color:#cbd6df;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.02em}
+.hx-bar a{color:#9cc7e4}
+.hx-head{position:sticky;top:0;z-index:50;background:rgba(10,18,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,242,246,.1);text-align:center;padding:12px 10px 10px}
+.hx-logo{font-family:"Fleur De Leah",cursive;font-size:40px;line-height:1;color:#eef2f6;text-decoration:none;display:inline-block}
+.hx-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:6px}
+.hx-nav a{color:#cbd6df;text-decoration:none;font:500 13px/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
+.hx-nav a:hover,.hx-nav a[aria-current]{color:#fff;border-bottom-color:#9cc7e4}
+.hx-foot{background:#0a121a;color:#9cadbc;text-align:center;padding:40px 16px;font:400 14px/1.6 Inter,system-ui,sans-serif}
+.hx-foot .hx-logo{font-size:34px;margin-bottom:6px}
+.hx-foot a{color:#cbd6df}
+</style>
+</head>
+<body>
+<div class="hx-bar">Aperçu du site Helimea · La boutique est en pause, le paiement et les comptes clients ne sont pas actifs. <a href="../">Retour au portfolio</a></div>
+<header class="hx-head"><a class="hx-logo" href="index.html">Helimea</a><nav class="hx-nav"><a href="index.html">Accueil</a><a href="communaute.html" aria-current="page">Communauté</a><a href="carnet.html">Carnet</a><a href="agenda.html">Agenda</a><a href="meteo.html">Météo</a></nav></header>
+<main>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══ THÈME JOUR/NUIT — identique à l'agenda ══ */
+#hhl-root,
+#hhl-root[data-phase="nuit"]{
+  --night:#0e1821; --slate:#14212c; --panel:#1a2834; --panel2:#213140;
+  --line:rgba(238,242,246,.12); --line2:rgba(238,242,246,.35);
+  --snow:#eef2f6; --mute:#9cadbc; --soft:#cbd6df; --glacier:#9cc7e4;
+  --accent:#9cc7e4; --tint:rgba(255,255,255,.04);
+  --ember:#e8743b; --green:#5ee08a; --red:#e8743b; --blue:#9cc7e4;
+  --hero-bg:#0e1821;
+}
+#hhl-root[data-phase="aube"]{
+  --night:#231d2e; --slate:#2b2338; --panel:#342a42; --panel2:#3f3350;
+  --line:rgba(250,236,230,.13); --line2:rgba(250,236,230,.38);
+  --snow:#faeee8; --mute:#c2aeb8; --soft:#e3cfd3; --glacier:#f4b49a;
+  --accent:#f4b49a; --tint:rgba(255,240,235,.05);
+  --ember:#e8743b; --green:#7ad98f; --red:#e8743b; --blue:#9cc7e4;
+  --hero-bg:#231d2e;
+}
+#hhl-root[data-phase="jour"]{
+  --night:#eef3f7; --slate:#e2eaf0; --panel:#ffffff; --panel2:#eef3f7;
+  --line:rgba(20,32,43,.14); --line2:rgba(20,32,43,.3);
+  --snow:#13202b; --mute:#51606d; --soft:#2c3a47; --glacier:#1f5f8f;
+  --accent:#1f5f8f; --tint:rgba(20,32,43,.045);
+  --ember:#c85a28; --green:#2f8f4f; --red:#c84030; --blue:#1f5f8f;
+  --hero-bg:#11212e;
+}
+#hhl-root[data-phase="soir"]{
+  --night:#24191d; --slate:#2c1f24; --panel:#36262c; --panel2:#423037;
+  --line:rgba(252,236,224,.13); --line2:rgba(252,236,224,.38);
+  --snow:#fcefe6; --mute:#c7aea6; --soft:#e8d2c8; --glacier:#f2a46c;
+  --accent:#f2a46c; --tint:rgba(255,236,224,.05);
+  --ember:#f2a46c; --green:#7ad98f; --red:#e8743b; --blue:#9cc7e4;
+  --hero-bg:#24191d;
+}
+
+/* reset à spécificité nulle : n'écrase jamais les classes ci-dessous */
+:where(#hhl-root, #hhl-root *, #hhl-root *::before, #hhl-root *::after){ box-sizing:border-box; }
+:where(#hhl-root h1, #hhl-root h2, #hhl-root h3, #hhl-root p){ margin:0; padding:0; }
+
+#hhl-root {
+  background: var(--hero-bg);
+  color: var(--snow);
+  font-family: Inter, system-ui, sans-serif; font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  width: 100%; position: relative; overflow: hidden;
+  transition: background-color 1.6s ease, color 1.6s ease;
+}
+
+/* ══ FOND ANIMÉ — ciel + crêtes du Mont-Blanc ══ */
+#hhl-sky {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; display: block;
+}
+#hhl-root .hhl-inner { position: relative; z-index: 1; }
+
+/* ══ LAYOUT ══ */
+.hhl-inner {
+  max-width: 1240px; margin: 0 auto;
+  padding: 56px 48px 40px;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+
+/* ══ HEADER / HERO ══ */
+.hhl-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+  margin-bottom: 56px;
+  text-shadow: 0 2px 18px rgba(8,14,22,.6);
+}
+.hhl-overline {
+  font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+  color: #fff; opacity: .95; margin-bottom: 14px; display: block; font-weight: 600;
+  text-shadow: 0 1px 10px rgba(8,14,22,.8);
+}
+.hhl-logo {
+  font-family:'Fleur De Leah', cursive;
+  font-weight: 400; font-size: clamp(88px, 14vw, 160px);
+  color: #fff; line-height: .95; display: block;
+  text-shadow: 0 3px 24px rgba(8,14,22,.5);
+}
+.hhl-tagline {
+  font-size: 16px; color: #fff; opacity: .9; font-weight: 500;
+  letter-spacing: .04em; margin-top: 12px; display: block;
+  text-shadow: 0 1px 12px rgba(8,14,22,.85);
+}
+.hhl-header-right { text-align: right; }
+.hhl-season {
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  color: #fff; opacity: .85; margin-bottom: 6px; display: block; font-weight: 600;
+}
+.hhl-coord {
+  font-size: 12px; color: #fff; opacity: .6; letter-spacing: .06em; display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══ GRILLE DES 3 MODULES ══ */
+.hhl-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-bottom: 72px;
+}
+
+/* ══ CARTE MODULE ══ */
+.hhl-card {
+  --c: var(--glacier);
+  position: relative; overflow: hidden;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: 22px;
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column;
+  padding: 36px 30px 32px; min-height: 360px;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .25s, box-shadow .3s,
+              background-color 1.6s ease, color 1.6s ease;
+}
+.hhl-card.carte  { --c: var(--blue, #9cc7e4); }
+.hhl-card.agenda { --c: var(--ember); }
+.hhl-card.meteo  { --c: var(--green); }
+.hhl-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--c); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.16,1,.3,1);
+}
+.hhl-card:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 16px 36px rgba(0,0,0,.22); }
+.hhl-card:hover::after { transform: scaleX(1); }
+
+.hhl-card-inner { position: relative; display: flex; flex-direction: column; height: 100%; flex: 1; }
+.hhl-card-num {
+  font-size: 11px; letter-spacing: .24em; color: var(--mute);
+  margin-bottom: 26px; display: block; font-weight: 500;
+}
+.hhl-card-icon { margin-bottom: 20px; }
+.hhl-card-icon svg { width: 44px; height: 44px; color: var(--c); transition: transform .3s; }
+.hhl-card:hover .hhl-card-icon svg { transform: scale(1.08) translateY(-2px); }
+
+.hhl-card-title {
+  font-family:'Fleur De Leah', cursive; font-weight: 400;
+  font-size: 48px; color: var(--snow); line-height: 1.02; margin-bottom: 12px;
+}
+.hhl-card-desc {
+  font-size: 14px; line-height: 1.7; color: var(--soft); flex: 1;
+}
+.hhl-card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 22px; padding-right: 28px; }
+.hhl-card-tag {
+  font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
+  padding: 4px 11px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  color: var(--c); background: var(--tint);
+}
+.hhl-card-arrow {
+  position: absolute; bottom: 28px; right: 26px; font-size: 22px;
+  color: var(--mute); transition: color .25s, transform .3s;
+}
+.hhl-card:hover .hhl-card-arrow { color: var(--c); transform: translate(3px, -3px); }
+
+/* ══ FOOTER ══ */
+.hhl-footer-band {
+  margin-top: auto; padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.22);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.hhl-footer-copy {
+  font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+  color: #fff; opacity: .7; text-shadow: 0 1px 8px rgba(8,14,22,.7);
+}
+.hhl-footer-dots { display: flex; gap: 6px; }
+.hhl-footer-dot { width: 7px; height: 7px; border-radius: 50%; }
+.hhl-footer-dot:nth-child(1) { background: var(--glacier); }
+.hhl-footer-dot:nth-child(2) { background: var(--ember); }
+.hhl-footer-dot:nth-child(3) { background: var(--green); }
+
+/* ══ MOBILE ══ */
+@media (max-width: 900px) {
+  .hhl-inner { padding: 44px 24px 32px; }
+  .hhl-grid { grid-template-columns: 1fr 1fr; }
+  .hhl-card:nth-child(3) { grid-column: 1 / -1; min-height: 260px; }
+}
+@media (max-width: 600px) {
+  .hhl-inner { padding: 40px 20px 28px; }
+  .hhl-header { margin-bottom: 36px; }
+  .hhl-grid { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .hhl-card:nth-child(3) { grid-column: auto; }
+  .hhl-card { min-height: 280px; padding: 28px 22px 26px; }
+  .hhl-header-right { display: none; }
+}
+
+/* Fond = couleur de l'en-tete selon le moment ; textes lisibles sur clair comme sur sombre */
+#hhl-root{clip-path:inset(0)} /* le ciel anime reste dans la page : il ne passe plus sous le pied de page */
+html[data-phase] #hhl-root :is(.hhl-overline,.hhl-logo,.hhl-tagline,.hhl-season,.hhl-coord,.hhl-footer-copy){color:rgb(var(--hf)) !important;text-shadow:none !important}
+html[data-phase] #hhl-root .hhl-footer-band{border-color:rgb(var(--hf) / .2)}
+
+/* Fond uni, de la meme couleur que l'en-tete selon le moment (sans ciel ni montagnes) */
+#hhl-sky{display:none !important}
+html[data-phase] #hhl-root{background:rgb(var(--hb)) !important}
+
+/* ══ SOBRIETE : une seule police de titre (Fraunces), la manuscrite reste pour le logo ══ */
+.hhl-overline{display:none !important}
+.hhl-card-title{font-family:Fraunces,Georgia,serif !important;font-weight:500 !important;letter-spacing:-.01em !important;font-size:32px !important;line-height:1.1 !important}
+
+</style>
+
+<div id="hhl-root">
+  <canvas id="hhl-sky"></canvas>
+
+  <!-- Phase jour/nuit selon la vraie position du soleil sur les Alpes -->
+  <script>
+  (function(){
+    function helimeaPhase(){
+      var r=Math.PI/180, lat=45.924, lon=6.869, d=new Date();
+      var doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5;
+      var decl=23.44*Math.sin(r*(360/365)*(doy-81));
+      var h=d.getUTCHours()+d.getUTCMinutes()/60, ha=(h+lon/15-12)*15;
+      if(ha>180)ha-=360; if(ha<-180)ha+=360;
+      var el=Math.asin(Math.sin(lat*r)*Math.sin(decl*r)+Math.cos(lat*r)*Math.cos(decl*r)*Math.cos(ha*r))/r;
+      return el<-6?'nuit':el<8?(ha<0?'aube':'soir'):'jour';
+    }
+    function applyPhase(){
+      var root=document.getElementById('hhl-root');
+      if(root) root.dataset.phase=helimeaPhase();
+    }
+    applyPhase();
+    setInterval(applyPhase,60000);
+  })();
+  </script>
+
+  <div class="hhl-inner">
+
+    <!-- EN-TÊTE -->
+    <div class="hhl-header">
+      <div class="hhl-logo-block">
+        <span class="hhl-overline">Communauté montagne</span>
+        <span class="hhl-logo">Helimea</span>
+        <span class="hhl-tagline">La montagne, ensemble.</span>
+      </div>
+      <div class="hhl-header-right">
+        <span class="hhl-season">Saison 2026</span>
+        <span class="hhl-coord">45.83239200131353 - 6.865218210950056</span>
+      </div>
+    </div>
+
+    <!-- GRILLE 3 MODULES -->
+    <div class="hhl-grid">
+
+      <!-- CARTE / CARNET -->
+      <a class="hhl-card carte" href="carnet.html">
+        <div class="hhl-card-inner">
+          <span class="hhl-card-num">01 — EXPLORATION</span>
+          <div class="hhl-card-icon">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="21,5 34,30 8,30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <polygon points="21,5 28,20 14,20" fill="currentColor" fill-opacity=".3" stroke="none"/>
+              <line x1="4" y1="30" x2="38" y2="30" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/>
+              <circle cx="21" cy="30" r="2.5" fill="currentColor"/>
+              <circle cx="21" cy="30" r="5" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/>
+              <line x1="21" y1="36" x2="21" y2="38" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/>
+              <line x1="15" y1="37" x2="27" y2="37" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="hhl-card-title">Carnet<br>d'ascensions</div>
+          <div class="hhl-card-desc">Cartographiez vos sommets, annotez vos itinéraires et partagez vos repères avec la communauté.</div>
+          <div class="hhl-card-tags">
+            <span class="hhl-card-tag">Carte interactive</span>
+            <span class="hhl-card-tag">Repères GPS</span>
+            <span class="hhl-card-tag">Communauté</span>
+          </div>
+        </div>
+        <span class="hhl-card-arrow">↗</span>
+      </a>
+
+      <!-- AGENDA -->
+      <a class="hhl-card agenda" href="agenda.html">
+        <div class="hhl-card-inner">
+          <span class="hhl-card-num">02 — SORTIES</span>
+          <div class="hhl-card-icon">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="9" width="32" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="currentColor" fill-opacity=".08"/>
+              <line x1="5" y1="16" x2="37" y2="16" stroke="currentColor" stroke-opacity=".6" stroke-width="1.2"/>
+              <line x1="13" y1="5" x2="13" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="29" y1="5" x2="29" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="13" cy="23" r="2" fill="currentColor"/>
+              <circle cx="21" cy="23" r="2" fill="currentColor" fill-opacity=".45"/>
+              <circle cx="29" cy="23" r="2" fill="currentColor" fill-opacity=".45"/>
+              <circle cx="13" cy="31" r="2" fill="currentColor" fill-opacity=".45"/>
+              <circle cx="21" cy="31" r="2" fill="currentColor" fill-opacity=".45"/>
+            </svg>
+          </div>
+          <div class="hhl-card-title">Agenda<br>des sorties</div>
+          <div class="hhl-card-desc">Rejoignez des sorties organisées par la communauté ou proposez la vôtre sur tous les massifs.</div>
+          <div class="hhl-card-tags">
+            <span class="hhl-card-tag">Inscription libre</span>
+            <span class="hhl-card-tag">Tous massifs</span>
+            <span class="hhl-card-tag">Niveaux variés</span>
+          </div>
+        </div>
+        <span class="hhl-card-arrow">↗</span>
+      </a>
+
+      <!-- MÉTÉO -->
+      <a class="hhl-card meteo" href="meteo.html">
+        <div class="hhl-card-inner">
+          <span class="hhl-card-num">03 — CONDITIONS</span>
+          <div class="hhl-card-icon">
+            <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="21" cy="21" r="8" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="21" y1="4"  x2="21" y2="9"  stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="21" y1="33" x2="21" y2="38" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="4"  y1="21" x2="9"  y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="33" y1="21" x2="38" y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="9.3"  y1="9.3"  x2="12.7" y2="12.7" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="29.3" y1="29.3" x2="32.7" y2="32.7" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="32.7" y1="9.3"  x2="29.3" y2="12.7" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="12.7" y1="29.3" x2="9.3"  y2="32.7" stroke="currentColor" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="hhl-card-title">Météo<br>montagne</div>
+          <div class="hhl-card-desc">Bulletin en temps réel : températures, enneigement, risque d'avalanche et prévisions sur 3 jours.</div>
+          <div class="hhl-card-tags">
+            <span class="hhl-card-tag">8 massifs</span>
+            <span class="hhl-card-tag">Risque avalanche</span>
+            <span class="hhl-card-tag">Prévisions 3J</span>
+          </div>
+        </div>
+        <span class="hhl-card-arrow">↗</span>
+      </a>
+
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <div class="hhl-footer-band">
+      <span class="hhl-footer-copy">© Helimea — Communauté montagne</span>
+      <div class="hhl-footer-dots">
+        <div class="hhl-footer-dot"></div>
+        <div class="hhl-footer-dot"></div>
+        <div class="hhl-footer-dot"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ MOTEUR FOND CIEL + MONTAGNES (identique à l'agenda) ══ -->
+<script>
+(function(){
+const _q=s=>document.querySelector(s);const _stub={textContent:'',style:{},classList:{add:function(){},remove:function(){},toggle:function(){}},setAttribute:function(){},getContext:function(){return null}};const $=s=>_q(s)||_stub;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const LOC={lat:45.924,lon:6.869};
+const PRESETS={
+ clear:{cond:'clear',label:'Grand beau',temp:14,wind:8,cover:.04,p:0},
+ partly:{cond:'partly',label:'Éclaircies',temp:11,wind:14,cover:.45,p:0},
+ cloudy:{cond:'cloudy',label:'Couvert',temp:8,wind:18,cover:.95,p:0},
+ fog:{cond:'fog',label:'Brouillard',temp:3,wind:4,cover:.75,p:0},
+ rain:{cond:'rain',label:'Pluie',temp:7,wind:24,cover:.97,p:.7},
+ snow:{cond:'snow',label:'Neige',temp:-4,wind:18,cover:.97,p:.75},
+ storm:{cond:'storm',label:'Orage',temp:19,wind:42,cover:1,p:1}
+};
+function mapCode(c){
+ if(c===0)return{cond:'clear',label:'Grand beau',p:0};
+ if(c<=2)return{cond:'partly',label:'Éclaircies',p:0};
+ if(c===3)return{cond:'cloudy',label:'Couvert',p:0};
+ if(c===45||c===48)return{cond:'fog',label:'Brouillard',p:0};
+ if(c>=51&&c<=57)return{cond:'rain',label:'Bruine',p:.3};
+ if((c>=61&&c<=67)||(c>=80&&c<=82)){const h=c===65||c===82;return{cond:'rain',label:h?'Forte pluie':'Pluie',p:h?1:.65}}
+ if((c>=71&&c<=77)||c===85||c===86){const h=c===75||c===86;return{cond:'snow',label:h?'Forte neige':'Neige',p:h?1:.6}}
+ if(c>=95)return{cond:'storm',label:'Orage',p:1};
+ return{cond:'partly',label:'Variable',p:0};
+}
+
+function sunPos(date,lat,lon){
+ const r=Math.PI/180;
+ const doy=(date-Date.UTC(date.getUTCFullYear(),0,0))/864e5;
+ const decl=23.44*Math.sin(r*(360/365)*(doy-81));
+ const utcH=date.getUTCHours()+date.getUTCMinutes()/60+date.getUTCSeconds()/3600;
+ const ha=(utcH+lon/15-12)*15;
+ const el=Math.asin(Math.sin(lat*r)*Math.sin(decl*r)+Math.cos(lat*r)*Math.cos(decl*r)*Math.cos(ha*r))/r;
+ return{el,ha};
+}
+
+const SKY=[[-18,'#03060d','#0a1222'],[-10,'#0b1530','#26304f'],[-4,'#1f2d58','#8a5a7a'],[0,'#34508a','#f08a55'],[5,'#4a7fbf','#f6c493'],[14,'#3b7cc6','#bfdcf0'],[45,'#2b6bb6','#a8d0ef']].map(k=>[k[0],hex(k[1]),hex(k[2])]);
+function skyAt(el){
+ if(el<=SKY[0][0])return[SKY[0][1],SKY[0][2]];
+ for(let i=1;i<SKY.length;i++){if(el<=SKY[i][0]){const a=SKY[i-1],b=SKY[i],t=(el-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],t),mix(a[2],b[2],t)]}}
+ const l=SKY[SKY.length-1];return[l[1],l[2]];
+}
+
+function ridge(seed,rough){
+ const r=rng(seed),N=256,a=new Array(N+1);a[0]=r();a[N]=r();
+ let step=N,d=1;
+ while(step>1){const h=step/2;for(let i=h;i<N;i+=step)a[i]=(a[i-h]+a[i+h])/2+(r()-.5)*d;d*=rough;step=h}
+ const mn=Math.min(...a),mx=Math.max(...a);return a.map(v=>(v-mn)/(mx-mn));
+}
+// Vraie ligne de crête : massif du Mont-Blanc vu depuis le Brévent.
+const RIDGE=[[63,2.2],[68,3.6],[73,5.57],[76,4.6],[79.3,5.44],[84,5.0],[87.5,7.2],[89.6,8.76],[90.8,7.45],[93,5.6],[97,4.2],[103,3.2],[108,4.8],[113.7,6.64],[116,6.0],[118.8,6.98],[121.7,6.91],[124.3,7.5],[128,7.0],[131.9,7.07],[133.2,8.87],[138,8.0],[142,8.6],[147.8,10.21],[151,8.9],[155.6,10.26],[159,9.9],[162.5,10.84],[165.5,10.4],[169.1,11.19],[173,10.6],[178,9.78],[181,8.9],[183.9,8.14],[185.5,7.7],[187.4,7.87],[193,5.8],[200,3.6],[208,2.4]];
+const DENSE=(()=>{const r=rng(42),out=[];
+ for(let i=0;i<RIDGE.length-1;i++){const [a0,e0]=RIDGE[i],[a1,e1]=RIDGE[i+1],L=a1-a0;
+  const mid=(a0+a1)/2,jag=mid>110&&mid<136?1.7:mid>158&&mid<182?.45:1;
+  const n=Math.max(2,Math.round(L*4)),seg=new Array(n+1).fill(0);
+  let step=1;while(step<n)step*=2;const tmp=new Array(step+1).fill(0);let d=Math.min(.55,L*.07)*jag,st=step;
+  while(st>1){const h=st/2;for(let k=h;k<step;k+=st)tmp[k]=(tmp[k-h]+tmp[k+h])/2+(r()-.5)*d;d*=.55;st=h}
+  for(let k=0;k<n;k++){const t=k/n;out.push([a0+L*t,e0+(e1-e0)*t+tmp[Math.round(t*step)]])}}
+ out.push(RIDGE[RIDGE.length-1]);return out})();
+/* Silhouettes Helimea (montagnes_pour_le_site 01 a 05), comme sur l'accueil */
+const SCENE_DY = [-102, 0, -75, 0, 0], SCENE_TOP = -65;
+  const SCENE = ['0,194.3,15.7,187.8,30.1,169.6,49.4,171.5,55.6,185.4,79.3,185.1,86.6,191.6,104.6,188.9,113.5,189.4,129.6,183.5,154.8,192.4,177.7,176.1,194.8,157.9,200.5,159.1,208.1,153.6,214.3,156.9,218.7,155,227.4,162.3,238.3,164.5,256.2,159.9,278.8,174,294.2,177,311.9,166.4,323.1,164.8,335.3,155,345.8,152.3,368.5,137,374.5,143.5,389.8,138.6,399.3,139.5,409.5,131.2,420.1,136.3,445.1,98,463.8,82.7,467,85.5,504.1,56.9,516.2,56.9,534,48.1,546.3,47.1,550.7,49.4,586.8,47.1,606.1,40.9,651.5,67.4,655.7,67.6,658.1,70,666.7,74.1,681.8,75.2,684.5,78.6,701.4,80.6,722,94.3,731.6,89.4,733.3,91.1,760.5,88.3,770,93.5,778.5,85.4,782.3,85.2,789.5,78.3,795.2,80.9,808.8,91.8,820.3,92,825.8,96.5,833.3,97.7,836.2,103.4,851.5,119.2,862.3,125.9,866.1,119.3,868.4,119.2,882.4,112.6,889.2,102,895.1,102.7,900.3,102.3,908,107,917.3,107.8,928.6,93.7,945.4,92.9,952.1,97.8,958.3,106.6,968.8,125.2,988.5,145.8,1040.4,160.7,1077.6,156.6,1099.6,167.5,1137.7,161.5,1142.8,168.8,1163.8,163.1,1168.3,169.7,1197.1,161,1211,151.5,1216.7,153.9,1225.2,154.3,1233.9,163.1,1240,163.7,1245.3,179.3,1258.7,180.2,1260.3,183.8,1278.3,183.4,1289.9,194.3',
+    '0,231,15,221.7,36.1,223.9,60.2,226.4,73.6,220.3,100.2,220.3,163.4,204.4,267.5,160.1,283.7,149.4,283.7,144.2,289.4,142.8,290.3,136.1,302.7,136.1,304.2,132.2,309.1,128.4,309.1,123.9,310.9,117.5,320.1,117.5,321.4,112.4,323.8,111.7,325.3,108.1,339.6,111.7,341.9,109.8,350.1,110.4,353.1,107.5,359.6,108.3,361.8,104,367.5,105.2,372.3,106,376.3,105.2,376.8,104,382.3,104,386.5,106.8,392.6,107,393,107.5,398,105.5,406.7,108.4,412,109.9,418.9,109.7,420.9,111.3,426.7,110.9,461.8,122,476.8,129.6,498.4,130.2,514,124.9,525.5,129.8,529.7,119.4,533,119.3,534.8,111.8,539.5,111.2,541.8,99.9,546.5,99.4,554.6,95.6,561.9,87,565.6,84.9,593.1,61,608.5,59.1,646.9,61.5,676.5,59.1,686,56.4,711.1,56.4,716.7,46.3,720,43.6,721,40.9,732,34.1,755.6,29.2,773.8,27.6,802.2,25.6,811.9,20.9,822.7,20.1,829.5,16.8,849.7,11.8,872.1,4.8,888.3,4.3,898,1,908.1,1,908.1,2.2,927.3,1,929.7,8.9,938.6,9.5,942.6,14.1,945,49.3,945.7,50.1,947.1,65.5,964.8,75.3,965.7,78.2,978.5,94.1,985.5,97.8,993.8,106.2,998.1,115,1003.9,115.3,1007.1,121.9,1012.8,123.9,1023.4,124.1,1029.2,130.6,1047.5,135.1,1061.2,135.1,1076.6,140.3,1081.3,142.8,1089.8,145.1,1107,146.7,1119,152.2,1138.5,155.1,1144.6,158.4,1154.6,159.4,1157.4,160.6,1162.2,161.1,1171.1,166.8,1190.4,168.8,1289.9,172.7,1289.9,231',
+    '0,259.2,20.8,240.7,40.4,231.4,61,210.8,67.8,209,77.7,203,94.6,205.1,127.5,192.9,143,192.9,185.4,177.1,202.1,177.8,245.1,166.8,296.2,192.1,332.8,214.2,376.1,222,398.9,222.5,419.4,213,429.2,213,450.8,208.2,457.7,209.4,492.4,202,495.6,205.8,517.6,207,522.1,202.7,558.7,201,564.7,205.5,570.9,206.3,601.3,236.1,612.7,234.7,624.4,240.9,643.8,250.5,667.7,256.7,676.5,257.5,686.6,258.7,695.2,262.7,707.1,268.4,721.9,273.6,740.3,271,752.8,274,768.5,280.4,786.6,290.6,804.4,299.7,819.1,301.7,847.8,311.5,890.9,307.3,926.6,305.8,956,296.4,996.6,281.4,1035.1,268.4,1059.2,262.2,1069.1,260.3,1072.8,258.7,1076,258.9,1079.9,258.6,1099.3,250.2,1103.6,250.2,1139.7,235.1,1144.3,235,1154.9,240.7,1159.9,241.5,1164.9,241.5,1169.6,245.2,1173.5,247.6,1187.5,249.1,1193.5,250.1,1198.5,249.9,1200.4,249.1,1204.7,248.8,1206.1,251.4,1220.2,255.3,1227.9,257.8,1233.4,259.2,1235,259.2,1240.2,259.3,1242.9,257.7,1244.2,254.1,1249.3,251.7,1261.5,248.4,1264.9,247.6,1267,246,1272,243.9,1277.2,241.2,1284.8,239.7,1289.9,239.9',
+    '0,343.8,0,292.5,125.6,281.1,239.4,275.4,366.4,275.4,496.3,275.4,541.1,275.4,541.1,248.2,552,243,567.4,244.6,571.9,246.8,571.9,224,573.8,202.9,582.5,179.5,584.5,170.7,582.5,168.3,584.5,162.8,584.5,158.8,587.8,158.8,587.8,162.8,590,165.5,590,170.4,589,172.8,589,175.2,590,179.7,596.1,194.9,596.1,174.7,603.5,174.9,605.8,174.5,605.8,138.2,603.3,138.2,603.3,133.2,608.1,133.2,608.1,130.5,611.3,130.5,611.3,133.6,615.4,133.6,615.4,138.1,611.4,138.1,611.4,174.4,614.6,175.5,624.9,175.5,624.9,188.5,622.9,188.5,622.9,210,636.4,208.4,642.1,205,644.3,197.4,649.7,197.4,649.7,156.2,660.5,156.2,662.7,156.2,662.7,112.2,660.1,112.2,660.1,110,662.7,110,662.7,107.6,665.2,107.6,665.2,110,667.2,110,667.2,112.2,664.9,112.2,664.9,155.9,678.8,155.9,678.8,179.8,684,179.8,686.1,179.8,686.1,140.4,683.8,140.4,683.8,138,686.1,138,686.1,135.7,688.4,135.7,688.4,138,690.8,138,690.8,140.3,688.5,140.3,688.5,179.8,702.8,179.8,702.8,190.1,707.1,188.4,707.5,185.1,712.1,185.1,712.1,172.2,712.1,169.8,710.4,168.4,708,166.3,707.4,162.8,707.7,160.9,710.1,161,710.9,161.9,712.1,162.5,711.7,160.4,712.4,159.4,713.7,159.3,714.6,159.6,714.6,160.8,714,161.9,714,163.1,714,164.6,714.6,166.8,714.6,169.2,714.6,170.2,714.6,172.1,714.6,185.1,719.2,185.1,731.4,197.5,731.4,173.1,729.2,170.9,729.2,162.8,732.8,159.2,742.6,159.2,742.6,145.6,743.9,144.3,743.9,116.5,741.1,116.5,741.1,113.7,743.9,113.7,743.9,110.5,746.8,110.5,746.8,113.7,749,113.7,749,116.8,746.7,116.8,746.7,144.5,748,145.8,748,159.4,762,159.4,763.5,166.2,762.4,171.5,762.2,186.9,759,186.9,759,273.5,767.7,264.9,784,267.5,800.9,283.4,811.8,306.9,892.1,311.6,940.5,311.6,1142.4,311.6,1208.8,311.6,1238.2,329.6,1283.7,343.8,1289.9,343.8',
+    '0,332.8,34.8,334.7,74.6,334.7,92.2,336.6,136.8,339.4,175.3,339.4,184.3,339.4,197.4,343.2,228.2,341.8,241.8,338,291.4,336.8,301.4,334.2,339.6,332.8,359.8,332.8,386.8,333.9,399.9,334.4,415.1,332.8,425.5,336.8,433.6,332.8,455.4,331.6,458.5,333.2,475.8,331.6,526.9,334.2,532.1,336.3,553,335.6,566.5,337.4,628.5,341.1,667.2,340.1,680,340.8,710.6,343.2,735.1,335.1,745.8,333.9,756,337.4,775.9,334.7,838.3,331.6,842.4,328.7,906.2,328.7,914.8,330.4,925.7,328.7,931.4,331.6,971.8,332.8,977.7,331.1,1008.1,331.1,1024.7,332.5,1059.8,333,1072.7,328.7,1113.5,327.5,1133.4,325.4,1166,323.5,1178.8,325.2,1217.5,328.2,1263.8,331.1,1289.9,331.3'].map((s, l) => { const n = s.split(',').map(Number), p = [], dy = SCENE_DY[l]; for (let i = 0; i < n.length; i += 2) p.push([n[i], n[i + 1] + dy]); return p; });
+const LAYERS=SCENE.map((pts,i)=>({pts,snow:[22,50,0,0,0][i]}));
+function cloudSprite(seed,color){
+ const c=document.createElement('canvas');c.width=520;c.height=240;const g=c.getContext('2d'),r=rng(seed);
+ for(let i=0;i<17;i++){
+  const x=90+r()*340,y=125+(r()-.5)*50-Math.sin((x-90)/340*Math.PI)*42,rad=38+r()*62;
+  const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,rgb(color,.5));gr.addColorStop(1,rgb(color,0));
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,rad,0,7);g.fill();
+ }
+ return c;
+}
+const SEEDS=[5,9,14];
+const SPR={white:SEEDS.map(s=>cloudSprite(s,[255,255,255])),dark:SEEDS.map(s=>cloudSprite(s,[66,74,88])),warm:SEEDS.map(s=>cloudSprite(s,[255,148,92]))};
+
+const cv=document.getElementById('hhl-sky');if(!cv||getComputedStyle(cv).display==='none')return; /* fond uni : pas d'animation */
+const ctx=cv.getContext('2d');
+let W=0,H=0,stars=[];
+const R0=rng(77);
+const clouds=Array.from({length:18},(_,i)=>({x:0,xf:R0(),yf:.06+R0()*.42,sc:.55+R0()*1.05,v:i%3,d:.4+R0()*.8,a:0}));
+const fogs=Array.from({length:7},()=>({xf:R0(),yf:.58+R0()*.34,w:.5+R0()*.6,sp:4+R0()*10}));
+const PMAX=650,P=[];
+
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;
+ cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const pxd=Math.max(W/145,W<700?9:6.5),span=W/pxd,c=clamp(158,63+span/2,208-span/2),kV=H*.30/11.2;
+ const k=Math.max(W/1290,H*.56/(400-SCENE_TOP)),ox=(W-1290*k)/2,oy=H-400*k,X=x=>ox+x*k,Y=y=>oy+y*k;
+ LAYERS.forEach(l=>{const p=new Path2D();let top=H;p.moveTo(X(l.pts[0][0])-2,H);
+  l.pts.forEach(([x,y])=>{const py=Y(y);if(py<top)top=py;p.lineTo(X(x),py)});
+  p.lineTo(X(l.pts[l.pts.length-1][0])+2,H);p.lineTo(W+2,H);p.lineTo(-2,H);p.closePath();l.path=p;l.top=top;
+  if(l.snow){const sp=new Path2D();l.pts.forEach(([x,y],j)=>j?sp.lineTo(X(x),Y(y)):sp.moveTo(X(x),Y(y)));
+   for(let j=l.pts.length-1;j>=0;j--){const [x,y]=l.pts[j],n=.55+.25*Math.sin(j*.7)+.15*Math.sin(j*1.9+1);sp.lineTo(X(x),Y(y+Math.max(0,l.snow-y)*n))}
+   sp.closePath();l.snowPath=sp;l.snowline=Y(l.snow)}});
+ const r=rng(3);stars=Array.from({length:Math.round(W*H/5000)},()=>({x:r()*W,y:r()*H*.62,r:r()<.92?1:1.8,b:.4+r()*.6,f:.5+r()*2,ph:r()*6}));
+ clouds.forEach(c=>{if(!c.x)c.x=c.xf*W});
+ if(!P.length)for(let i=0;i<PMAX;i++){const p={};respawn(p);p.y=Math.random()*H;P.push(p)}
+}
+function respawn(p){
+ p.type=tgt.ptype;p.z=Math.random();p.y=-20-Math.random()*H*.3;p.x=Math.random()*(W+300)-300;
+ p.v=p.type==='snow'?30+p.z*70:650+p.z*450;p.r=.8+p.z*2.4;p.ph=Math.random()*6;
+}
+
+const tgt={cover:.4,precip:0,ptype:'rain',fog:0,storm:0,wind:10};
+const cur={cover:.4,precip:0,fog:0,storm:0,wind:10,el:20,ha:0,L:1};
+const Q=new URLSearchParams(location.search);
+let real=null,flash=0;
+const wxMode=PRESETS[Q.get('meteo')]?Q.get('meteo'):'live';
+const forcedMin=(h=>{if(!h)return null;const [a,b]=h.split(':').map(Number);return isNaN(a)?null:a*60+(b||0)})(Q.get('heure'));
+
+function activeState(){
+ if(wxMode!=='live')return PRESETS[wxMode];
+ return real||{...PRESETS.partly,temp:9,wind:12};
+}
+function applyState(){
+ const s=activeState();
+ tgt.cover=s.cover;tgt.precip=s.p;tgt.ptype=s.cond==='snow'?'snow':'rain';
+ tgt.fog=s.cond==='fog'?1:s.cond==='snow'?.35:s.cond==='cloudy'?.2:0;
+ tgt.storm=s.cond==='storm'?1:0;tgt.wind=s.wind;
+}
+async function loadWeather(){
+ const sp=LOC;
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${sp.lat}&longitude=${sp.lon}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m&timezone=Europe%2FParis`;
+  const r=await fetch(u);if(!r.ok)throw new Error();const c=(await r.json()).current;
+  const m=mapCode(c.weather_code),apiCover=(c.cloud_cover??50)/100;
+  const cover=['clear','partly','cloudy'].includes(m.cond)?clamp(apiCover,.03,1):Math.max(apiCover,PRESETS[m.cond].cover);
+  real={...m,temp:c.temperature_2m,wind:c.wind_speed_10m,cover};
+ }catch(e){real=null}
+ applyState();
+}
+
+function currentDate(){
+ const d=new Date();if(forcedMin!==null){d.setHours(0,0,0,0);d.setMinutes(forcedMin)}return d;
+}
+function drawFog(mult){
+ const a=(cur.fog*.6+cur.precip*(tgt.ptype==='snow'?.22:.1))*mult;if(a<.01)return;
+ const fc=mix(hex('#1a212b'),hex('#e2e6ea'),cur.L);
+ fogs.forEach(f=>{const x=((f.xf*W+performance.now()/1000*f.sp*(1+cur.wind/20))%(W*1.6))-W*.3,y=f.yf*H,w=W*f.w;
+  ctx.save();ctx.translate(x,y);ctx.scale(w/120,1);
+  const g=ctx.createRadialGradient(0,0,0,0,0,120);g.addColorStop(0,rgb(fc,a*.7));g.addColorStop(1,rgb(fc,0));
+  ctx.fillStyle=g;ctx.fillRect(-120,-120,240,240);ctx.restore()});
+}
+
+let _hbT=0,_hb=null;
+function headerRGB(){ /* couleur de fond de l'en-tete (variable --hb du theme), relue 1 fois par seconde */
+ const now=performance.now();if(now-_hbT<1000)return _hb;_hbT=now;
+ const v=getComputedStyle(document.documentElement).getPropertyValue('--hb').trim().split(/[\s,]+/).map(Number);
+ _hb=v.length===3&&v.every(n=>!isNaN(n))?v:null;return _hb;
+}
+function draw(t,dt){
+ const el=cur.el,L=clamp((el+6)/20,0,1);cur.L=L;
+ let [top,hz]=skyAt(el);
+ const oc=clamp(clamp((cur.cover-.45)/.55,0,1)*.85+cur.fog*.35,0,1);
+ top=mix(top,mix(hex('#0b0f15'),hex('#8e99a5'),L),oc);hz=mix(hz,mix(hex('#141a22'),hex('#c5ccd3'),L),oc);
+ const HB=headerRGB();if(HB){top=HB;hz=HB;} /* meme couleur que l'en-tete du site */
+ let g=ctx.createLinearGradient(0,0,0,H*.85);g.addColorStop(0,rgb(top));g.addColorStop(1,rgb(hz));
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ const sa=clamp(1-L*2.2,0,1)*clamp(1-cur.cover*1.3,0,1);
+ if(sa>.01){ctx.fillStyle='#fff';for(const s of stars){ctx.globalAlpha=sa*s.b*(.6+.4*Math.sin(t*s.f+s.ph));ctx.fillRect(s.x,s.y,s.r,s.r)}ctx.globalAlpha=1}
+
+ const sx=W*.5+clamp(cur.ha/115,-1.3,1.3)*W*.46,sy=H*.64-(el/55)*H*.62;
+ const sv=clamp((el+4)/6,0,1)*(1-cur.cover*.85);
+ if(sv>.01){
+  const sc=mix(hex('#ff9a55'),hex('#fff3d6'),clamp(el/18,0,1));
+  const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,H*.7);gr.addColorStop(0,rgb(sc,.55*sv));gr.addColorStop(.25,rgb(sc,.15*sv));gr.addColorStop(1,rgb(sc,0));
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=rgb(mix(sc,[255,255,255],.5),sv);ctx.beginPath();ctx.arc(sx,sy,Math.min(W,H)*.028,0,7);ctx.fill();
+ }
+ const mv=clamp((-el-3)/7,0,1)*(1-cur.cover*.85);
+ if(mv>.01){
+  let mh=cur.ha+180;if(mh>180)mh-=360;
+  const mx=W*.5+clamp(mh/115,-1.3,1.3)*W*.46,my=H*.18+Math.min(1,Math.abs(mh)/115)*H*.25,mr=Math.min(W,H)*.024;
+  const gr=ctx.createRadialGradient(mx,my,0,mx,my,mr*8);gr.addColorStop(0,`rgba(220,230,255,${.22*mv})`);gr.addColorStop(1,'rgba(220,230,255,0)');
+  ctx.fillStyle=gr;ctx.fillRect(mx-mr*8,my-mr*8,mr*16,mr*16);
+  ctx.fillStyle=`rgba(244,240,228,${mv})`;ctx.beginPath();ctx.arc(mx,my,mr,0,7);ctx.fill();
+  ctx.fillStyle=rgb(top,mv*.92);ctx.beginPath();ctx.arc(mx+mr*.45,my-mr*.22,mr*.9,0,7);ctx.fill();
+ }
+
+ const cb=clamp(L*(1-oc*.5)+.06,.06,1),warm=clamp(1-Math.abs(el-1.5)/7,0,1)*(1-oc),k=W/2000+.3,nC=Math.round(cur.cover*clouds.length);
+ clouds.forEach((c,i)=>{
+  const want=i<nC?1:0;c.a+=(want-c.a)*Math.min(1,dt*.6);
+  const w=520*c.sc*k,h=240*c.sc*k;c.x+=(6+cur.wind*1.1)*c.d*dt;if(c.x>W+20)c.x=-w;
+  if(c.a<.01)return;const y=c.yf*H-h/2;
+  ctx.globalAlpha=c.a*(.55+.45*cur.cover);ctx.drawImage(SPR.white[c.v],c.x,y,w,h);
+  ctx.globalAlpha=c.a*(1-cb)*.95;ctx.drawImage(SPR.dark[c.v],c.x,y,w,h);
+  if(warm>.02){ctx.globalAlpha=c.a*warm*.6;ctx.drawImage(SPR.warm[c.v],c.x,y,w,h)}
+ });ctx.globalAlpha=1;
+
+ const near=mix(hex('#04080e'),hex('#1d2e3a'),L);
+ const snowC=mix(hex('#2c3850'),mix(hex('#eef2f7'),hz,.28),clamp(L*1.3,0,1));
+ const haze=[.66,.5,.34,.18,.04];
+ LAYERS.forEach((l,i)=>{
+  const hzT=clamp(haze[i]+cur.fog*.3*(1-i/4),0,.92);
+  ctx.fillStyle=rgb(mix(mix(near,hz,hzT),hex('#3b4c68'),(1-L)*[.34,.24,.15,.07,0][i]));ctx.fill(l.path);
+  if(l.snowPath){const s2=mix(snowC,hz,hzT*.55),sg=ctx.createLinearGradient(0,l.top,0,l.snowline+H*.02);sg.addColorStop(0,rgb(s2,.95));sg.addColorStop(1,rgb(s2,.55));ctx.fillStyle=sg;ctx.fill(l.snowPath)}
+  else if(l.snow){ctx.save();ctx.clip(l.path);const s2=mix(snowC,hz,hzT*.55);
+   const bot=l.snowline?l.snowline+H*.03:l.top+H*l.a*.55;const sg=ctx.createLinearGradient(0,l.top,0,bot);sg.addColorStop(0,rgb(s2,.9*l.snow));sg.addColorStop(.6,rgb(s2,.75*l.snow));sg.addColorStop(1,rgb(s2,0));
+   ctx.fillStyle=sg;ctx.fillRect(0,l.top,W,bot-l.top);ctx.restore()}
+  if(i===2)drawFog(.8);
+ });
+ drawFog(.55);
+ if(cur.fog>.02){const fc=mix(hex('#1a212b'),hex('#e2e6ea'),L);g=ctx.createLinearGradient(0,H*.35,0,H);g.addColorStop(0,rgb(fc,0));g.addColorStop(1,rgb(fc,cur.fog*.55));ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+
+ const n=Math.round(cur.precip*PMAX);ctx.lineCap='round';
+ for(let i=0;i<PMAX;i++){const p=P[i];
+  if(p.type==='snow'){p.y+=p.v*dt;p.x+=(cur.wind*1.6+Math.sin(t*1.3+p.ph)*18)*dt}
+  else{p.y+=p.v*dt;p.x+=cur.wind*7*dt}
+  if(p.y>H+20||p.x>W+60){respawn(p);continue}
+  if(i>=n)continue;
+  if(p.type==='snow'){ctx.fillStyle=`rgba(255,255,255,${.45+.45*p.z})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+  else{ctx.strokeStyle=`rgba(210,222,235,${.16+.26*p.z})`;ctx.lineWidth=p.z*1.2+.4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-cur.wind*.21,p.y-p.v*.03);ctx.stroke()}
+ }
+
+ if(cur.storm>.5&&Math.random()<dt*.22)flash=Math.random()<.5?1:.7;
+ if(flash>.01){ctx.fillStyle=`rgba(225,232,255,${flash*.55})`;ctx.fillRect(0,0,W,H);flash*=Math.pow(.004,dt);if(flash<.3&&flash>.25&&Math.random()<.4)flash=.8}
+}
+
+let last=performance.now();
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const k=1-Math.pow(.3,dt);
+ for(const key of ['cover','precip','fog','storm','wind'])cur[key]=lerp(cur[key],tgt[key],k);
+ const d=currentDate(),s=sunPos(d,LOC.lat,LOC.lon);
+ cur.el=s.el;cur.ha=s.ha;
+ draw(now/1000,dt);
+ requestAnimationFrame(frame);
+}
+
+addEventListener('resize',resize);
+resize();applyState();loadWeather();setInterval(loadWeather,600000);
+requestAnimationFrame(frame);
+})();
+</script>
+
+
+
+</main>
+<footer class="hx-foot"><div class="hx-logo">Helimea</div><p>Marque lyonnaise pensée pour la montagne.<br>Site conçu et développé par Tino Miele · <a href="../">Voir le portfolio</a></p></footer>
+</body>
+</html>
