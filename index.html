@@ -646,6 +646,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .page-contenu.sans-marges{padding:0;gap:0}
 .bloc-texte{flex:none}
 .bloc-texte p:last-child{margin-bottom:0}
+.bloc-texte a.lien-livre{color:#7a2a3a;text-decoration:underline;text-underline-offset:2px;word-break:break-all;cursor:pointer}
 .bloc-texte.t-grand{font-size:1.45em;line-height:1.1}
 .bloc-texte.t-titre{font:1.05em/1.5 "Press Start 2P",monospace;color:#7a2a3a}
 .bloc-photos{flex:none;display:flex;justify-content:center;align-items:center;gap:1cqw;min-height:0}
@@ -2487,7 +2488,8 @@ function htmlPage(p, num) {
   }).join("");
   return `<div class="page-contenu v-${p.vertical || "haut"} ${p.marges === "non" ? "sans-marges" : ""}">${B}</div>${p.marges === "non" ? "" : `<span class="page-num">${num}</span>`}`;
 }
-function paragraphes(t) { return String(t || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join(""); }
+function liens(h) { return h.replace(/\b(https?:\/\/[^\s<]+[^\s<.,;:!?)]|[a-z0-9-]+\.github\.io(?:\/[^\s<]*[^\s<.,;:!?)])?)/gi, m => `<a class="lien-livre" href="${/^https?:/i.test(m) ? m : "https://" + m}" target="_blank" rel="noopener">${m}</a>`); }
+function paragraphes(t) { return String(t || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${liens(esc(x))}</p>`).join(""); }
 /* Le livre garde toujours la même taille : si le texte est trop long, il rapetisse pour tenir dans la page. */
 function ajusterPage(el) {
   if (!el) return;
