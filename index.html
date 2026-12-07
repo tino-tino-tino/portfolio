@@ -3237,7 +3237,15 @@ function construire() {
           <div class="ed-actions"><button type="button" class="ed-btn danger" data-action="suppr" data-liste="jeux" data-i="${i}" data-confirmer="Supprimer la borne « ${esc(j.titre)} » ?">Supprimer la borne</button></div>
         </details>`).join("")}
         ${S.jeux.length < 7 ? `<div class="ed-actions"><button type="button" class="ed-btn" data-action="ajout-jeu">Ajouter une borne</button></div>` : ""}`)}
-      ${groupe("videos", "Vidéos (dans l'ordinateur)", `<small style="color:#777">Lien YouTube, Vimeo, ou fichier .mp4.</small>${paires("videos", "titre", "url", "https://youtu.be/…", "ajout-video")}`)}
+      ${groupe("videos", "Vidéos (dans l'ordinateur)", `<small style="color:#777">Un lien YouTube ou Vimeo, ou un fichier vidéo (.mp4) importé depuis l'ordinateur.
+        Le fichier est envoyé sur GitHub à côté du site (il faut avoir connecté GitHub en bas de l'éditeur). Jusqu'à 95 Mo par vidéo.</small>
+        ${S.videos.map((x, i) => `<div class="ed-paire">
+          <input type="text" data-path="videos.${i}.titre" value="${esc(x.titre)}" placeholder="Titre" aria-label="Titre">
+          <input type="text" data-path="videos.${i}.url" value="${esc(x.url)}" placeholder="https://youtu.be/… ou fichier importé" aria-label="Adresse">
+          <button type="button" class="ed-btn danger" data-action="suppr" data-liste="videos" data-i="${i}" aria-label="Supprimer">✕</button></div>
+          <div class="ed-actions" style="margin-top:-4px">${envoiVideo === i ? `<span class="ed-btn" aria-live="polite">Envoi en cours… ${progresVideo}</span>`
+            : `<label class="ed-btn">Importer un fichier vidéo (.mp4)<input type="file" accept="video/mp4,video/webm,.mp4,.m4v,.webm" data-video="${i}" hidden></label>`}</div>`).join("")}
+        <div class="ed-actions"><button type="button" class="ed-btn" data-action="ajout-video">Ajouter une vidéo</button></div>`)}
       ${groupe("musiques", "Musiques du lit", `<small style="color:#777">Vide = 3 berceuses générées par le site (originales, libres de droits). Sinon, ajoute tes fichiers .mp3 libres de droits.</small>${paires("musiques", "titre", "url", "musique.mp3", "ajout-musique")}`)}
       ${groupe("textes", `Boîtes de dialogue (${TEXTES.length})`, `
         <small style="color:#777">Tous les textes du jeu, rangés par lieu. Écrire librement : les lignes se coupent toutes seules.
@@ -3328,6 +3336,7 @@ function compresser(fichier, max, qualite = .82) {
 }
 ed.addEventListener("change", async e => {
   const t = e.target;
+  if (t.files?.length && t.dataset.video !== undefined) { televerserVideo(+t.dataset.video, t.files[0]); return; }
   if (t.files?.length && t.dataset.photos) {
     try { const L = get(S, t.dataset.photos); for (const f of t.files) L.push(await compresser(f, 1800, .85)); modifie(true); }
     catch { alert("Une image n'a pas pu être lue. Essaie avec un fichier JPG ou PNG."); }
@@ -3399,6 +3408,34 @@ function enBase64(texte) {
   const o = new TextEncoder().encode(texte); let bin = "";
   for (let i = 0; i < o.length; i += 0x8000) bin += String.fromCharCode.apply(null, o.subarray(i, i + 0x8000));
   return btoa(bin);
+}
+/* Vidéo importée : envoyée dans le dossier videos/ du dépôt, à côté de la page. */
+let envoiVideo = -1, progresVideo = "";
+function octetsBase64(o) { let bin = ""; for (let i = 0; i < o.length; i += 0x8000) bin += String.fromCharCode.apply(null, o.subarray(i, i + 0x8000)); return btoa(bin); }
+async function televerserVideo(i, f) {
+  if (!gh.jeton) { alert("Pour importer une vidéo, connecter d'abord GitHub (rubrique « Enregistrement en ligne », en bas de l'éditeur) : la vidéo est envoyée à côté du site."); return; }
+  if (f.size > 95e6) { alert(`Cette vidéo fait ${Math.round(f.size / 1e6)} Mo : GitHub accepte au maximum 95 Mo par fichier. La compresser (par exemple avec HandBrake, gratuit) ou la mettre sur YouTube.`); return; }
+  if (envoiVideo >= 0) return;
+  const nomF = (f.name.replace(/\.[^.]+$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "video") + "-" + Date.now().toString(36) + (f.name.match(/\.(mp4|m4v|webm)$/i)?.[0].toLowerCase() || ".mp4");
+  const dossier = gh.chemin.includes("/") ? gh.chemin.replace(/[^/]*$/, "") : "";
+  const api = `https://api.github.com/repos/${encodeURIComponent(gh.proprietaire)}/${encodeURIComponent(gh.depot)}/contents/${(dossier + "videos/" + nomF).split("/").map(encodeURIComponent).join("/")}`;
+  envoiVideo = i; progresVideo = `(${Math.round(f.size / 1e6) || 1} Mo, cela peut prendre une minute)`; construire();
+  try {
+    const contenu = octetsBase64(new Uint8Array(await f.arrayBuffer()));
+    const r = await fetch(api, { method: "PUT", headers: { "Authorization": "Bearer " + gh.jeton, "X-GitHub-Api-Version": "2022-11-28", "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Ajout de la vidéo " + nomF, content: contenu, branch: gh.branche }) });
+    if (!r.ok) throw r;
+    const v = S.videos[i]; v.url = "videos/" + nomF;
+    if (!v.titre || v.titre === "Nouvelle vidéo") v.titre = f.name.replace(/\.[^.]+$/, "");
+    statutGh = "Vidéo envoyée sur GitHub. Cliquer « Enregistrer sur le site » pour qu'elle apparaisse dans l'ordinateur."; classeStatut = "ok";
+    modifie();
+  } catch (err) {
+    const c = err?.status;
+    statutGh = c === 401 ? "GitHub refuse le jeton. Vérifie qu'il est bien copié et qu'il n'a pas expiré."
+      : c === 413 || c === 422 ? "GitHub a refusé la vidéo : elle est sans doute trop lourde. La compresser ou la mettre sur YouTube."
+      : "L'envoi de la vidéo n'a pas abouti. Vérifie ta connexion et réessaie.";
+    classeStatut = "erreur";
+  } finally { envoiVideo = -1; progresVideo = ""; construire(); }
 }
 let enCours = false;
 async function enregistrer() {
