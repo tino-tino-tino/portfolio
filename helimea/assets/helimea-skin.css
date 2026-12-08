@@ -1,0 +1,122 @@
+/* Helimea - habillage de tout le theme (base Horizon).
+   Les couleurs d'Horizon sont pilotees par le moment de la journee pose sur <html data-phase="...">
+   par le snippet helimea-head : aube, jour, soir, nuit. Sans JavaScript, les reglages du theme s'appliquent. */
+
+/* ---------- 1. Couleurs de base par moment (format "R G B" comme Horizon) ---------- */
+html[data-phase="nuit"]{--hb:14 24 33;--hf:238 242 246;--hp:26 40 52;--hfoot:10 18 26;--o5:.15;--o10:.25;--o35:.55;--o40:.6;--o30:.6}
+html[data-phase="aube"]{--hb:35 29 46;--hf:250 238 232;--hp:52 42 66;--hfoot:42 33 57;--o5:.15;--o10:.25;--o35:.55;--o40:.6;--o30:.6}
+html[data-phase="jour"]{--hb:214 225 233;--hf:19 32 43;--hp:185 202 215;--hfoot:74 94 112;--o5:.05;--o10:.1;--o35:.35;--o40:.4;--o30:.3}
+html[data-phase="soir"]{--hb:36 25 29;--hf:252 239 230;--hp:54 38 44;--hfoot:42 26 31;--o5:.15;--o10:.25;--o35:.55;--o40:.6;--o30:.6}
+
+/* Le pied de page reste plus sombre que la page, mais suit le moment : ardoise claire le jour, prune a l'aube, brun au soir, nuit noire */
+html[data-phase] .shopify-section-group-footer-group:not(:has(.hm)){--hb:var(--hfoot);--hf:238 242 246;--hp:var(--hfoot);--glacier:var(--accent-dark);--o5:.15;--o10:.25;--o35:.55;--o40:.6;--o30:.6}
+
+/* ---------- 2. Traduction en variables Horizon ----------
+   Declare sur <html>, sur le pied de page et sur toutes les zones a couleur personnalisee
+   (sections, tiroir du panier, menus, popovers), pour que tout suive le moment. */
+html[data-phase],
+html[data-phase] .shopify-section-group-footer-group:not(:has(.hm)),
+html[data-phase] [class*="color-custom-"],
+html[data-phase] [class*="color-custom-"] .text-block{
+  --color-background:rgb(var(--hb));--color-background-rgb:var(--hb);
+  --color-foreground:rgb(var(--hf));--color-foreground-rgb:var(--hf);
+  --color:rgb(var(--hf));--color-rgb:var(--hf);
+  --color-border:rgb(var(--hf) / .18);--color-border-rgb:var(--hf);
+  --color-foreground-muted:rgb(var(--hf) / var(--opacity-muted-text, .72));
+  --color-foreground-subdued:rgb(var(--hf) / var(--opacity-subdued-text, .6));
+  --opacity-5-15:var(--o5);--opacity-10-25:var(--o10);--opacity-35-55:var(--o35);--opacity-40-60:var(--o40);--opacity-30-60:var(--o30);
+
+  --color-primary-button-text:rgb(var(--hb));
+  --color-primary-button-background:rgb(var(--hf));
+  --color-primary-button-border:rgb(var(--hf));
+  --color-primary-button-focus-outline:var(--glacier);
+  --color-primary-button-hover-text:rgb(var(--hb));
+  --color-primary-button-hover-background:var(--glacier);
+  --color-primary-button-hover-border:var(--glacier);
+
+  --color-secondary-button-text:rgb(var(--hf));
+  --color-secondary-button-background:transparent;
+  --color-secondary-button-border:rgb(var(--hf) / .35);
+  --color-secondary-button-hover-text:rgb(var(--hf));
+  --color-secondary-button-hover-background:rgb(var(--hf) / .08);
+  --color-secondary-button-hover-border:rgb(var(--hf));
+
+  --color-input-background:rgb(var(--hf) / .05);
+  --color-input-text:rgb(var(--hf));--color-input-text-rgb:var(--hf);
+  --color-input-border:rgb(var(--hf) / .25);
+  --input-disabled-background-color:rgb(var(--hf) / .08);
+  --input-disabled-border-color:rgb(var(--hf) / .12);
+  --input-disabled-text-color:rgb(var(--hf) / .5);
+  --checkbox-border:1px solid rgb(var(--hf) / .45);
+
+  --color-variant-background:transparent;
+  --color-variant-border:rgb(var(--hf) / .25);
+  --color-variant-text:rgb(var(--hf));--color-variant-text-rgb:var(--hf);
+  --color-variant-hover-background:rgb(var(--hf) / .06);
+  --color-variant-hover-text:rgb(var(--hf));
+  --color-variant-hover-border:rgb(var(--hf) / .6);
+  --color-selected-variant-background:rgb(var(--hf));
+  --color-selected-variant-border:rgb(var(--hf));
+  --color-selected-variant-text:rgb(var(--hb));--color-selected-variant-text-rgb:var(--hb);
+  --color-selected-variant-hover-background:var(--glacier);
+  --color-selected-variant-hover-text:rgb(var(--hb));
+  --color-selected-variant-hover-border:var(--glacier);
+}
+
+/* ---------- 3. Polices Helimea ---------- */
+html[data-phase]{
+  --font-body--family:Inter,system-ui,-apple-system,sans-serif;
+  --font-subheading--family:Inter,system-ui,-apple-system,sans-serif;
+  --font-heading--family:Fraunces,Georgia,serif;
+  --font-heading--weight:500;
+  --font-accent--family:Fraunces,Georgia,serif;
+}
+
+/* Logo texte (quand aucun logo image n'est choisi) en Fleur De Leah */
+html[data-phase] .header-logo{font-family:'Fleur De Leah',cursive!important;font-weight:400!important;font-size:38px!important;line-height:1;letter-spacing:0}
+@media screen and (max-width:749px){html[data-phase] .header-logo{font-size:32px!important}}
+
+/* ---------- 4. Transitions douces quand le moment change ---------- */
+html[data-phase] body,
+html[data-phase] [class*="color-custom-"],
+html[data-phase] .shopify-section-group-footer-group{transition:background-color 6s ease,color 6s ease,border-color 6s ease}
+html[data-phase] body{background-color:var(--color-background);color:var(--color-foreground)}
+
+/* Liens et accents en couleur glacier */
+html[data-phase] .rte a,html[data-phase] .text-block a{color:var(--glacier)}
+
+/* Sur le ciel de l'accueil, le haut de la page reste lisible avec l'en-tete transparent */
+html[data-phase] .header[transparent]{text-shadow:0 1px 10px rgba(0,0,0,.35)}
+
+/* L'en-tete prend la couleur du moment (son fond venait d'un reglage fixe) */
+html[data-phase] #header-component{
+  --color-background-top-row:rgb(var(--hb)) !important;
+  --color-background-bottom-row:rgb(var(--hb)) !important;
+}
+html[data-phase] #header-component .header__row{transition:background-color 6s ease,color 6s ease}
+
+/* Pied de page : toujours plein, de la couleur des montagnes du premier plan (aussi sur les pages communaute a fond anime) */
+html[data-phase] .shopify-section-group-footer-group:not(:has(.hm)){background-color:rgb(var(--hfoot)) !important;position:relative;z-index:2}
+html[data-phase] .shopify-section-group-footer-group:has(.hm-crete){position:relative;z-index:2}
+
+/* Bijoux reserves aux gagnants : la case vide laissee par un produit non envoye disparait des grilles */
+:is(.product-grid__item,.resource-list__item,.predictive-search-results__card,slideshow-slide):has([data-hm-hidden-card]){display:none !important}
+
+/* Cartes produits : panneau arrondi, image arrondie, legere elevation au survol */
+product-card .product-card__content{background:rgb(var(--hp,26 40 52) / .55);border:1px solid rgb(var(--hf,238 242 246) / .08);border-radius:20px;padding:0 0 16px !important;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .3s ease,background-color 6s ease}
+product-card .product-card__content .text-block{padding-inline:14px !important;margin-inline:0 !important;text-align:left}
+product-card .product-card__content > :not(:first-child):not(.contents):not(.text-block){padding-inline:14px !important}
+[product-grid-view='zoom-out'] product-card .product-card__content{padding-bottom:10px !important}
+[product-grid-view='zoom-out'] product-card .product-card__content .text-block,[product-grid-view='zoom-out'] product-card .product-card__content > :not(:first-child):not(.contents):not(.text-block){padding-inline:8px !important}
+product-card .card-gallery{border-radius:14px;overflow:hidden;isolation:isolate}
+product-card .card-gallery :is(img,.placeholder-svg,svg){transition:transform .7s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){
+  product-card:hover .product-card__content{transform:translateY(-4px);box-shadow:0 18px 40px rgb(0 0 0 / .28);border-color:rgb(var(--hf,238 242 246) / .2)}
+  product-card:hover .card-gallery img{transform:scale(1.04)}
+}
+product-card .product-badges__badge{border-radius:999px !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;letter-spacing:.06em}
+
+/* Changement jour / nuit : fondu lent et doux sur tout le site */
+html[data-phase] body,html[data-phase] .shopify-section,html[data-phase] .header-section,html[data-phase] #header-component{transition:background-color 6s ease,color 6s ease,border-color 6s ease}
+
+html:not([data-hm-anim]) *,html:not([data-hm-anim]) *::before,html:not([data-hm-anim]) *::after{transition-duration:0s !important}
