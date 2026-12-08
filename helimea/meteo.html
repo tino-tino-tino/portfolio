@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Météo · Helimea</title>
-<meta name="description" content="Aperçu du site Helimea, marque lyonnaise de vêtements de montagne.">
+<meta name="description" content="Helimea, marque lyonnaise de vêtements de montagne.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 (function(){if(document.documentElement.dataset.phase)return;try{var q=new URLSearchParams(location.search).get('heure'),d=new Date();if(q){var p=q.split(':');d.setHours(+p[0]||0,+p[1]||0,0,0)}
 var r=Math.PI/180,lat=45.924,lon=6.869,doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,decl=23.44*Math.sin(r*(360/365)*(doy-81)),h=d.getUTCHours()+d.getUTCMinutes()/60,ha=(h+lon/15-12)*15;
@@ -19,22 +19,48 @@ document.documentElement.dataset.phase=el<-6?'nuit':el<8?(ha<0?'aube':'soir'):'j
 <link rel="stylesheet" href="assets/helimea.css">
 <script src="assets/helimea-core.js" defer></script>
 
+<link rel="stylesheet" href="assets/helimea-skin.css">
 <style>
-body{margin:0;background:var(--night,#0e1821);color:var(--snow,#eef2f6);font-family:Inter,system-ui,sans-serif}
-.hx-bar{background:#0a121a;color:#cbd6df;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px;letter-spacing:.02em}
-.hx-bar a{color:#9cc7e4}
-.hx-head{position:sticky;top:0;z-index:50;background:rgba(10,18,26,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(238,242,246,.1);text-align:center;padding:12px 10px 10px}
-.hx-logo{font-family:"Fleur De Leah",cursive;font-size:40px;line-height:1;color:#eef2f6;text-decoration:none;display:inline-block}
-.hx-nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:6px}
-.hx-nav a{color:#cbd6df;text-decoration:none;font:500 13px/1.6 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding-bottom:2px;border-bottom:1px solid transparent}
-.hx-nav a:hover,.hx-nav a[aria-current]{color:#fff;border-bottom-color:#9cc7e4}
-.hx-foot{background:#0a121a;color:#9cadbc;text-align:center;padding:40px 16px;font:400 14px/1.6 Inter,system-ui,sans-serif}
-.hx-foot .hx-logo{font-size:34px;margin-bottom:6px}
-.hx-foot a{color:#cbd6df}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.hx-head{position:sticky;top:0;z-index:50;color:rgb(var(--hf));background:rgb(var(--hb));transition:background-color .4s ease,color 6s ease}
+.hx-head.transparent{position:fixed;left:0;right:0;background:transparent;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hx-head.transparent.scrolled{background:rgb(var(--hb));color:rgb(var(--hf));text-shadow:none}
+.hx-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.hx-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px}
+.hx-left,.hx-right{display:flex;align-items:center;gap:18px}
+.hx-right{justify-content:flex-end}
+.hx-logo img{height:36px;width:auto;display:block}
+.hx-ico{width:20px;height:20px;display:block;color:inherit;opacity:.95}
+.hx-loc{font:500 .875rem/1 Fraunces,Georgia,serif;display:flex;gap:14px;align-items:center;white-space:nowrap}
+.hx-loc span{display:inline-flex;align-items:center;gap:4px}
+.hx-nav{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:6px 0 14px}
+.hx-nav a{color:inherit;text-decoration:none;font:400 .875rem/1.4 Inter,system-ui,sans-serif;opacity:.92}
+.hx-nav a:hover,.hx-nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hx-foot{background:rgb(var(--hfoot));color:#eef2f6;position:relative;z-index:2}
+.hx-foot .hx-in{padding-top:36px;padding-bottom:36px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.hx-foot-logo img{width:min(220px,40vw);height:auto;display:block}
+.hx-foot-menu{align-self:stretch}
+.hx-foot-menu h3{font:400 1rem/1.5 Inter,system-ui,sans-serif;margin:0 0 12px;opacity:.75}
+.hx-foot-menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hx-foot-menu a{color:inherit;text-decoration:none;font:400 1rem/1.5 Inter,system-ui,sans-serif}
+.hx-foot-menu a:hover{text-decoration:underline}
+.hx-util{border-top:1px solid rgb(238 242 246 / .15)}
+.hx-util .hx-in{padding-top:12px;padding-bottom:16px;flex-direction:row;justify-content:space-between;gap:24px;font-size:.75rem;opacity:.8}
+.hx-util a{color:inherit}
+@media (max-width:749px){.hx-loc{display:none}.hx-nav{gap:16px}.hx-in{padding:0 16px}}
 </style>
 </head>
 <body>
-<header class="hx-head"><a class="hx-logo" href="index.html">Helimea</a><nav class="hx-nav"><a href="index.html">Accueil</a><a href="communaute.html">Communauté</a><a href="carnet.html">Carnet</a><a href="agenda.html">Agenda</a><a href="meteo.html" aria-current="page">Météo</a></nav></header>
+<header class="hx-head">
+  <div class="hx-in">
+    <div class="hx-top">
+      <div class="hx-left"><a href="#" aria-label="Rechercher" onclick="return false" style="color:inherit"><svg class="hx-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></a></div>
+      <a class="hx-logo" href="index.html" aria-label="Helimea"><img src="https://cdn.shopify.com/s/files/1/1038/8547/2074/files/Logo_Helimea_3D_blanc-27.png?width=400" alt="Helimea"></a>
+      <div class="hx-right"><div class="hx-loc"><span>France | EUR € <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 4l3 3 3-3"/></svg></span><span>Français <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 4l3 3 3-3"/></svg></span></div><a href="#" aria-label="Compte" onclick="return false" style="color:inherit"><svg class="hx-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="4"/><path d="M2.5 19c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg></a><a href="#" aria-label="Panier" onclick="return false" style="color:inherit"><svg class="hx-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6.5h13l-1 11.5h-11z"/><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5"/></svg></a></div>
+    </div>
+    <nav class="hx-nav"><a href="index.html">Accueil</a><a href="communaute.html">Communauté</a><a href="carnet.html">Carnet</a><a href="agenda.html">Agenda</a><a href="meteo.html" aria-current="page">Météo</a></nav>
+  </div>
+</header>
 <main>
 
 
@@ -1044,6 +1070,20 @@ if (!window.__hmDelBound) {
 
 
 </main>
-<footer class="hx-foot"><div class="hx-logo">Helimea</div><p>Marque lyonnaise pensée pour la montagne.<br>Site conçu et développé par Tino Miele · <a href="../">Voir le portfolio</a></p></footer>
+<div class="shopify-section-group-footer-group"><section id="hm-hm-crete-foot" class="hm hm-crete" data-hm-section="crete"
+  style="padding-top:60px;">
+  <svg class="hm-crest" viewBox="0 -65 1290 465" preserveAspectRatio="xMidYMax slice" style="height:clamp(170px,36.1vw,720px)" aria-hidden="true"></svg>
+</section>
+
+
+</div>
+<footer class="hx-foot shopify-section-group-footer-group">
+  <div class="hx-in">
+    <a class="hx-foot-logo" href="index.html"><img src="https://cdn.shopify.com/s/files/1/1038/8547/2074/files/Logo_Helimea_3D_blanc-27.png?width=600" alt="Helimea"></a>
+    <div class="hx-foot-menu"><h3>Accès direct</h3><ul><li><a href="index.html">Accueil</a></li><li><a href="communaute.html">Communauté</a></li><li><a href="carnet.html">Carnet</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="meteo.html">Météo</a></li></ul></div>
+  </div>
+  <div class="hx-util"><div class="hx-in"><span>© 2026, Helimea</span><span>Site conçu par Tino Miele · <a href="../">Voir le portfolio</a></span></div></div>
+</footer>
+<script>(()=>{const h=document.querySelector('.hx-head.transparent');if(!h)return;const f=()=>h.classList.toggle('scrolled',scrollY>40);addEventListener('scroll',f,{passive:true});f();})();</script>
 </body>
 </html>
